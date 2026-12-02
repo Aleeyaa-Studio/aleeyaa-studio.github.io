@@ -203,6 +203,7 @@
   footer { padding: 34px 0 40px; border-top: 1px solid var(--ink); }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 18px; font-size: 14px; color: var(--ink-70); }
   .foot .brand { color: var(--ink); }
+  .foot > span:last-child { padding-right: 76px; }
 
   .fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--berry); color: var(--cream); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
   .fab:hover { transform: translate(-2px,-2px) rotate(-8deg); box-shadow: 6px 6px 0 var(--butter); }
@@ -221,7 +222,7 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1020px) {
-    .nav { grid-template-columns: 1fr auto; height: 66px; }
+    .nav { grid-template-columns: 1fr auto; grid-template-rows: 64px auto; height: auto; row-gap: 0; }
     nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 0; margin: 0 -24px; padding: 0 16px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
     nav::-webkit-scrollbar { display: none; }
     nav a { flex: none; padding: 11px 14px; border-radius: 0; font-size: 14px; }
@@ -257,7 +258,8 @@
     .btns { flex-direction: column; }
     .btns .btn { width: 100%; }
     .from { display: flex; width: 100%; }
-    .hero-art { height: 440px; }
+    .hero { padding-bottom: 56px; }
+    .hero-art { height: 420px; }
     .hero-art::before { width: 84%; right: 0; }
     .hero-art::after { width: 70%; right: 7%; }
     .shot-2 { width: 88%; top: 26%; box-shadow: 7px 7px 0 var(--ink); }
@@ -293,6 +295,8 @@
     .cta-box .ring { width: 70px; height: 70px; right: 6%; top: 10%; }
     .cta-box .btn { width: 100%; }
     .foot { flex-direction: column; text-align: center; }
+    .foot > span:last-child { padding-right: 0; }
+    footer { padding-bottom: 92px; }
     .fab { width: 54px; height: 54px; right: 14px; bottom: 14px; }
   }
 </style>
