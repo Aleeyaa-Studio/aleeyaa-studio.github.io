@@ -61,8 +61,8 @@
   .hero { background: var(--sun); padding: 64px 0 120px; overflow: hidden; }
   .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
   .hero-text { position: relative; }
-  .tagline { display: inline-block; font-family: var(--sans); font-weight: 800; font-size: 17px; line-height: 1.35; color: var(--ink); background: var(--pink); border: var(--bd); border-radius: 18px 18px 18px 4px; padding: 9px 18px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-3deg); margin-bottom: 28px; }
-  .tagline em { font-style: normal; color: var(--cream); background: var(--blue); padding: 0 8px; border-radius: 8px; display: inline-block; transform: rotate(2deg); }
+  .hero .tagline { display: inline-block; letter-spacing: 0; text-transform: none; font-family: var(--sans); font-weight: 800; font-size: 17px; line-height: 1.35; color: var(--ink); background: var(--pink); border: var(--bd); border-radius: 18px 18px 18px 4px; padding: 9px 18px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-3deg); margin-bottom: 28px; }
+  .hero .tagline em { font-style: normal; color: var(--cream); background: var(--blue); padding: 0 8px; border-radius: 8px; display: inline-block; transform: rotate(2deg); }
   .hero h1 { font-size: clamp(46px, 8.4vw, 112px); line-height: .98; color: var(--blue); letter-spacing: -.02em; margin: 0 0 30px; }
   .hero h1 .w { display: inline-block; }
   .hero h1 .l1 { display: block; }
@@ -307,7 +307,7 @@
     .brand small { font-size: 11px; }
     .mark { width: 38px; height: 38px; font-size: 19px; }
     .hero { padding: 34px 0 96px; }
-    .tagline { font-size: 15px; margin-bottom: 22px; }
+    .hero .tagline { font-size: 15px; margin-bottom: 22px; }
     .hero h1 { font-size: clamp(38px, 12vw, 60px); margin-bottom: 24px; }
     .hero h1 em { padding-left: 0; }
     .lead { font-size: 16px; }
