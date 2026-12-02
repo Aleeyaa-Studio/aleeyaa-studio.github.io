@@ -230,7 +230,7 @@
 
   /* ---------- footer ---------- */
   footer { background: var(--ink); color: var(--cream); padding: 34px 0 40px; }
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  .foot { padding-right: 80px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 15px; }
   footer .brand { color: var(--sun); }
   footer .brand small { color: var(--ink); }
   footer .mark { border-color: var(--cream); box-shadow: 3px 3px 0 var(--pink); }
@@ -300,12 +300,15 @@
     body { font-size: 16px; }
     .wrap { width: calc(100% - 36px); }
     html { scroll-padding-top: 120px; }
-    .nav { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 64px auto; gap: 0 12px; height: auto; }
+    .nav { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 64px auto; gap: 0 12px; height: auto; }
     nav { grid-column: 1 / -1; grid-row: 2; margin: 0 -6px; padding: 0 0 10px; justify-content: space-between; gap: 2px; }
     nav a { font-size: 14px; padding: 6px 10px; }
-    .brand > span:last-child { font-size: 21px; }
-    .brand small { font-size: 11px; }
-    .mark { width: 38px; height: 38px; font-size: 19px; }
+    .brand { gap: 8px; }
+    .brand > span:last-child { font-size: 19px; gap: 4px; }
+    .brand small { font-size: 9.5px; letter-spacing: .1em; padding: 1px 6px; }
+    .mark { width: 36px; height: 36px; font-size: 18px; }
+    header .btn-sm { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+    .eyebrow { font-size: 12.5px; letter-spacing: .08em; }
     .hero { padding: 34px 0 96px; }
     .hero .tagline { font-size: 15px; margin-bottom: 22px; }
     .hero h1 { font-size: clamp(38px, 12vw, 60px); margin-bottom: 24px; }
@@ -357,6 +360,7 @@
     .cta-box .checker-sm { width: 56px; height: 56px; right: 5%; bottom: 14px; }
     .cta-box .spark { width: 26px; top: 26px; left: 7%; }
     footer { padding-bottom: 96px; }
+    .foot { padding-right: 0; }
     .fab { width: 56px; height: 56px; right: 14px; bottom: 14px; }
   }
 </style>
