@@ -122,7 +122,7 @@
     .who-item { flex-direction: column; align-items: flex-start; padding: 16px; font-size: 14px; }
     .steps { grid-template-columns: 1fr; }
     .btns .btn { flex: 1 1 100%; }
-    .foot { flex-direction: column; }
+    .foot { flex-direction: column; text-align: center; }
   }
 
   /* ===== Tema C: Lembut & mesra ===== */
@@ -194,6 +194,24 @@
 
   @media (max-width: 900px) { .plan-mid { transform: none; } }
 
+  .tagline { font-family: var(--head); font-size: 21px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--ink); }
+  .hero .tagline::before { display: none; }
+  .tagline em { color: var(--sage-d); font-style: italic; }
+  .lead p { margin: 0 0 12px; }
+  .lead p:last-child { margin: 0; }
+  .easy { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  .price { flex-direction: column; align-items: flex-start; gap: 4px; margin: 14px 0 14px; }
+  .price .was { font-size: 15px; color: var(--muted); }
+  .plan-mid .price .was { color: rgba(255,255,255,.75); }
+  .price s { font-size: 15px; opacity: 1; }
+  .plan h3 { font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: .18em; }
+  .plan .for { min-height: 0; margin: 0 0 20px; }
+  .sec-head p + p { margin-top: 8px; }
+  .steps .n { font-size: 18px; }
+  .who { padding-top: 40px; }
+  .who .sec-head { margin-bottom: 28px; }
+  .cta-box .eyebrow { display: block; margin-bottom: 10px; }
+  .cta-box h2 em { font-style: italic; color: var(--sage-d); }
 </style>
 </head>
 <body class="theme-c">
@@ -202,9 +220,9 @@
   <div class="wrap nav">
     <a href="#utama" class="brand"><span class="mark">A</span><span>Ayiyaaaa<small>studio</small></span></a>
     <nav>
-      <a href="#kerja">Contoh kerja</a>
+      <a href="#kerja">Hasil Kerja</a>
       <a href="#pakej">Pakej</a>
-      <a href="#cara">Cara tempah</a>
+      <a href="#cara">Cara Tempahan</a>
     </nav>
     <a class="btn btn-main btn-sm" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -214,14 +232,19 @@
 <section class="hero" id="utama">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <span class="eyebrow">Studio website kecil</span>
-      <h1>Website cantik untuk <em>cerita</em> awak.</h1>
-      <p class="lead">Kami bina website ringkas yang cantik di telefon, dengan butang terus ke WhatsApp. Sesuai untuk kedai kecil, sekolah dan madrasah, kad kahwin digital, dan resume.</p>
+      <span class="eyebrow tagline">Your little business deserves a <em>lovely</em> website.</span>
+      <h1>Website kecil, <em>impak besar.</em></h1>
+      <div class="lead">
+        <p>Ada bisnes sendiri? Nak perkenalkan produk? Atau nak kumpulkan semua info dalam satu tempat?</p>
+        <p>Saya bantu buatkan website yang cantik, mudah dibuka melalui telefon dan senang dikongsi dengan orang lain.</p>
+        <p>Sesuai untuk bisnes kecil, jenama sendiri, sekolah, madrasah, persatuan dan macam-macam lagi.</p>
+      </div>
       <div class="btns">
-        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Tempah sekarang</a>
+        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Jom buat website!</a>
         <a class="btn btn-line" href="#pakej">Tengok pakej</a>
       </div>
-      <p class="from">Pakej bermula <b>RM29</b> sahaja</p>
+      <p class="from">Bermula serendah <b>RM29</b> sahaja.</p>
+      <p class="easy">Tak perlu pening fikir pasal teknikal. Ceritakan idea, saya bantu siapkan.</p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="shot shot-1"><span class="dots"><i></i><i></i><i></i></span><img src="img/kerja-atiq.jpg" alt=""></div>
@@ -231,10 +254,14 @@
   </div>
 </section>
 
-<section class="who">
+<section class="who" id="siapa">
   <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Sesuai Untuk Siapa?</span>
+      <h2>Macam-macam boleh, bukan untuk bisnes sahaja!</h2>
+    </div>
     <div class="who-grid">
-      <div class="who-item"><span class="ic">🛍️</span><b>Kedai &amp; bisnes kecil</b></div>
+      <div class="who-item"><span class="ic">🛍️</span><b>Kedai online &amp; bisnes kecil</b></div>
       <div class="who-item"><span class="ic">🕌</span><b>Sekolah, madrasah &amp; masjid</b></div>
       <div class="who-item"><span class="ic">💌</span><b>Kad kahwin digital</b></div>
       <div class="who-item"><span class="ic">📄</span><b>Resume &amp; profil peribadi</b></div>
@@ -245,25 +272,24 @@
 <section id="kerja">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Contoh kerja</span>
-      <h2>Website yang dah kami siapkan</h2>
+      <span class="eyebrow">Hasil Kerja</span>
+      <h2>Antara website yang pernah saya buat.</h2>
+      <p>Setiap projek ada cerita dan keperluan yang berbeza. Ini antara hasil yang boleh awak tengok.</p>
     </div>
     <div class="works">
       <a class="work" href="https://ayiyaaaa-studio.github.io/madrasah-darul-atiq/" target="_blank" rel="noopener">
         <div class="work-img"><img src="img/kerja-madrasah.jpg" alt="Website Madrasah Darul Atiq"></div>
         <div class="work-body">
-          <span class="tag">Pakej Institusi</span>
           <h3>Madrasah Darul Atiq</h3>
-          <p>Tiga cawangan, peta, galeri, pendaftaran 2027 dan info sumbangan.</p>
+          <p>Website pengenalan madrasah yang memaparkan sejarah, cawangan, galeri, pendaftaran dan maklumat sumbangan.</p>
           <span class="more">Lihat website →</span>
         </div>
       </a>
       <a class="work" href="https://momijiii1520.github.io/atiq-resources-demo/" target="_blank" rel="noopener">
         <div class="work-img"><img src="img/kerja-atiq.jpg" alt="Website Atiq Resources"></div>
         <div class="work-body">
-          <span class="tag">Pakej Kedai</span>
           <h3>Atiq Resources</h3>
-          <p>Katalog 30 perfume, tapis ikut jenama, dan borang order terus ke WhatsApp.</p>
+          <p>Katalog perfume dengan pilihan produk, carian mengikut jenama dan tempahan terus melalui WhatsApp.</p>
           <span class="more">Lihat website →</span>
         </div>
       </a>
@@ -274,60 +300,59 @@
 <section id="pakej" class="pakej-sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Pakej &amp; harga</span>
-      <h2>Pilih pakej awak</h2>
-      <p>Semua pakej cantik di telefon dan tiada yuran hosting bulanan.</p>
+      <span class="eyebrow">Pakej &amp; Harga</span>
+      <h2>Pilih ikut apa yang awak perlukan.</h2>
+      <p>Tak perlu ambil pakej besar kalau perlukan yang ringkas sahaja. Saya sediakan beberapa pilihan ikut tujuan website awak.</p>
+      <p>Semua website direka supaya selesa dibuka melalui telefon. Tiada yuran hosting bulanan.</p>
     </div>
     <div class="plans">
       <article class="plan">
-        <span class="promo-tag">Promo pelancaran</span>
-        <h3>Mini</h3>
-        <p class="for">Kad kahwin digital, resume, profil peribadi</p>
-        <p class="price"><s>RM49</s><b>RM29</b></p>
-        <ul><li>1 halaman yang kemas</li><li>Gambar dan teks awak</li><li>Butang terus ke WhatsApp</li><li>Peta lokasi (kalau perlu)</li><li>Cantik di telefon</li></ul>
-        <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Mini%20%28RM29%29." target="_blank" rel="noopener">Tempah Mini</a>
+        <h3>MINI</h3>
+        <p class="price"><b>RM29</b><span class="was">Asal <s>RM49</s></span></p>
+        <p class="for">Untuk kad kahwin digital, resume dan profil peribadi.</p>
+        <ul><li>Satu halaman website</li><li>Gambar dan maklumat sendiri</li><li>Butang terus ke WhatsApp</li><li>Peta lokasi jika diperlukan</li><li>Mesra telefon</li></ul>
+        <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Mini%20%28RM29%29." target="_blank" rel="noopener">Saya nak pakej Mini</a>
       </article>
       <article class="plan plan-mid">
-        <span class="promo-tag">Promo pelancaran</span>
-        <h3>Kedai</h3>
-        <p class="for">Kedai online dan bisnes kecil</p>
-        <p class="price"><s>RM149</s><b>RM99</b></p>
-        <ul><li>Katalog produk bergambar</li><li>Tapis ikut jenama / kategori</li><li>Borang order terus ke WhatsApp</li><li>Bahagian Tentang & Cara Order</li><li>Cantik di telefon</li></ul>
-        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Kedai%20%28RM99%29." target="_blank" rel="noopener">Tempah Kedai</a>
+        <h3>KEDAI</h3>
+        <p class="price"><b>RM99</b><span class="was">Asal <s>RM149</s></span></p>
+        <p class="for">Untuk bisnes kecil yang nak perkenalkan produk atau servis.</p>
+        <ul><li>Katalog produk bergambar</li><li>Pilihan tapis ikut jenama atau kategori</li><li>Borang tempahan melalui WhatsApp</li><li>Ruangan Tentang Kami &amp; Cara Order</li><li>Mesra telefon</li></ul>
+        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Kedai%20%28RM99%29." target="_blank" rel="noopener">Saya nak pakej Kedai</a>
       </article>
       <article class="plan">
-        <span class="promo-tag">Promo pelancaran</span>
-        <h3>Institusi</h3>
-        <p class="for">Sekolah, madrasah, masjid, persatuan</p>
-        <p class="price"><s>RM199</s><b>RM149</b></p>
-        <ul><li>Banyak bahagian: profil, cawangan, galeri</li><li>Peta & WhatsApp setiap cawangan</li><li>Info pendaftaran</li><li>Info sumbangan + butang salin no. akaun</li><li>Cantik di telefon</li></ul>
-        <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Institusi%20%28RM149%29." target="_blank" rel="noopener">Tempah Institusi</a>
+        <h3>INSTITUSI</h3>
+        <p class="price"><b>RM149</b><span class="was">Asal <s>RM199</s></span></p>
+        <p class="for">Untuk sekolah, madrasah, masjid dan persatuan.</p>
+        <ul><li>Profil, cawangan dan galeri</li><li>Peta lokasi dan WhatsApp setiap cawangan</li><li>Maklumat pendaftaran</li><li>Maklumat sumbangan dan butang salin nombor akaun</li><li>Mesra telefon</li></ul>
+        <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Institusi%20%28RM149%29." target="_blank" rel="noopener">Saya nak pakej Institusi</a>
       </article>
     </div>
-    <p class="note">Harga promo pelancaran. Domain sendiri (contoh: namaawak.com) tidak termasuk.</p>
+    <p class="note">Harga di atas ialah harga promosi pelancaran. Domain sendiri seperti namabisnes.com tidak termasuk.</p>
   </div>
 </section>
 
 <section id="cara">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Cara tempah</span>
-      <h2>Senang je, 4 langkah</h2>
+      <span class="eyebrow">Cara Tempahan</span>
+      <h2>Tak susah pun. Kita buat satu-satu.</h2>
     </div>
     <ol class="steps">
-      <li><span class="n">1</span><b>WhatsApp kami</b><p>Ceritakan website apa yang awak nak.</p></li>
-      <li><span class="n">2</span><b>Hantar bahan</b><p>Logo, gambar dan maklumat yang nak dimasukkan.</p></li>
-      <li><span class="n">3</span><b>Semak draf</b><p>Kami tunjuk draf, awak boleh minta ubah.</p></li>
-      <li><span class="n">4</span><b>Website live!</b><p>Dapat link untuk dikongsi dengan semua orang.</p></li>
+      <li><span class="n">01</span><b>Cerita idea awak</b><p>WhatsApp saya dan beritahu website macam mana yang awak nak.</p></li>
+      <li><span class="n">02</span><b>Hantar bahan</b><p>Sediakan logo, gambar dan maklumat yang nak dimasukkan dalam website.</p></li>
+      <li><span class="n">03</span><b>Semak dulu</b><p>Saya akan tunjukkan draf. Kalau ada bahagian yang nak diubah, boleh maklumkan sebelum siap.</p></li>
+      <li><span class="n">04</span><b>Siap &amp; boleh dikongsi!</b><p>Bila semuanya dah okay, awak akan terima pautan website sendiri. Boleh terus kongsi di TikTok, Instagram, Facebook atau WhatsApp.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap cta-box">
-    <h2>Jom buat website awak.</h2>
-    <p>Tanya dulu pun boleh, tak ada paksaan.</p>
-    <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">WhatsApp 013-930 7238</a>
+    <span class="eyebrow">Ada idea website dalam kepala?</span>
+    <h2>Jom realisasikan <em>sama-sama!</em></h2>
+    <p>Tak pasti pakej mana yang sesuai? Tak mengapa. Tanya dulu pun boleh. Saya bantu cadangkan ikut apa yang awak perlukan.</p>
+    <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Jom borak di WhatsApp</a>
   </div>
 </section>
 </main>
@@ -335,7 +360,7 @@
 <footer>
   <div class="wrap foot">
     <span class="brand"><span class="mark">A</span><span>Ayiyaaaa<small>studio</small></span></span>
-    <span>© 2026 Ayiyaaaa Studio</span>
+    <span>© 2026 Ayiyaaaa Studio. Dibuat dengan penuh rasa suka.</span>
   </div>
 </footer>
 
