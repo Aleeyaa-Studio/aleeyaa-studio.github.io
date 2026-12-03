@@ -120,6 +120,21 @@ body{background:radial-gradient(circle,#7d543d45 1.4px,transparent 1.8px) 0 0/18
   </div>
 </main>
 <script>
+// Lively Wallpaper: kekunci kadang-kadang sampai dua kali (cth. "kkeennaappaa"). Buang ketukan berganda yang tiba < 18ms.
+(() => {
+  let lk = { k: '', t: -1e9 }, li = { d: '', t: -1e9 };
+  document.addEventListener('keydown', e => {
+    const n = performance.now();
+    if (!e.repeat && e.key === lk.k && n - lk.t < 18) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    lk = { k: e.key, t: n };
+  }, true);
+  document.addEventListener('beforeinput', e => {
+    if (e.inputType !== 'insertText' && e.inputType !== 'insertLineBreak') return;
+    const n = performance.now(), d = e.data || 'NL';
+    if (d === li.d && n - li.t < 18) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    li = { d, t: n };
+  }, true);
+})();
 const stage = document.querySelector('.stage');
 const clock = document.getElementById('time');
 const date = document.getElementById('date');
