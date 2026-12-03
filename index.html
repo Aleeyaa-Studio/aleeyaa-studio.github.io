@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFC6DC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400..800&family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   /* ===== Ayiyaaaa Studio — Candy Scrapbook ===== */
@@ -34,6 +34,7 @@
   img { max-width: 100%; display: block; }
   a { color: inherit; }
   h1, h2, h3 { font-weight: 400; margin: 0; line-height: 1; }
+  h2 { text-wrap: balance; }
   .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
   section { position: relative; }
   .deco { pointer-events: none; }
@@ -134,7 +135,7 @@
   .who h2 { font-size: clamp(38px, 5vw, 62px); }
   .who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
   .who-item { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 30px; min-height: 210px; padding: 34px 22px 24px; color: var(--ink); box-shadow: 0 12px 24px rgba(142,27,58,.14); transition: transform .4s var(--pop), box-shadow .4s var(--pop); }
-  .who-item b { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.05; }
+  .who-item b { font-family: "Caveat", "Segoe Print", cursive; font-weight: 700; font-size: clamp(40px, 3.6vw, 54px); line-height: .9; color: var(--cherry); text-wrap: balance; }
   .who-item::before { content: ""; position: absolute; top: -16px; left: 50%; width: 20px; height: 46px; margin-left: -10px; border: 3px solid #A79CBB; border-radius: 12px; transform: rotate(8deg); clip-path: inset(0 0 40% 0); }
   .who-item .ic { width: 58px; height: 58px; display: grid; place-items: center; font-size: 27px; background: rgba(255,255,255,.75); border-radius: 50%; transition: transform .5s var(--pop); }
   .who-item:nth-child(1) { background: var(--sage); transform: rotate(-3deg); }
@@ -168,6 +169,8 @@
   .work .phone { position: absolute; width: 24%; right: 10px; bottom: -22px; padding: 4px; background: var(--ink); border-radius: 18px; transform: rotate(8deg); box-shadow: 0 10px 20px rgba(43,31,35,.25); transition: transform .5s var(--pop); }
   .work .phone img { border-radius: 14px; aspect-ratio: 9 / 17; object-fit: cover; object-position: top; }
   .work-body { padding: 0 10px; }
+  .nw { white-space: nowrap; }
+  @media (max-width: 640px) { .br-lg { display: none; } }
   .play .works { grid-template-columns: minmax(0, 560px); justify-content: center; }
   .play .work:nth-child(1) .work-img { background: var(--sage); }
   .work-body h3 { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 44px); color: var(--cherry); margin-bottom: 12px; }
@@ -356,7 +359,7 @@
     .who .sec-head { padding: 32px 22px 30px; margin-bottom: 48px; }
     .who-grid { gap: 34px 16px; }
     .who-item { min-height: 170px; padding: 28px 14px 18px; gap: 18px; }
-    .who-item b { font-size: 21px; }
+    .who-item b { font-size: 38px; }
     .who-item .ic { width: 46px; height: 46px; font-size: 22px; }
     .who-item:nth-child(2), .js .who-item.reveal.in:nth-child(2) { transform: rotate(2deg) translateY(16px); }
     .who-item:nth-child(4), .js .who-item.reveal.in:nth-child(4) { transform: rotate(3deg) translateY(10px); }
@@ -541,7 +544,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Cara Tempahan</span>
-      <h2>Tak susah pun. Kita buat satu-satu.</h2>
+      <h2>Tak susah pun. Kita<br class="br-lg"> buat <span class="nw">satu-satu.</span></h2>
       <svg class="curve" viewBox="0 0 220 26" aria-hidden="true" focusable="false"><path d="M3 18 C 40 4, 70 4, 104 14 S 170 26, 217 8"/></svg>
       <span class="say" aria-hidden="true">senang je!</span>
     </div>
