@@ -138,17 +138,12 @@
   .who .eyebrow { background: var(--pink); } .who .eyebrow::after { border-top-color: var(--pink); }
   .who h2 { font-size: clamp(38px, 5vw, 62px); }
   .who-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 760px; margin: 0 auto; }
-  .who-item { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 30px; min-height: 210px; padding: 34px 22px 24px; color: var(--ink); box-shadow: 0 12px 24px rgba(142,27,58,.14); transition: transform .4s var(--pop), box-shadow .4s var(--pop); }
-  .who-item b { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3vw, 44px); line-height: 1.02; letter-spacing: -.01em; color: var(--cherry); text-wrap: balance; }
-  .who-item::before { content: ""; position: absolute; top: -16px; left: 50%; width: 20px; height: 46px; margin-left: -10px; border: 3px solid #A79CBB; border-radius: 12px; transform: rotate(8deg); clip-path: inset(0 0 40% 0); }
-  .who-item .ic { width: 58px; height: 58px; display: grid; place-items: center; color: var(--cherry); background: rgba(255,255,255,.75); border-radius: 50%; transition: transform .5s var(--pop); }
-  .who-item:nth-child(1) { background: var(--sage); transform: rotate(-3deg); }
-  .who-item:nth-child(2) { background: var(--sky); transform: rotate(2deg) translateY(26px); }
-  .who-item:nth-child(3) { background: var(--lilac); transform: rotate(-1.5deg); }
-  .who-item:nth-child(4) { background: var(--butter); transform: rotate(3deg) translateY(18px); }
-  .who-item:hover { transform: rotate(0) translateY(-8px); box-shadow: 0 20px 34px rgba(142,27,58,.2); }
-  .who-item:hover .ic { transform: rotate(-16deg) scale(1.12); }
-  .who-item .ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .who-item { position: relative; display: flex; align-items: flex-start; min-height: 168px; padding: 46px 30px 30px; color: #5C1424; box-shadow: 0 10px 22px rgba(92,20,36,.12); transition: transform .4s var(--pop), box-shadow .4s var(--pop); }
+  .who-item b { font-family: var(--sans); font-weight: 600; font-size: clamp(22px, 2.1vw, 26px); line-height: 1.28; letter-spacing: -.01em; color: #5C1424; text-align: left; }
+  .who-item::before { content: ""; position: absolute; top: -20px; left: 30px; width: 18px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50'%3E%3Cpath d='M7 36V11a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V15' fill='none' stroke='%238F8AA3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(-6deg); }
+  .who-item:nth-child(1) { background: var(--sage); transform: rotate(-1.5deg); }
+  .who-item:nth-child(2) { background: var(--sky); transform: rotate(1.5deg); }
+  .who-item:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 16px 30px rgba(92,20,36,.16); }
 
   /* ---------- checker band ---------- */
   .checker-band { height: 24px; background: conic-gradient(var(--cherry) 25%, var(--pink) 0 50%, var(--cherry) 0 75%, var(--pink) 0) 0 0 / 24px 24px; }
@@ -289,11 +284,9 @@
   .js .who .sec-head.reveal.in { transform: rotate(-1.5deg); }
   .js .who-item.reveal { transition: opacity .6s var(--ease), transform .7s var(--pop), box-shadow .4s var(--pop); }
   .js .who-item.reveal:not(.in) { transform: translateY(50px) rotate(0) scale(.9); }
-  .js .who-item.reveal.in:nth-child(1) { transform: rotate(-3deg); }
-  .js .who-item.reveal.in:nth-child(2) { transform: rotate(2deg) translateY(26px); }
-  .js .who-item.reveal.in:nth-child(3) { transform: rotate(-1.5deg); }
-  .js .who-item.reveal.in:nth-child(4) { transform: rotate(3deg) translateY(18px); }
-  .js .who-item.reveal.in:hover { transform: rotate(0) translateY(-8px); transition-delay: 0s; }
+  .js .who-item.reveal.in:nth-child(1) { transform: rotate(-1.5deg); }
+  .js .who-item.reveal.in:nth-child(2) { transform: rotate(1.5deg); }
+  .js .who-item.reveal.in:hover { transform: rotate(0) translateY(-6px); transition-delay: 0s; }
   .js .work.reveal { transition: opacity .7s var(--ease), transform .8s var(--pop), box-shadow .45s var(--pop); }
   .js .work.reveal.in:nth-child(1) { transform: rotate(-1.5deg); }
   .js .work.reveal.in:nth-child(2) { transform: rotate(1.5deg) translateY(40px); }
@@ -362,13 +355,9 @@
     .who, #kerja, #cara { padding: 80px 0 90px; }
     .pakej-sec { padding: 90px 0 90px; }
     .who .sec-head { padding: 32px 22px 30px; margin-bottom: 48px; }
-    .who-grid { gap: 34px 16px; }
-    .who-item { min-height: 170px; padding: 28px 14px 18px; gap: 18px; }
-    .who-item b { font-size: 30px; }
-    .who-item .ic { width: 46px; height: 46px; }
-    .who-item .ic svg { width: 23px; height: 23px; }
-    .who-item:nth-child(2), .js .who-item.reveal.in:nth-child(2) { transform: rotate(2deg) translateY(16px); }
-    .who-item:nth-child(4), .js .who-item.reveal.in:nth-child(4) { transform: rotate(3deg) translateY(10px); }
+    .who-grid { grid-template-columns: 1fr; gap: 40px; max-width: 330px; }
+    .who-item { min-height: 132px; padding: 42px 26px 26px; }
+    .who-item b { font-size: 22px; }
     #kerja .sec-head, .pakej-sec .sec-head { margin-bottom: 50px; }
     #cara .sec-head { margin-bottom: 70px; }
     #kerja .badge { right: -2%; top: -62px; width: 92px; height: 92px; font-size: 11px; }
@@ -464,8 +453,8 @@
       <h2>Macam-macam boleh, bukan untuk bisnes sahaja!</h2>
     </div>
     <div class="who-grid">
-      <div class="who-item reveal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg></span><b>Kedai online &amp; bisnes kecil</b></div>
-      <div class="who-item reveal" style="--d:.08s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21v-8l7-5 7 5v8"/><path d="M12 3v5"/><path d="M12 3l3 1.5-3 1.5"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span><b>Sekolah, madrasah &amp; masjid</b></div>
+      <div class="who-item reveal"><b>Kedai online &amp;<br>bisnes kecil</b></div>
+      <div class="who-item reveal" style="--d:.08s"><b>Sekolah, madrasah<br>&amp; masjid</b></div>
     </div>
   </div>
 </section>
