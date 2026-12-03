@@ -229,6 +229,21 @@
   .note { margin: 50px auto 0; text-align: center; font-size: 15px; font-weight: 600; max-width: 620px; background: var(--butter); padding: 12px 20px; transform: rotate(-.8deg); box-shadow: 0 8px 18px rgba(142,27,58,.1); }
 
   /* ---------- cara (sky + clouds, notepad) ---------- */
+  /* Soalan lazim */
+  #soalan { padding: 110px 0 110px; background: var(--cream); }
+  #soalan .sec-head { text-align: center; margin: 0 auto 54px; max-width: 760px; }
+  #soalan .sec-head p { margin-inline: auto; }
+  .faq { display: grid; gap: 16px; max-width: 760px; margin: 0 auto; }
+  .faq details { background: var(--paper); border: 2px solid var(--cherry); border-radius: 18px; box-shadow: 4px 4px 0 var(--pink-d); transition: transform .2s; }
+  .faq details[open] { transform: rotate(-.4deg); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; font-weight: 700; font-size: 18px; color: var(--cherry); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--pink-2); color: var(--cherry); font-size: 22px; line-height: 1; transition: transform .25s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq summary:focus-visible { outline: 3px solid var(--pink-d); outline-offset: 3px; border-radius: 16px; }
+  .faq details p { margin: 0; padding: 0 24px 22px; color: var(--ink-80); }
+  @media (max-width: 640px) { #soalan { padding: 80px 0; } .faq summary { font-size: 16.5px; padding: 18px 18px; } .faq details p { padding: 0 18px 20px; font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .faq details, .faq summary::after { transition: none; } .faq details[open] { transform: none; } }
   #cara { padding: 120px 0 120px; background: linear-gradient(var(--sky) 0 70%, var(--sky-2)); overflow: hidden; }
   #cara .cloud { position: absolute; fill: #fff; }
   #cara .cloud.c1 { width: 220px; left: -40px; top: 60px; animation: drift 18s ease-in-out infinite; }
@@ -562,6 +577,29 @@
   </div>
 </section>
 
+<section id="soalan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Soalan Lazim</span>
+      <h2>Ada soalan? Ni jawapannya.</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Boleh minta ubah berapa kali?</summary>
+        <p>Boleh minta pembetulan sehingga 3 kali semasa semakan draf.</p>
+      </details>
+      <details>
+        <summary>Macam mana cara bayaran?</summary>
+        <p>Deposit 50% dibayar dahulu sebelum kerja dimulakan, dan baki 50% dibayar bila website siap.</p>
+      </details>
+      <details>
+        <summary>Lepas website siap, kalau nak tukar harga atau gambar, ada caj?</summary>
+        <p>Ada tempoh jaminan 1 bulan selepas website siap. Dalam tempoh tu, perubahan adalah percuma. Selepas sebulan, caj RM20 bagi setiap perubahan.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section id="playground" class="play">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -571,7 +609,7 @@
     </div>
     <div class="works">
       <a class="work reveal" href="desktop/">
-        <div class="work-img"><img src="img/kerja-desktop.jpg" alt="Ayiyaaaa Desktop: wallpaper desktop tema Mesin Gula-gula"></div>
+        <div class="work-img"><img src="img/kerja-desktop.jpg" alt="Ayiyaaaa Desktop: wallpaper desktop tema Sunroom Desk"></div>
         <div class="work-body">
           <h3>Ayiyaaaa Desktop</h3>
           <p>Reka wallpaper desktop comel sendiri, lengkap dengan jam, to-do, kalendar dan timer fokus. Ada banyak tema untuk dipilih.</p>
