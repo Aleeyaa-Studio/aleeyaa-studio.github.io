@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo Sistem Pengurusan Kedai · Ayiyaaaa Studio</title>
+<meta name="description" content="Contoh demo sistem pengurusan kedai oleh Ayiyaaaa Studio. Data rekaan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&display=swap">
+<style>
+/* Demo: kedai (pelanggan) + panel owner. Data rekaan, simpan dalam localStorage sahaja. */
+:root{--cream:#FFF8F0;--paper:#FFFFFF;--line:#EADFD6;--ink:#2B1F23;--mute:#7A6A6F;--cherry:#8E1B3A;--cherry-2:#B23A5A;--pink:#FFE3EE;
+  --green:#2F7D5B;--green-bg:#E3F4EA;--amber:#9A6200;--amber-bg:#FFF1D6;--blue:#2E5E9E;--blue-bg:#E4EEFB;--grey-bg:#F1ECE8;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry-2);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding:8px 16px;text-align:center}
+.demo-bar b{background:#fff;color:var(--ink);border-radius:999px;padding:1px 10px;font-size:11px;letter-spacing:.08em}
+.demo-bar a,.demo-bar button{color:#fff;background:none;border:0;text-decoration:underline;padding:0;font-size:13px}
+
+.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--cherry);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px}
+.brand h1{margin:0;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1}
+.brand small{display:block;color:var(--mute);font-size:12px}
+.switch{display:flex;background:var(--grey-bg);border-radius:12px;padding:4px;gap:4px}
+.switch button{border:0;background:none;border-radius:9px;padding:8px 16px;font-weight:600;color:var(--mute)}
+.switch button[aria-selected=true]{background:var(--paper);color:var(--cherry);box-shadow:0 1px 3px rgba(43,31,35,.12)}
+
+/* ---------- kedai (pelanggan) ---------- */
+.shop{max-width:1240px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.shop h2,.panel h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:0}
+.lead{color:var(--mute);margin:6px 0 20px}
+.closed{background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:12px 16px;font-weight:600;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{aspect-ratio:4/3;display:grid;place-items:center}
+.prod .pic svg{width:46%;height:auto}
+.prod .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod b{font-size:15px}
+.prod .meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px}
+.prod .price{color:var(--ink);font-weight:700;font-size:16px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:auto}
+.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font-weight:700;font-size:18px;line-height:1}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.soldout{font-size:12px;font-weight:700;color:var(--cherry);background:var(--pink);border-radius:999px;padding:2px 8px}
+.cart{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;position:sticky;top:84px}
+.cart h3{margin:0 0 12px;font-size:17px}
+.lines{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;font-size:14px}
+.lines li{display:flex;justify-content:space-between;gap:10px}
+.empty{color:var(--mute);font-size:14px;margin:0 0 12px}
+.total{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;margin-bottom:14px;font-weight:700;font-size:17px}
+label.f{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;min-height:40px}
+.in:focus{border-color:var(--cherry-2);outline:none}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg input:checked+span{color:var(--cherry);font-weight:700}
+.seg label:has(input:checked){border-color:var(--cherry);background:var(--pink)}
+.btn{border:0;border-radius:12px;background:var(--cherry);color:#fff;font-weight:700;padding:12px 16px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%;margin-top:16px}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:13px;border-radius:10px}
+.hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+
+/* ---------- owner ---------- */
+.owner{max-width:1240px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px;position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+.side button{border:0;background:none;text-align:left;border-radius:10px;padding:10px 12px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:10px}
+.side button svg{width:18px;height:18px;flex:none}
+.side button[aria-selected=true]{background:var(--pink);color:var(--cherry)}
+.side .badge{margin-left:auto;background:var(--cherry);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.panel{min-width:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ph p{margin:4px 0 0;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi b{display:block;font-size:26px;line-height:1.2;margin-top:2px}
+.kpi small{color:var(--mute);font-size:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 12px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qa{border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.qa b{font-size:14px}.qa span{font-size:12px;color:var(--mute)}
+.qa:hover{border-color:var(--cherry-2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-baru{background:var(--blue-bg);color:var(--blue)}.s-sedia{background:var(--amber-bg);color:var(--amber)}
+.s-hantar{background:var(--pink);color:var(--cherry)}.s-selesai{background:var(--green-bg);color:var(--green)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
+.stock{display:flex;align-items:center;gap:6px}
+.stock input{width:70px}
+.low{color:var(--cherry);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:46px;background:var(--cherry);border-radius:8px 8px 3px 3px;min-height:3px}
+.bar.today i{background:var(--cherry-2)}
+.bar span{font-size:12px;color:var(--mute)}
+.bar em{font-style:normal;font-size:11px;font-weight:700}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:1fr auto;gap:4px}
+.rank .track{grid-column:1/3;height:8px;background:var(--grey-bg);border-radius:99px;overflow:hidden}
+.rank .track i{display:block;height:100%;background:var(--cherry)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toggle:last-child{border-bottom:0}
+.toggle small{display:block;color:var(--mute);font-size:12px}
+.sw{position:relative;width:46px;height:26px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;background:#d6ccc5;border-radius:99px;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+i{background:var(--green)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid var(--cherry-2);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.muted{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:980px){
+  .shop{grid-template-columns:1fr}.cart{position:static}
+  .owner{grid-template-columns:1fr}
+  .side{position:static;flex-direction:row;overflow-x:auto;padding:6px;scrollbar-width:none}
+  .side button{white-space:nowrap;flex:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .top-in{padding:10px 14px}.switch{width:100%}.switch button{flex:1}
+  .shop,.owner{padding:18px 14px 50px}
+  .shop h2,.panel h2{font-size:28px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prod .bd{padding:10px}
+  .quick{grid-template-columns:1fr 1fr}
+  /* jadual jadi kad */
+  table.rsp thead{display:none}
+  table.rsp,table.rsp tbody,table.rsp tr,table.rsp td{display:block;width:100%}
+  table.rsp tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--paper)}
+  table.rsp td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  table.rsp td::before{content:attr(data-l);color:var(--mute);font-size:12px;font-weight:600}
+  .card.flat{background:none;border:0;padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>DEMO</b><span>Contoh sistem pengurusan oleh Ayiyaaaa Studio. Semua nama, harga & pesanan ialah data rekaan, disimpan dalam pelayar awak sahaja.</span><button type="button" id="reset">Set semula demo</button><a href="../../">← Ayiyaaaa Studio</a></div>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="logo" aria-hidden="true">D</span><div><h1 id="shopName">Dapur Manis</h1><small>kedai demo · kek & pastri</small></div></div>
+  <div class="switch" role="tablist" aria-label="Paparan">
+    <button role="tab" id="t-shop" aria-selected="true" aria-controls="v-shop">Kedai (pelanggan)</button>
+    <button role="tab" id="t-owner" aria-selected="false" aria-controls="v-owner">Panel owner</button>
+  </div>
+</div></header>
+
+<!-- ================= KEDAI ================= -->
+<main id="v-shop" class="shop" role="tabpanel" aria-labelledby="t-shop">
+  <section>
+    <h2>Menu hari ini</h2>
+    <p class="lead">Pilih kuantiti, isi butiran dan hantar pesanan. Pesanan akan terus masuk ke panel owner.</p>
+    <div class="closed" id="closedMsg" hidden>Kedai ditutup sementara. Pesanan baharu tidak diterima buat masa ini.</div>
+    <div class="grid" id="menu"></div>
+  </section>
+  <aside class="cart" aria-labelledby="cartTitle">
+    <h3 id="cartTitle">Pesanan awak</h3>
+    <ul class="lines" id="lines"></ul>
+    <p class="empty" id="cartEmpty">Belum ada item dipilih.</p>
+    <div class="total"><span>Jumlah</span><span class="num" id="cartTotal">RM0.00</span></div>
+    <form id="orderForm" novalidate>
+      <label class="f" for="cName">Nama</label><input class="in" id="cName" autocomplete="off" maxlength="40" required>
+      <label class="f" for="cPhone">No. telefon</label><input class="in" id="cPhone" inputmode="tel" autocomplete="off" maxlength="15" placeholder="cth. 012-345 6789" required>
+      <span class="f" style="display:block;font-size:13px;font-weight:600;margin:10px 0 4px">Cara terima</span>
+      <div class="seg"><label><input type="radio" name="how" value="Ambil sendiri" checked><span>Ambil sendiri</span></label><label><input type="radio" name="how" value="Penghantaran"><span>Penghantaran</span></label></div>
+      <label class="f" for="cNote">Nota (pilihan)</label><input class="in" id="cNote" maxlength="80" autocomplete="off" placeholder="cth. tulis 'Selamat Hari Jadi'">
+      <button class="btn full" id="placeBtn" disabled>Hantar pesanan</button>
+      <p class="hint">Ini demo, tiada bayaran atau mesej sebenar dihantar.</p>
+    </form>
+  </aside>
+</main>
+
+<!-- ================= OWNER ================= -->
+<div id="v-owner" class="owner" role="tabpanel" aria-labelledby="t-owner" hidden>
+  <nav class="side" role="tablist" aria-label="Menu owner" id="side">
+    <button role="tab" data-p="ringkasan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Ringkasan</button>
+    <button role="tab" data-p="pesanan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l1 18H5z"/><path d="M9 7a3 3 0 0 0 6 0"/></svg>Pesanan<span class="badge" id="newBadge" hidden>0</span></button>
+    <button role="tab" data-p="produk" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>Produk & stok</button>
+    <button role="tab" data-p="pelanggan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>Pelanggan</button>
+    <button role="tab" data-p="laporan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Laporan</button>
+    <button role="tab" data-p="tetapan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.3 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Kemudahan owner</button>
+  </nav>
+
+  <section class="panel" data-panel="ringkasan">
+    <div class="ph"><div><h2>Selamat datang, owner</h2><p id="todayLbl"></p></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Jualan hari ini</span><b class="num" id="kSales">RM0</b><small id="kSalesN"></small></div>
+      <div class="kpi"><span>Pesanan baharu</span><b class="num" id="kNew">0</b><small>perlu disahkan</small></div>
+      <div class="kpi"><span>Dalam proses</span><b class="num" id="kProc">0</b><small>disediakan / dihantar</small></div>
+      <div class="kpi"><span>Stok rendah</span><b class="num" id="kLow">0</b><small>produk ≤ 3 unit</small></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Pesanan terkini</h3><table class="rsp"><thead><tr><th>No.</th><th>Pelanggan</th><th>Jumlah</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+      <div class="card"><h3>Tindakan pantas</h3><div class="quick">
+        <button class="qa" data-q="new"><b>Semak pesanan baharu</b><span>Terus ke senarai</span></button>
+        <button class="qa" data-q="low"><b>Tambah stok</b><span>Produk hampir habis</span></button>
+        <button class="qa" data-q="sum"><b>Salin ringkasan hari ini</b><span>Untuk hantar ke WhatsApp</span></button>
+        <button class="qa" data-q="csv"><b>Muat turun CSV</b><span>Semua pesanan</span></button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="pesanan" hidden>
+    <div class="ph"><div><h2>Pesanan</h2><p>Tukar status bila pesanan bergerak. Pelanggan boleh dihubungi terus dari sini.</p></div></div>
+    <div class="filters" id="filters"></div>
+    <div class="card flat"><table class="rsp"><thead><tr><th>No.</th><th>Masa</th><th>Pelanggan</th><th>Item</th><th>Cara</th><th>Jumlah</th><th>Status</th><th></th></tr></thead><tbody id="orders"></tbody></table><p class="empty" id="ordersEmpty" hidden>Tiada pesanan dalam kategori ini.</p></div>
+  </section>
+
+  <section class="panel" data-panel="produk" hidden>
+    <div class="ph"><div><h2>Produk & stok</h2><p>Ubah harga dan stok. Produk yang dimatikan tak dipaparkan kepada pelanggan.</p></div><button class="btn sm" id="addProd">+ Tambah produk</button></div>
+    <div class="card flat"><table class="rsp"><thead><tr><th>Produk</th><th>Harga (RM)</th><th>Stok</th><th>Terjual</th><th>Dijual</th></tr></thead><tbody id="prods"></tbody></table></div>
+  </section>
+
+  <section class="panel" data-panel="pelanggan" hidden>
+    <div class="ph"><div><h2>Pelanggan</h2><p>Senarai dikumpul secara automatik daripada pesanan.</p></div></div>
+    <div class="card flat"><table class="rsp"><thead><tr><th>Nama</th><th>Telefon</th><th>Pesanan</th><th>Jumlah belanja</th><th>Terakhir</th></tr></thead><tbody id="custs"></tbody></table></div>
+  </section>
+
+  <section class="panel" data-panel="laporan" hidden>
+    <div class="ph"><div><h2>Laporan</h2><p>Jualan 7 hari terakhir (pesanan yang tidak dibatalkan).</p></div></div>
+    <div class="two">
+      <div class="card"><h3>Jualan harian</h3><div class="bars" id="bars" role="img" aria-label="Carta jualan 7 hari"></div></div>
+      <div class="card"><h3>Produk paling laris</h3><ol class="rank" id="rank"></ol></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="tetapan" hidden>
+    <div class="ph"><div><h2>Kemudahan owner</h2><p>Alat kecil yang jimatkan masa owner setiap hari.</p></div></div>
+    <div class="two">
+      <div class="card"><h3>Kawalan kedai</h3>
+        <div class="toggle"><div><b>Kedai dibuka</b><small>Matikan untuk tutup tempahan sementara (cuti, stok habis).</small></div><label class="sw"><input type="checkbox" id="optOpen"><i></i><span class="sr">Kedai dibuka</span></label></div>
+        <div class="toggle"><div><b>Terima penghantaran</b><small>Jika dimatikan, pelanggan hanya boleh ambil sendiri.</small></div><label class="sw"><input type="checkbox" id="optDeliver"><i></i><span class="sr">Terima penghantaran</span></label></div>
+        <div class="toggle"><div><b>Amaran stok rendah</b><small>Tandakan produk bila stok tinggal 3 atau kurang.</small></div><label class="sw"><input type="checkbox" id="optLow"><i></i><span class="sr">Amaran stok rendah</span></label></div>
+        <label class="f" for="optName">Nama kedai</label><input class="in" id="optName" maxlength="30">
+      </div>
+      <div class="card"><h3>Alat pantas</h3><div class="quick">
+        <button class="qa" data-q="sum"><b>Salin ringkasan hari ini</b><span>Jualan & pesanan, sedia untuk WhatsApp</span></button>
+        <button class="qa" data-q="csv"><b>Muat turun CSV</b><span>Buka dalam Excel / Google Sheets</span></button>
+        <button class="qa" data-q="print"><b>Cetak senarai sediaan</b><span>Item yang perlu dibuat hari ini</span></button>
+        <button class="qa" data-q="done"><b>Selesaikan semua yang dihantar</b><span>Kemas kini status sekali gus</span></button>
+      </div></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm = n => 'RM' + n.toFixed(2);
+const pad = n => String(n).padStart(2, '0');
+const KEY = 'ayiyaaaa-demo-pengurusan-v1';
+const STATUS = { baru: 'Baru', sedia: 'Disediakan', hantar: 'Dihantar', selesai: 'Selesai' };
+const HARI = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const dayKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+
+// Ikon produk ringkas (SVG), tiada gambar luar
+const ICON = {
+  kek: c => `<svg viewBox="0 0 64 64"><rect x="10" y="30" width="44" height="22" rx="4" fill="${c}"/><rect x="10" y="40" width="44" height="4" fill="#fff" opacity=".6"/><path d="M10 34c6 5 10-5 15 0s10-5 15 0 10-5 14 0V30H10z" fill="#fff"/><rect x="30" y="16" width="4" height="12" rx="2" fill="#E0384F"/><path d="M32 8c3 3 3 6 0 7-3-1-3-4 0-7z" fill="#F2B544"/></svg>`,
+  tart: c => `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="24" ry="10" fill="${c}"/><ellipse cx="32" cy="36" rx="20" ry="7" fill="#FFE08A"/><circle cx="24" cy="35" r="3" fill="#E0384F"/><circle cx="34" cy="33" r="3" fill="#E0384F"/><circle cx="40" cy="37" r="3" fill="#E0384F"/></svg>`,
+  cookie: c => `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="${c}"/><circle cx="25" cy="28" r="3" fill="#5B3A24"/><circle cx="37" cy="26" r="2.5" fill="#5B3A24"/><circle cx="38" cy="39" r="3" fill="#5B3A24"/><circle cx="26" cy="41" r="2.5" fill="#5B3A24"/></svg>`,
+  roll: c => `<svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="22" rx="11" fill="${c}"/><circle cx="20" cy="35" r="8" fill="#fff"/><path d="M20 35m-4 0a4 4 0 1 0 8 0a2 2 0 1 0-4 0" fill="none" stroke="${c}" stroke-width="2"/></svg>`,
+  cup: c => `<svg viewBox="0 0 64 64"><path d="M16 28h32l-4 24H20z" fill="${c}"/><path d="M14 28c0-8 8-14 18-14s18 6 18 14z" fill="#FFF3E6"/><circle cx="32" cy="12" r="4" fill="#E0384F"/></svg>`,
+  box: c => `<svg viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="28" rx="3" fill="${c}"/><rect x="10" y="18" width="44" height="9" rx="3" fill="${c}" opacity=".8"/><rect x="29" y="18" width="6" height="34" fill="#fff" opacity=".7"/></svg>`
+};
+const BG = ['#FCE7EE','#FFF1D6','#F3E7DA','#E8F1E4','#E6EEFA','#F6E7F5'];
+
+function seed() {
+  const P = [
+    { id: 'p1', n: 'Kek Coklat Moist (1kg)', p: 65, s: 6, ic: 'kek', c: '#6B3A2A', on: true },
+    { id: 'p2', n: 'Tart Strawberi (6 biji)', p: 24, s: 12, ic: 'tart', c: '#E9B872', on: true },
+    { id: 'p3', n: 'Biskut Choc Chip (balang)', p: 18, s: 2, ic: 'cookie', c: '#D9A066', on: true },
+    { id: 'p4', n: 'Swiss Roll Pandan', p: 22, s: 9, ic: 'roll', c: '#8DBF6A', on: true },
+    { id: 'p5', n: 'Cupcake Red Velvet (4 biji)', p: 20, s: 3, ic: 'cup', c: '#B23A5A', on: true },
+    { id: 'p6', n: 'Set Hadiah Mini', p: 45, s: 5, ic: 'box', c: '#C9A0DC', on: true }
+  ];
+  const names = [['Aina','011-2233 4455'],['Hafiz','013-998 1122'],['Mei Ling','016-447 2210'],['Sofia','012-765 4321'],['Arif','019-330 8877'],['Kavitha','017-221 6655'],['Nurul','014-552 1188']];
+  const O = []; let no = 1001; const now = new Date();
+  // 7 hari ke belakang, 1–4 pesanan sehari (data rekaan tetap supaya demo sama setiap kali)
+  const plan = [[2,1],[3,0],[1,4],[4,2],[2,3],[3,5],[4,1]];
+  plan.forEach(([count, off], di) => {
+    const d = new Date(now); d.setDate(now.getDate() - (6 - di));
+    for (let k = 0; k < count; k++) {
+      const c = names[(off + k * 3 + di) % names.length];
+      const a = P[(di + k) % P.length], b = P[(di + k + 2) % P.length];
+      const items = [{ id: a.id, q: 1 + ((k + di) % 2) }]; if ((k + di) % 3 === 0) items.push({ id: b.id, q: 1 });
+      const isToday = di === 6, isYest = di === 5;
+      let t = new Date(d); t.setHours(9 + k * 3, (k * 17 + di * 7) % 60, 0, 0);
+      if (isToday) { const s0 = new Date(now); s0.setHours(0, 0, 0, 0); t = new Date(s0.getTime() + (now - s0) * (k + 1) / (count + 1)); }
+      const st = isToday ? ['baru','baru','sedia','hantar'][k] : isYest ? (k === 0 ? 'hantar' : 'selesai') : 'selesai';
+      O.push({ no: no++, at: t.getTime(), name: c[0], phone: c[1], how: k % 2 ? 'Penghantaran' : 'Ambil sendiri', note: '', items, st });
+    }
+  });
+  return { prods: P, orders: O, opt: { open: true, deliver: true, low: true, name: 'Dapur Manis' } };
+}
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !S.prods) S = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const prod = id => S.prods.find(p => p.id === id);
+const orderTotal = o => o.items.reduce((t, i) => t + (prod(i.id) ? prod(i.id).p : 0) * i.q, 0);
+const itemsTxt = o => o.items.map(i => (prod(i.id) ? prod(i.id).n : 'Produk dibuang') + ' ×' + i.q).join(', ');
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); };
+const sold = id => S.orders.reduce((t, o) => t + o.items.filter(i => i.id === id).reduce((a, i) => a + i.q, 0), 0);
+const tm = ts => { const d = new Date(ts), today = dayKey(new Date()) === dayKey(d); return (today ? 'Hari ini' : d.getDate() + ' ' + BULAN[d.getMonth()]) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+
+/* ---------- tukar paparan ---------- */
+function view(v) {
+  const shop = v === 'shop';
+  $('#t-shop').setAttribute('aria-selected', shop); $('#t-owner').setAttribute('aria-selected', !shop);
+  $('#v-shop').hidden = !shop; $('#v-owner').hidden = shop;
+  shop ? drawShop() : drawOwner();
+  scrollTo({ top: 0 });
+}
+$('#t-shop').onclick = () => view('shop'); $('#t-owner').onclick = () => view('owner');
+let panel = 'ringkasan';
+function go(p) { panel = p; $$('#side button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); $$('[data-panel]').forEach(s => s.hidden = s.dataset.panel !== p); drawOwner(); }
+$('#side').onclick = e => { const b = e.target.closest('button[data-p]'); if (b) go(b.dataset.p); };
+
+/* ---------- kedai ---------- */
+const cart = {};
+function drawShop() {
+  $('#shopName').textContent = S.opt.name;
+  $('#closedMsg').hidden = S.opt.open;
+  const list = S.prods.filter(p => p.on);
+  $('#menu').innerHTML = list.map((p, i) => {
+    const q = cart[p.id] || 0, out = p.s <= 0;
+    return `<article class="prod"><div class="pic" style="background:${BG[i % BG.length]}">${(ICON[p.ic] || ICON.box)(esc(p.c))}</div><div class="bd"><b>${esc(p.n)}</b>
+      <div class="meta"><span class="price num">${rm(p.p)}</span>${out ? '<span class="soldout">Habis</span>' : `<span>${p.s} tersedia</span>`}</div>
+      <div class="qty"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Kurang ${esc(p.n)}" ${q ? '' : 'disabled'}>−</button><span class="num" aria-live="polite">${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Tambah ${esc(p.n)}" ${out || q >= p.s || !S.opt.open ? 'disabled' : ''}>+</button></div></div></article>`;
+  }).join('');
+  const ids = Object.keys(cart).filter(id => cart[id] > 0 && prod(id));
+  $('#lines').innerHTML = ids.map(id => `<li><span>${esc(prod(id).n)} ×${cart[id]}</span><span class="num">${rm(prod(id).p * cart[id])}</span></li>`).join('');
+  $('#cartEmpty').hidden = ids.length > 0;
+  $('#cartTotal').textContent = rm(ids.reduce((t, id) => t + prod(id).p * cart[id], 0));
+  const dl = document.querySelector('input[name=how][value=Penghantaran]');
+  dl.disabled = !S.opt.deliver; dl.closest('label').style.opacity = S.opt.deliver ? 1 : .4;
+  if (!S.opt.deliver) document.querySelector('input[name=how][value="Ambil sendiri"]').checked = true;
+  $('#placeBtn').disabled = !ids.length || !S.opt.open;
+}
+$('#menu').onclick = e => { const b = e.target.closest('button[data-id]'); if (!b) return; const p = prod(b.dataset.id); cart[p.id] = Math.max(0, Math.min(p.s, (cart[p.id] || 0) + +b.dataset.d)); drawShop(); };
+$('#orderForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#cName').value.trim(), phone = $('#cPhone').value.trim();
+  if (!name || !/^[0-9+\-\s]{9,15}$/.test(phone)) { toast('Isi nama dan nombor telefon yang sah.'); (name ? $('#cPhone') : $('#cName')).focus(); return; }
+  const items = Object.keys(cart).filter(id => cart[id] > 0).map(id => ({ id, q: cart[id] }));
+  if (!items.length) return;
+  items.forEach(i => { prod(i.id).s -= i.q; });
+  const no = Math.max(1000, ...S.orders.map(o => o.no)) + 1;
+  S.orders.push({ no, at: Date.now(), name, phone, how: document.querySelector('input[name=how]:checked').value, note: $('#cNote').value.trim(), items, st: 'baru' });
+  save(); Object.keys(cart).forEach(k => delete cart[k]); e.target.reset(); drawShop();
+  toast('Pesanan #' + no + ' dihantar! Buka “Panel owner” untuk lihat.');
+};
+
+/* ---------- owner ---------- */
+let filter = 'semua';
+function drawOwner() {
+  const today = dayKey(new Date()), live = S.orders.filter(o => o.st !== 'batal');
+  const tOrders = live.filter(o => dayKey(new Date(o.at)) === today);
+  const nNew = S.orders.filter(o => o.st === 'baru').length;
+  $('#newBadge').hidden = !nNew; $('#newBadge').textContent = nNew;
+  const low = S.prods.filter(p => p.on && p.s <= 3);
+  if (panel === 'ringkasan') {
+    const d = new Date(); $('#todayLbl').textContent = HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + S.opt.name + (S.opt.open ? ' dibuka' : ' ditutup sementara');
+    $('#kSales').textContent = rm(tOrders.reduce((t, o) => t + orderTotal(o), 0));
+    $('#kSalesN').textContent = tOrders.length + ' pesanan';
+    $('#kNew').textContent = nNew;
+    $('#kProc').textContent = S.orders.filter(o => o.st === 'sedia' || o.st === 'hantar').length;
+    $('#kLow').textContent = S.opt.low ? low.length : '–';
+    const rec = [...S.orders].sort((a, b) => b.at - a.at).slice(0, 5);
+    $('#recent').innerHTML = rec.map(o => `<tr><td data-l="No.">#${o.no}</td><td data-l="Pelanggan">${esc(o.name)}</td><td data-l="Jumlah" class="num">${rm(orderTotal(o))}</td><td data-l="Status"><span class="pill s-${o.st}">${STATUS[o.st]}</span></td></tr>`).join('');
+  }
+  if (panel === 'pesanan') {
+    const counts = { semua: S.orders.length }; Object.keys(STATUS).forEach(k => counts[k] = S.orders.filter(o => o.st === k).length);
+    $('#filters').innerHTML = [['semua', 'Semua'], ...Object.entries(STATUS)].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('');
+    const list = S.orders.filter(o => filter === 'semua' || o.st === filter).sort((a, b) => b.at - a.at);
+    $('#orders').innerHTML = list.map(o => `<tr><td data-l="No."><b>#${o.no}</b></td><td data-l="Masa" class="muted">${tm(o.at)}</td><td data-l="Pelanggan">${esc(o.name)}<br><span class="muted num">${esc(o.phone)}</span></td><td data-l="Item">${esc(itemsTxt(o))}${o.note ? `<br><span class="muted">“${esc(o.note)}”</span>` : ''}</td><td data-l="Cara">${esc(o.how)}</td><td data-l="Jumlah" class="num"><b>${rm(orderTotal(o))}</b></td>
+      <td data-l="Status"><select class="in sm" data-no="${o.no}" aria-label="Status pesanan #${o.no}">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${o.st === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+      <td data-l="Hubungi"><button class="btn ghost sm" data-wa="${o.no}">WhatsApp</button></td></tr>`).join('');
+    $('#ordersEmpty').hidden = list.length > 0;
+  }
+  if (panel === 'produk') {
+    $('#prods').innerHTML = S.prods.map(p => `<tr><td data-l="Produk"><b>${esc(p.n)}</b></td>
+      <td data-l="Harga (RM)"><input class="in sm num" type="number" min="0" step="0.5" value="${p.p}" data-k="p" data-id="${p.id}" aria-label="Harga ${esc(p.n)}" style="width:90px;min-height:34px;padding:5px 8px"></td>
+      <td data-l="Stok"><span class="stock"><input class="in num" type="number" min="0" step="1" value="${p.s}" data-k="s" data-id="${p.id}" aria-label="Stok ${esc(p.n)}" style="min-height:34px;padding:5px 8px">${S.opt.low && p.s <= 3 ? '<span class="low">rendah</span>' : ''}</span></td>
+      <td data-l="Terjual" class="num">${sold(p.id)}</td>
+      <td data-l="Dijual"><label class="sw"><input type="checkbox" data-k="on" data-id="${p.id}" ${p.on ? 'checked' : ''}><i></i><span class="sr">Jual ${esc(p.n)}</span></label></td></tr>`).join('');
+  }
+  if (panel === 'pelanggan') {
+    const m = {};
+    S.orders.forEach(o => { const k = o.phone.replace(/\D/g, ''); const c = m[k] || (m[k] = { name: o.name, phone: o.phone, n: 0, t: 0, last: 0 }); c.n++; c.t += orderTotal(o); if (o.at > c.last) { c.last = o.at; c.name = o.name; } });
+    $('#custs').innerHTML = Object.values(m).sort((a, b) => b.t - a.t).map(c => `<tr><td data-l="Nama"><b>${esc(c.name)}</b></td><td data-l="Telefon" class="num">${esc(c.phone)}</td><td data-l="Pesanan" class="num">${c.n}</td><td data-l="Jumlah belanja" class="num">${rm(c.t)}</td><td data-l="Terakhir" class="muted">${tm(c.last)}</td></tr>`).join('');
+  }
+  if (panel === 'laporan') {
+    const days = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+    const vals = days.map(d => live.filter(o => dayKey(new Date(o.at)) === dayKey(d)).reduce((t, o) => t + orderTotal(o), 0));
+    const max = Math.max(1, ...vals);
+    $('#bars').innerHTML = days.map((d, i) => `<div class="bar ${i === 6 ? 'today' : ''}"><em class="num">${vals[i] ? 'RM' + Math.round(vals[i]) : ''}</em><i style="height:${Math.round(vals[i] / max * 100)}%"></i><span>${i === 6 ? 'Hari ini' : HARI[d.getDay()].slice(0, 3)}</span></div>`).join('');
+    $('#bars').setAttribute('aria-label', 'Jualan 7 hari: ' + days.map((d, i) => HARI[d.getDay()] + ' ' + rm(vals[i])).join(', '));
+    const r = S.prods.map(p => ({ n: p.n, q: sold(p.id) })).sort((a, b) => b.q - a.q).slice(0, 5), top = Math.max(1, r[0] ? r[0].q : 1);
+    $('#rank').innerHTML = r.map(x => `<li><span>${esc(x.n)}</span><b class="num">${x.q} unit</b><span class="track"><i style="width:${Math.round(x.q / top * 100)}%"></i></span></li>`).join('');
+  }
+  if (panel === 'tetapan') {
+    $('#optOpen').checked = S.opt.open; $('#optDeliver').checked = S.opt.deliver; $('#optLow').checked = S.opt.low;
+    if (document.activeElement !== $('#optName')) $('#optName').value = S.opt.name;
+  }
+}
+$('#filters').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; drawOwner(); } };
+$('#orders').addEventListener('change', e => { const s = e.target.closest('select[data-no]'); if (!s) return; const o = S.orders.find(x => x.no === +s.dataset.no); o.st = s.value; save(); drawOwner(); toast('Pesanan #' + o.no + ' → ' + STATUS[o.st]); });
+$('#orders').addEventListener('click', e => { const b = e.target.closest('[data-wa]'); if (b) toast('Dalam sistem sebenar, butang ini buka WhatsApp pelanggan dengan mesej siap ditulis.'); });
+$('#prods').addEventListener('change', e => {
+  const el = e.target.closest('[data-k]'); if (!el) return; const p = prod(el.dataset.id);
+  if (el.dataset.k === 'on') p.on = el.checked; else { const v = Math.max(0, +el.value || 0); p[el.dataset.k] = el.dataset.k === 's' ? Math.round(v) : v; }
+  save(); drawOwner(); toast('Disimpan: ' + p.n);
+});
+$('#addProd').onclick = () => { const n = S.prods.length + 1; S.prods.push({ id: 'p' + Date.now(), n: 'Produk baharu ' + n, p: 10, s: 10, ic: 'box', c: '#C9A0DC', on: false }); save(); drawOwner(); toast('Produk ditambah (dimatikan). Ubah harga & hidupkan bila sedia.'); };
+['optOpen', 'optDeliver', 'optLow'].forEach(id => $('#' + id).addEventListener('change', e => { S.opt[{ optOpen: 'open', optDeliver: 'deliver', optLow: 'low' }[id]] = e.target.checked; save(); drawOwner(); toast('Tetapan disimpan'); }));
+$('#optName').addEventListener('input', e => { S.opt.name = e.target.value.trim().slice(0, 30) || 'Kedai saya'; $('#shopName').textContent = S.opt.name; save(); });
+
+/* ---------- kemudahan owner ---------- */
+function summary() {
+  const today = dayKey(new Date()), t = S.orders.filter(o => dayKey(new Date(o.at)) === today);
+  const d = new Date();
+  return `Ringkasan ${S.opt.name}, ${HARI[d.getDay()]} ${d.getDate()} ${BULAN[d.getMonth()]}\n` +
+    `Pesanan: ${t.length}\nJualan: ${rm(t.reduce((a, o) => a + orderTotal(o), 0))}\n` +
+    Object.entries(STATUS).map(([k, l]) => `${l}: ${S.orders.filter(o => o.st === k).length}`).join(' · ') +
+    (S.prods.some(p => p.on && p.s <= 3) ? `\nStok rendah: ${S.prods.filter(p => p.on && p.s <= 3).map(p => p.n).join(', ')}` : '');
+}
+function csv() {
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const rows = [['No', 'Tarikh', 'Nama', 'Telefon', 'Item', 'Cara', 'Nota', 'Jumlah (RM)', 'Status']].concat(
+    [...S.orders].sort((a, b) => a.at - b.at).map(o => { const d = new Date(o.at); return [o.no, dayKey(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()), o.name, o.phone, itemsTxt(o), o.how, o.note, orderTotal(o).toFixed(2), STATUS[o.st]]; }));
+  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pesanan-demo.csv'; document.body.append(a); a.click(); a.remove();
+  toast('CSV dimuat turun');
+}
+function printPrep() {
+  const need = {}; S.orders.filter(o => o.st === 'baru' || o.st === 'sedia').forEach(o => o.items.forEach(i => { if (prod(i.id)) need[i.id] = (need[i.id] || 0) + i.q; }));
+  const w = window.open('', '_blank'); if (!w) { toast('Benarkan pop-up untuk cetak.'); return; }
+  w.document.write('<!doctype html><meta charset="utf-8"><title>Senarai sediaan</title><body style="font-family:system-ui;padding:24px"><h2>Senarai sediaan · ' + esc(S.opt.name) + '</h2><p>Untuk pesanan Baru & Disediakan</p><ul>' +
+    (Object.keys(need).map(id => '<li style="font-size:18px;margin:6px 0">' + esc(prod(id).n) + ' — <b>' + need[id] + '</b></li>').join('') || '<li>Tiada item perlu disediakan.</li>') + '</ul><p style="color:#888">Demo Ayiyaaaa Studio · data rekaan</p></body>');
+  w.document.close(); w.focus(); w.print();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qa'); if (!b) return;
+  const q = b.dataset.q;
+  if (q === 'new') { filter = 'baru'; go('pesanan'); }
+  else if (q === 'low') go('produk');
+  else if (q === 'sum') { const t = summary(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Ringkasan disalin. Tampal di WhatsApp.'), () => { prompt('Salin ringkasan ini:', t); }); }
+  else if (q === 'csv') csv();
+  else if (q === 'print') printPrep();
+  else if (q === 'done') { let n = 0; S.orders.forEach(o => { if (o.st === 'hantar') { o.st = 'selesai'; n++; } }); save(); drawOwner(); toast(n ? n + ' pesanan ditandakan Selesai' : 'Tiada pesanan berstatus Dihantar'); }
+});
+$('#reset').onclick = () => { if (!confirm('Set semula demo kepada data asal?')) return; S = seed(); save(); Object.keys(cart).forEach(k => delete cart[k]); filter = 'semua'; drawShop(); drawOwner(); toast('Demo diset semula'); };
+
+drawShop();
+})();
+</script>
+</body>
+</html>
