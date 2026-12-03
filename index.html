@@ -168,6 +168,8 @@
   .work .phone { position: absolute; width: 24%; right: 10px; bottom: -22px; padding: 4px; background: var(--ink); border-radius: 18px; transform: rotate(8deg); box-shadow: 0 10px 20px rgba(43,31,35,.25); transition: transform .5s var(--pop); }
   .work .phone img { border-radius: 14px; aspect-ratio: 9 / 17; object-fit: cover; object-position: top; }
   .work-body { padding: 0 10px; }
+  .play .works { grid-template-columns: minmax(0, 560px); justify-content: center; }
+  .play .work:nth-child(1) .work-img { background: var(--sage); }
   .work-body h3 { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 44px); color: var(--cherry); margin-bottom: 12px; }
   .work-body p { margin: 0 0 22px; font-size: 16.5px; color: var(--ink-80); }
   .more { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; padding: 9px 18px; border: var(--bd); border-radius: 999px; color: var(--cherry); transition: transform .25s var(--pop), background-color .2s, color .2s; }
@@ -333,7 +335,7 @@
     html { scroll-padding-top: 120px; }
     .nav { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 62px auto; gap: 0 12px; height: auto; }
     nav { grid-column: 1 / -1; grid-row: 2; margin: 0 -6px; padding: 0 0 4px; justify-content: space-between; gap: 2px; }
-    nav a { font-size: 11.5px; letter-spacing: .1em; padding: 6px 8px; }
+    nav a { font-size: 11px; letter-spacing: .05em; padding: 6px 5px; white-space: nowrap; }
     .brand { gap: 8px; }
     .brand > span:last-child { font-size: 20px; gap: 4px; }
     .brand small { font-size: 18px; }
@@ -396,6 +398,7 @@
       <a href="#kerja">Hasil Kerja</a>
       <a href="#pakej">Pakej</a>
       <a href="#cara">Cara Tempahan</a>
+      <a href="#playground">Playground</a>
     </nav>
     <a class="btn btn-main btn-sm" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -550,6 +553,26 @@
         <li class="reveal" style="--d:.2s"><span class="n">03</span><b>Semak dulu</b><p>Saya akan tunjukkan draf. Kalau ada bahagian yang nak diubah, boleh maklumkan sebelum siap.</p></li>
         <li class="reveal" style="--d:.3s"><span class="n">04</span><b>Siap &amp; boleh dikongsi!</b><p>Bila semuanya dah okay, awak akan terima pautan website sendiri. Boleh terus kongsi di TikTok, Instagram, Facebook atau WhatsApp.</p></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section id="playground" class="play">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Playground</span>
+      <h2>Benda comel yang saya buat untuk suka-suka.</h2>
+      <p>Percuma. Boleh terus cuba dalam browser.</p>
+    </div>
+    <div class="works">
+      <a class="work reveal" href="desktop/">
+        <div class="work-img"><img src="img/kerja-desktop.jpg" alt="Ayiyaaaa Desktop: wallpaper desktop tema Mesin Gula-gula"></div>
+        <div class="work-body">
+          <h3>Ayiyaaaa Desktop</h3>
+          <p>Reka wallpaper desktop comel sendiri, lengkap dengan jam, to-do, kalendar dan timer fokus. Ada banyak tema untuk dipilih.</p>
+          <span class="more">Cuba sekarang →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
