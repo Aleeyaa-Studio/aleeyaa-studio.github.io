@@ -134,6 +134,14 @@ body{background:radial-gradient(circle,#7d543d45 1.4px,transparent 1.8px) 0 0/18
     if (d === li.d && n - li.t < 18) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     li = { d, t: n };
   }, true);
+  // Klik pun boleh sampai dua kali: tick hidup lalu terus mati. Abaikan klik kedua pada kotak tick yang sama dalam 80ms.
+  let lc = { el: null, t: -1e9 };
+  document.addEventListener('click', e => {
+    if (!e.target.matches || !e.target.matches('input[type=checkbox]')) return;
+    const n = performance.now();
+    if (e.target === lc.el && n - lc.t < 80) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    lc = { el: e.target, t: n };
+  }, true);
 })();
 const stage = document.querySelector('.stage');
 const clock = document.getElementById('time');
