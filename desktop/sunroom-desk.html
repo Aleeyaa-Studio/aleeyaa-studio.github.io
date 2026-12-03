@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayiyaaaa Desktop — Sunroom Desk</title>
+<style>
+:root{--ink:#32242b;--cream:#fff2d0;--mustard:#e6ad56;--plum:#3e3048;--rose:#e295a6;--sage:#afbf90}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(circle,#7d543d45 1.4px,transparent 1.8px) 0 0/18px 18px,linear-gradient(115deg,#efd38c,#e9b252 75%,#da9b47);color:var(--ink);font-family:"Courier New",monospace}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale,1));pointer-events:none;padding:40px 44px 105px;display:grid;grid-template-columns:277px 1006px 1fr;gap:22px}
+.column{min-width:0;min-height:0;display:flex;flex-direction:column;gap:22px}
+.panel{border:3px solid var(--ink);box-shadow:5px 6px var(--ink);border-radius:12px;overflow:hidden;background:var(--cream);min-width:0}
+.bar{margin:0;border-bottom:3px solid var(--ink);height:42px;display:flex;align-items:center;padding:0 15px;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+.clock .bar{background:#a7bd91}
+.clock-face{height:122px;padding:11px 14px 12px}
+#time{display:block;font:900 61px/.97 "Courier New",monospace;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#date{display:block;font-size:15px;font-weight:bold;margin-top:10px;line-height:1.18}
+.icon-space{flex:1;background:radial-gradient(#fcdfab27 1px,transparent 1.6px) 0 0/18px 18px,#47374b;box-shadow:5px 6px var(--ink),inset 0 0 0 5px #f4d09a}
+.icon-space .bar{background:#d9b9ca;color:var(--ink)}
+.room .bar{gap:12px}
+.room h1{margin:0;font:inherit}
+.room .bar small{margin-left:auto;font-size:13px;letter-spacing:.12em}
+.lights{display:flex;gap:6px}
+.lights i{width:13px;height:13px;border:2px solid var(--ink);background:#df8794;border-radius:3px}
+.lights i:nth-child(2){background:#efbc69}.lights i:nth-child(3){background:#a9bd88}
+.scene{position:relative;width:100%;aspect-ratio:250/160;isolation:isolate;background:var(--plum);overflow:hidden}
+.scene img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.sky{position:absolute;left:26%;top:10.625%;width:49.2%;height:23.125%;overflow:hidden}
+.cloud{position:absolute;left:-35%;top:21%;width:21%;height:31%;background:#fff2ce;clip-path:polygon(0 52%,14% 52%,14% 29%,30% 29%,30% 0,67% 0,67% 25%,83% 25%,83% 49%,100% 49%,100% 100%,0 100%);animation:drift 66s linear infinite;animation-delay:-28s}
+.cloud.two{top:64%;width:15%;height:24%;opacity:.86;animation-delay:-7s;animation-duration:89s}
+.cloud.three{top:14%;width:17%;height:25%;opacity:.8;animation-delay:-67s;animation-duration:106s}
+@keyframes drift{to{transform:translateX(950%)}}
+.mullion{position:absolute;left:48.4%;top:10.625%;width:2.8%;height:22.5%;background:linear-gradient(90deg,var(--ink) 0 14%,#f4e6bd 14% 86%,var(--ink) 86%)}
+.curtain{position:absolute;left:21.2%;top:9.4%;width:9.2%;height:47%;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 47%,91% 47%,91% 76%,78% 76%,78% 94%,62% 94%,62% 100%,0 100%);transform-origin:top;animation:sway 9s ease-in-out infinite alternate}
+.curtain::before{content:"";position:absolute;inset:3px 3px 4px;clip-path:inherit;background:repeating-linear-gradient(90deg,#dc809b 0 12%,#f29ead 12% 25%,#e5849c 25% 39%)}
+.curtain.right{left:70.8%;scale:-1 1;animation-delay:-4s}
+@keyframes sway{from{transform:skewX(-1.8deg)}to{transform:skewX(2deg)}}
+.light{position:absolute;left:52%;top:68%;width:29%;height:3.7%;background:#fff4bf;clip-path:polygon(17% 0,100% 0,81% 100%,0 100%);animation:sunlight 17s ease-in-out infinite alternate}
+@keyframes sunlight{from{opacity:.12;transform:translateX(-12%)}to{opacity:.51;transform:translateX(12%)}}
+.eyes{position:absolute;left:74.8%;top:62.5%;width:3.6%;height:1.25%;background:linear-gradient(90deg,#392831 0 22%,transparent 22% 78%,#392831 78%);animation:blink 12s linear infinite}
+@keyframes blink{0%,33%,35%,82%,84%,100%{transform:scaleY(1)}34%,83%{transform:scaleY(.25)}}
+.board{flex:1;background:radial-gradient(#69784f 1.5px,transparent 2px) 5px 5px/18px 18px,#a9ba86}
+.board .bar{background:#c4ce9e}
+.pins{height:calc(100% - 42px);display:flex;align-items:center;justify-content:space-evenly;padding:10px 18px}
+.note{position:relative;width:26%;height:105px;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:3px 4px #3c483575;background:repeating-linear-gradient(0deg,#f7e4ae 0 18px,#d0b67e 19px,#f7e4ae 20px);font-weight:bold;font-size:20px;rotate:-4deg}
+.note:nth-child(2){rotate:3deg;background:repeating-linear-gradient(0deg,#f0afbb 0 18px,#ce8697 19px,#f0afbb 20px)}
+.note:nth-child(3){rotate:-2deg;background:repeating-linear-gradient(0deg,#d9e4b7 0 18px,#a6bb83 19px,#d9e4b7 20px)}
+.note::before{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;background:#d8787a}
+.note textarea{pointer-events:auto;width:100%;height:100%;resize:none;border:0;background:transparent;padding:25px 10px 7px;text-align:center;color:var(--ink);font:bold 19px/20px "Courier New",monospace}
+.note textarea:focus-visible{outline:2px solid #774558;outline-offset:-4px}
+.calendar .bar{background:#ca6574;color:#fff5d5;justify-content:space-between}
+#month{font-size:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:28px repeat(6,44px);gap:6px;padding:13px;background:linear-gradient(#fff3d4,#f8e4b9);text-align:center;font-weight:bold}
+.cal-grid span{display:grid;place-items:center;border:2px solid #786055;border-radius:5px;background:#fffae6;font-size:18px}
+.cal-grid span.weekday{border:0;background:none;font-size:13px;text-transform:uppercase}
+.cal-grid span[aria-hidden]{background:#ead4ab;border-style:dashed;opacity:.45}
+.cal-grid span.today{background:#df91a2;border-color:var(--ink);box-shadow:inset 0 -4px #bd6f81}
+.todo,.drawers{pointer-events:auto}
+.todo .bar{background:#e4a5ae;justify-content:space-between}
+.todo .bar output{font-size:13px;letter-spacing:0}
+.task-list{display:grid;gap:6px;padding:10px 12px}
+.task-row{display:flex;align-items:center;gap:8px;min-width:0;border:2px solid #a68873;border-radius:5px;background:#fffae6;padding:2px 7px}
+.task-row input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#829969;cursor:pointer}
+.task-row input[type=text]{flex:1;min-width:0;border:0;padding:4px 3px;background:transparent;color:var(--ink);font:16px/1.15 "Courier New",monospace}
+.task-row input:checked + input{text-decoration:line-through}
+.task-row input::placeholder,.drawer textarea::placeholder{color:#755b4d;opacity:1}
+.drawers{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;background:repeating-linear-gradient(0deg,#b9834f 0 28px,#a86e45 29px,#b9834f 31px)}
+.drawer{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px 9px 9px;border:3px solid var(--ink);border-radius:5px;background:repeating-linear-gradient(0deg,#d19c60 0 29px,#bf864e 30px,#d19c60 32px);box-shadow:inset 0 0 0 3px #edba7e}
+.drawer::before{content:"";display:block;width:34px;height:7px;margin:0 auto;border:2px solid var(--ink);border-radius:3px;background:#f1ca83;flex:none}
+.drawer h2{margin:0;padding:6px 3px;border:2px solid var(--ink);border-radius:4px;background:#fff2d0;text-align:center;font:bold 14px/1.15 "Courier New",monospace;text-transform:uppercase}
+.drawer textarea{width:100%;flex:1;min-height:0;resize:none;border:2px solid #895f49;border-radius:4px;background:repeating-linear-gradient(#fff2d0 0 21px,#ead0a8 21px 22px);padding:2px 6px;color:var(--ink);font:15px/22px "Courier New",monospace}
+.drawer:nth-child(2) h2{background:#dbe4b8}
+.task-row input:focus-visible,.drawer textarea:focus-visible{outline:2px solid #774558;outline-offset:1px}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="column">
+    <section class="panel clock" aria-label="Jam dan tarikh">
+      <h2 class="bar">Jam tempatan</h2>
+      <div class="clock-face"><time id="time"></time><time id="date"></time></div>
+    </section>
+    <section class="panel icon-space" aria-label="Ruang untuk ikon desktop"><h2 class="bar">Ikon desktop</h2></section>
+  </div>
+  <div class="column">
+    <section class="panel room">
+      <header class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h1>Sunroom Desk</h1><small>Ayiyaaaa Desktop</small></header>
+      <div class="scene">
+        <img src="data:image/png;base64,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" alt="Bilik pixel-art dengan meja merah jambu, tingkap menghadap kebun, seorang wanita bertudung dan berbaju kurung, dilihat dari belakang ketika duduk menghadap monitor, serta kucing di atas meja">
+        <div class="sky" aria-hidden="true"><i class="cloud"></i><i class="cloud two"></i><i class="cloud three"></i></div>
+        <i class="mullion"></i><i class="curtain"></i><i class="curtain right"></i><i class="light"></i><i class="eyes"></i>
+      </div>
+    </section>
+    <section class="panel board">
+      <h2 class="bar">Papan nota</h2>
+      <div class="pins"><div class="note"><textarea aria-label="Sticky note 1" maxlength="120" placeholder="Tulis nota…">Minum air</textarea></div><div class="note"><textarea aria-label="Sticky note 2" maxlength="120" placeholder="Tulis nota…">Regang badan</textarea></div><div class="note"><textarea aria-label="Sticky note 3" maxlength="120" placeholder="Tulis nota…">Rehatkan mata</textarea></div></div>
+    </section>
+  </div>
+  <div class="column">
+    <section class="panel calendar" aria-label="Kalendar bulan semasa">
+      <h2 class="bar"><span id="month"></span><span id="year"></span></h2>
+      <div class="cal-grid" id="days"></div>
+    </section>
+    <section class="panel todo" aria-labelledby="todo-title">
+      <h2 class="bar" id="todo-title">To-do List <output id="task-progress"></output></h2>
+      <div class="task-list" id="task-list"></div>
+    </section>
+    <section class="panel drawers" aria-label="Laci meja">
+      <div class="drawer">
+        <h2 id="notes-title">Notes</h2>
+        <textarea id="notes" aria-labelledby="notes-title" maxlength="500" placeholder="Tulis nota…"></textarea>
+      </div>
+      <div class="drawer">
+        <h2 id="weekly-title">Weekly Reminder</h2>
+        <textarea id="weekly" aria-labelledby="weekly-title" maxlength="500" placeholder="Minggu ini…"></textarea>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const stage = document.querySelector('.stage');
+const clock = document.getElementById('time');
+const date = document.getElementById('date');
+const month = document.getElementById('month');
+const year = document.getElementById('year');
+const days = document.getElementById('days');
+const dateFormat = new Intl.DateTimeFormat('ms-MY', {
+  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+});
+const monthFormat = new Intl.DateTimeFormat('ms-MY', { month: 'long' });
+const timeFormat = new Intl.DateTimeFormat('ms-MY', {
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+const weekdays = ['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Aha'];
+let activeDate;
+let clockTimer;
+
+function fitWallpaper() {
+  stage.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+}
+
+function drawCalendar(now) {
+  const y = now.getFullYear();
+  const m = now.getMonth();
+  const firstDay = (new Date(y, m, 1).getDay() + 6) % 7;
+  const lastDate = new Date(y, m + 1, 0).getDate();
+  const fragment = document.createDocumentFragment();
+  month.textContent = monthFormat.format(now);
+  year.textContent = y;
+  for (const weekday of weekdays) {
+    const label = document.createElement('span');
+    label.className = 'weekday';
+    label.textContent = weekday;
+    fragment.append(label);
+  }
+  for (let slot = 0; slot < 42; slot++) {
+    const day = slot - firstDay + 1;
+    const cell = document.createElement('span');
+    if (day >= 1 && day <= lastDate) {
+      cell.textContent = day;
+      if (day === now.getDate()) {
+        cell.className = 'today';
+        cell.setAttribute('aria-current', 'date');
+      }
+    } else {
+      cell.setAttribute('aria-hidden', 'true');
+    }
+    fragment.append(cell);
+  }
+  days.replaceChildren(fragment);
+}
+
+function updateClock() {
+  clearTimeout(clockTimer);
+  const now = new Date();
+  clock.textContent = timeFormat.format(now);
+  clock.dateTime = clock.textContent;
+  const localDate = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0')
+  ].join('-');
+  if (localDate !== activeDate) {
+    activeDate = localDate;
+    date.dateTime = localDate;
+    date.textContent = dateFormat.format(now);
+    drawCalendar(now);
+  }
+  clockTimer = setTimeout(updateClock, 60000 - Date.now() % 60000);
+}
+
+const storageKey = 'sunroom-desk-planner-v1';
+let savedPlanner;
+try {
+  savedPlanner = JSON.parse(localStorage.getItem(storageKey));
+} catch {
+  // Some wallpaper hosts disable storage. Editing still works in this session.
+}
+const taskList = document.getElementById('task-list');
+const taskProgress = document.getElementById('task-progress');
+const notes = document.getElementById('notes');
+const weekly = document.getElementById('weekly');
+const stickyNotes = Array.from(document.querySelectorAll('.note textarea'));
+stickyNotes.forEach((note, index) => {
+  note.value = savedPlanner?.stickyNotes?.[index] ?? note.defaultValue;
+});
+notes.value = savedPlanner?.notes ?? '';
+weekly.value = savedPlanner?.weekly ?? '';
+
+const taskFields = Array.from({ length: 4 }, (_, index) => {
+  const row = document.createElement('div');
+  row.className = 'task-row';
+  const done = document.createElement('input');
+  done.type = 'checkbox';
+  done.setAttribute('aria-label', `Tandakan tugas ${index + 1} selesai`);
+  const text = document.createElement('input');
+  text.type = 'text';
+  text.maxLength = 72;
+  text.placeholder = `Tugas ${index + 1}`;
+  text.setAttribute('aria-label', text.placeholder);
+  text.value = savedPlanner?.tasks?.[index]?.text ?? '';
+  done.disabled = !text.value.trim();
+  done.checked = !done.disabled && Boolean(savedPlanner?.tasks?.[index]?.done);
+  row.append(done, text);
+  taskList.append(row);
+  return { done, text };
+});
+
+function updatePlanner() {
+  const tasks = taskFields.map(({ done, text }) => {
+    done.disabled = !text.value.trim();
+    if (done.disabled) done.checked = false;
+    return { text: text.value, done: done.checked };
+  });
+  const total = tasks.filter(task => task.text.trim()).length;
+  const complete = tasks.filter(task => task.done).length;
+  taskProgress.textContent = `${complete}/${total} selesai`;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ tasks, notes: notes.value, weekly: weekly.value, stickyNotes: stickyNotes.map(note => note.value) }));
+  } catch {
+    // Keep the planner usable if storage is unavailable or full.
+  }
+}
+
+taskList.addEventListener('input', updatePlanner);
+notes.addEventListener('input', updatePlanner);
+stickyNotes.forEach(note => note.addEventListener('input', updatePlanner));
+weekly.addEventListener('input', updatePlanner);
+updatePlanner();
+
+window.addEventListener('resize', fitWallpaper);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateClock();
+});
+fitWallpaper();
+updateClock();
+</script>
+</body>
+</html>
