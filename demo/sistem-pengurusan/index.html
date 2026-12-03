@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Demo Sistem Pengurusan Kedai · Ayiyaaaa Studio</title>
-<meta name="description" content="Contoh demo sistem pengurusan kedai oleh Ayiyaaaa Studio. Data rekaan.">
+<title>Demo Dapur Frozen Izzati · Sistem stok · Ayiyaaaa Studio</title>
+<meta name="description" content="Contoh demo sistem stok frozen (karipap & sardin roll) oleh Ayiyaaaa Studio. Data contoh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&display=swap">
 <style>
-/* Demo: kedai (pelanggan) + panel owner. Data rekaan, simpan dalam localStorage sahaja. */
+/* Demo Dapur Frozen Izzati: kedai + panel owner (stok masuk/keluar ikut batch, untung rugi, graf). Statik, data dalam localStorage. */
 :root{--cream:#FFF8F0;--paper:#FFFFFF;--line:#EADFD6;--ink:#2B1F23;--mute:#7A6A6F;--cherry:#8E1B3A;--cherry-2:#B23A5A;--pink:#FFE3EE;
   --green:#2F7D5B;--green-bg:#E3F4EA;--amber:#9A6200;--amber-bg:#FFF1D6;--blue:#2E5E9E;--blue-bg:#E4EEFB;--grey-bg:#F1ECE8;
   --serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;color-scheme:light}
@@ -171,13 +171,35 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
   .card.flat{background:none;border:0;padding:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg.wrap{flex-wrap:wrap}.seg.wrap label{flex:1 1 calc(50% - 8px)}
+.in.sm,input.sm{min-height:34px;padding:5px 8px;font-size:14px;max-width:110px}
+.side .badge.warn{background:#C2410C}
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.al{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:14px;padding:12px 14px;border-left:5px solid}
+.al div{display:flex;flex-direction:column}.al span{font-size:13px;color:var(--mute)}
+.al.red{background:#FDECEC;border-color:#C62828}.al.amber{background:var(--amber-bg);border-color:#D98E04}.al.ok{background:var(--green-bg);border-color:var(--green)}
+.pill.s-luput{background:#FDECEC;color:#B42318}
+.pill.t-jual{background:var(--green-bg);color:var(--green)}.pill.t-rosak{background:#FDECEC;color:#B42318}.pill.t-sampel{background:var(--blue-bg);color:var(--blue)}.pill.t-sendiri{background:var(--grey-bg);color:var(--mute)}
+.kpi.hi{background:var(--ink);color:#fff;border-color:var(--ink)}.kpi.hi span,.kpi.hi small{color:#e7dcd6}.kpi.hi b.low{color:#ff9aa2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px}
+.bars.stack{height:240px;gap:8px}
+.bars.stack .stk{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 3px 3px;overflow:hidden;min-height:2px;background:var(--grey-bg)}
+.bars.stack .stk i{display:block;width:100%;min-height:0;border-radius:0;max-width:none}
+.bars.stack.dense{gap:3px}.bars.stack.dense span{font-size:10px}.bars.stack.dense em{font-size:9px}
+.lines.exp{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.lines .x{border:0;background:none;color:var(--mute);font-size:16px;padding:0 4px;min-width:28px;min-height:28px}
+.prod .bd > .muted{margin-top:-4px}
+@media (max-width:640px){.row2{grid-template-columns:1fr 1fr}.bars.stack{height:200px}.bars.stack:not(.dense) span{font-size:10px}.al{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<div class="demo-bar"><b>DEMO</b><span>Contoh sistem pengurusan oleh Ayiyaaaa Studio. Semua nama, harga & pesanan ialah data rekaan, disimpan dalam pelayar awak sahaja.</span><button type="button" id="reset">Set semula demo</button><a href="../../">← Ayiyaaaa Studio</a></div>
+<div class="demo-bar"><b>DEMO</b><span>Contoh sistem untuk Dapur Frozen Izzati oleh Ayiyaaaa Studio. Harga, stok &amp; pesanan ialah data contoh, disimpan dalam peranti ini sahaja.</span><button type="button" id="reset">Set semula demo</button><a href="../../">← Ayiyaaaa Studio</a></div>
 
 <header class="top"><div class="top-in">
-  <div class="brand"><span class="logo" aria-hidden="true">D</span><div><h1 id="shopName">Dapur Manis</h1><small>kedai demo · kek & pastri</small></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true">I</span><div><h1 id="shopName">Dapur Frozen Izzati</h1><small>karipap &amp; sardin roll frozen</small></div></div>
   <div class="switch" role="tablist" aria-label="Paparan">
     <button role="tab" id="t-shop" aria-selected="true" aria-controls="v-shop">Kedai (pelanggan)</button>
     <button role="tab" id="t-owner" aria-selected="false" aria-controls="v-owner">Panel owner</button>
@@ -187,22 +209,22 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
 <!-- ================= KEDAI ================= -->
 <main id="v-shop" class="shop" role="tabpanel" aria-labelledby="t-shop">
   <section>
-    <h2>Menu hari ini</h2>
-    <p class="lead">Pilih kuantiti, isi butiran dan hantar pesanan. Pesanan akan terus masuk ke panel owner.</p>
+    <h2>Frozen sedia goreng</h2>
+    <p class="lead">Pilih bilangan pek, isi butiran dan hantar pesanan. Simpan dalam peti sejuk beku, goreng terus tanpa perlu dicairkan.</p>
     <div class="closed" id="closedMsg" hidden>Kedai ditutup sementara. Pesanan baharu tidak diterima buat masa ini.</div>
     <div class="grid" id="menu"></div>
   </section>
   <aside class="cart" aria-labelledby="cartTitle">
     <h3 id="cartTitle">Pesanan awak</h3>
     <ul class="lines" id="lines"></ul>
-    <p class="empty" id="cartEmpty">Belum ada item dipilih.</p>
+    <p class="empty" id="cartEmpty">Belum ada pek dipilih.</p>
     <div class="total"><span>Jumlah</span><span class="num" id="cartTotal">RM0.00</span></div>
     <form id="orderForm" novalidate>
       <label class="f" for="cName">Nama</label><input class="in" id="cName" autocomplete="off" maxlength="40" required>
       <label class="f" for="cPhone">No. telefon</label><input class="in" id="cPhone" inputmode="tel" autocomplete="off" maxlength="15" placeholder="cth. 012-345 6789" required>
       <span class="f" style="display:block;font-size:13px;font-weight:600;margin:10px 0 4px">Cara terima</span>
       <div class="seg"><label><input type="radio" name="how" value="Ambil sendiri" checked><span>Ambil sendiri</span></label><label><input type="radio" name="how" value="Penghantaran"><span>Penghantaran</span></label></div>
-      <label class="f" for="cNote">Nota (pilihan)</label><input class="in" id="cNote" maxlength="80" autocomplete="off" placeholder="cth. tulis 'Selamat Hari Jadi'">
+      <label class="f" for="cNote">Nota (pilihan)</label><input class="in" id="cNote" maxlength="80" autocomplete="off" placeholder="cth. ambil petang Sabtu">
       <button class="btn full" id="placeBtn" disabled>Hantar pesanan</button>
       <p class="hint">Ini demo, tiada bayaran atau mesej sebenar dihantar.</p>
     </form>
@@ -212,13 +234,13 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
 <!-- ================= LOG MASUK (demo) ================= -->
 <div id="v-login" class="login" hidden>
   <div class="lg-card">
-    <span class="logo" aria-hidden="true">D</span>
+    <span class="logo" aria-hidden="true">I</span>
     <h2>Log masuk owner</h2>
     <p class="muted">Panel ini hanya untuk owner kedai.</p>
-    <label class="f" for="lgEmail">Email</label><input class="in" id="lgEmail" value="owner@dapurmanis.demo" disabled>
+    <label class="f" for="lgEmail">Email</label><input class="in" id="lgEmail" value="owner@dapurfrozen.demo" disabled>
     <label class="f" for="lgPass">Kata laluan</label><input class="in" id="lgPass" type="password" value="demo-sahaja" disabled>
     <button class="btn full" id="lgGo" type="button">Masuk sebagai owner (demo)</button>
-    <p class="lg-note">Dalam sistem sebenar, owner log masuk dengan email &amp; kata laluan sendiri, dan data pelanggan hanya boleh dibuka selepas log masuk. Dalam demo ini, tekan butang di atas untuk terus masuk.</p>
+    <p class="lg-note">Dalam sistem sebenar, owner log masuk dengan email &amp; kata laluan sendiri. Dalam demo ini, tekan butang di atas untuk terus masuk.</p>
   </div>
 </div>
 
@@ -227,10 +249,13 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
   <nav class="side" role="tablist" aria-label="Menu owner" id="side">
     <button role="tab" data-p="ringkasan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Ringkasan</button>
     <button role="tab" data-p="pesanan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l1 18H5z"/><path d="M9 7a3 3 0 0 0 6 0"/></svg>Pesanan<span class="badge" id="newBadge" hidden>0</span></button>
-    <button role="tab" data-p="produk" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>Produk & stok</button>
-    <button role="tab" data-p="pelanggan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>Pelanggan</button>
-    <button role="tab" data-p="laporan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Laporan</button>
-    <button role="tab" data-p="tetapan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.7H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10.3 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Kemudahan owner</button>
+    <button role="tab" data-p="masuk" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Tambah stok</button>
+    <button role="tab" data-p="keluar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></svg>Stok keluar</button>
+    <button role="tab" data-p="stok" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5l-14.2 11"/></svg>Stok beku<span class="badge warn" id="alertBadge" hidden>0</span></button>
+    <button role="tab" data-p="untung" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Untung rugi</button>
+    <button role="tab" data-p="graf" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Graf keluaran</button>
+    <button role="tab" data-p="pelanggan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/></svg>Pelanggan</button>
+    <button role="tab" data-p="tetapan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Kemudahan owner</button>
     <button type="button" class="logout" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Log keluar</button>
   </nav>
 
@@ -238,60 +263,122 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
     <div class="ph"><div><h2>Selamat datang, owner</h2><p id="todayLbl"></p></div></div>
     <div class="kpis">
       <div class="kpi"><span>Jualan hari ini</span><b class="num" id="kSales">RM0</b><small id="kSalesN"></small></div>
-      <div class="kpi"><span>Pesanan baharu</span><b class="num" id="kNew">0</b><small>perlu disahkan</small></div>
-      <div class="kpi"><span>Dalam proses</span><b class="num" id="kProc">0</b><small>disediakan / dihantar</small></div>
-      <div class="kpi"><span>Stok rendah</span><b class="num" id="kLow">0</b><small>produk ≤ 3 unit</small></div>
+      <div class="kpi"><span>Untung 30 hari</span><b class="num" id="kProfit">RM0</b><small>selepas kos &amp; belanja</small></div>
+      <div class="kpi"><span>Stok dalam peti beku</span><b class="num" id="kStock">0</b><small id="kStockBy"></small></div>
+      <div class="kpi"><span>Perlu perhatian</span><b class="num" id="kAlert">0</b><small>stok rendah / hampir luput</small></div>
     </div>
     <div class="two">
-      <div class="card"><h3>Pesanan terkini</h3><table class="rsp"><thead><tr><th>No.</th><th>Pelanggan</th><th>Jumlah</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+      <div class="card"><h3>Amaran stok</h3><ul class="alerts" id="alerts"></ul></div>
       <div class="card"><h3>Tindakan pantas</h3><div class="quick">
-        <button class="qa" data-q="new"><b>Semak pesanan baharu</b><span>Terus ke senarai</span></button>
-        <button class="qa" data-q="low"><b>Tambah stok</b><span>Produk hampir habis</span></button>
+        <button class="qa" data-q="goto-masuk"><b>Tambah stok</b><span>Baru siap buat &amp; bekukan</span></button>
+        <button class="qa" data-q="goto-keluar"><b>Rekod stok keluar</b><span>Jualan luar, rosak, sampel</span></button>
+        <button class="qa" data-q="new"><b>Semak pesanan baharu</b><span>Dari kedai online</span></button>
         <button class="qa" data-q="sum"><b>Salin ringkasan hari ini</b><span>Untuk hantar ke WhatsApp</span></button>
-        <button class="qa" data-q="csv"><b>Muat turun CSV</b><span>Semua pesanan</span></button>
       </div></div>
     </div>
   </section>
 
   <section class="panel" data-panel="pesanan" hidden>
-    <div class="ph"><div><h2>Pesanan</h2><p>Tukar status bila pesanan bergerak. Pelanggan boleh dihubungi terus dari sini.</p></div></div>
+    <div class="ph"><div><h2>Pesanan</h2><p>Pesanan dari kedai online. Stok ditolak automatik bila pesanan masuk.</p></div></div>
     <div class="filters" id="filters"></div>
-    <div class="card flat"><table class="rsp"><thead><tr><th>No.</th><th>Masa</th><th>Pelanggan</th><th>Item</th><th>Cara</th><th>Jumlah</th><th>Status</th><th></th></tr></thead><tbody id="orders"></tbody></table><p class="empty" id="ordersEmpty" hidden>Tiada pesanan dalam kategori ini.</p></div>
+    <div class="card flat"><table class="rsp"><thead><tr><th>No.</th><th>Masa</th><th>Pelanggan</th><th>Item</th><th>Cara</th><th>Jumlah</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table><p class="empty" id="ordersEmpty" hidden>Tiada pesanan dalam kategori ini.</p></div>
   </section>
 
-  <section class="panel" data-panel="produk" hidden>
-    <div class="ph"><div><h2>Produk & stok</h2><p>Ubah harga dan stok. Produk yang dimatikan tak dipaparkan kepada pelanggan.</p></div><button class="btn sm" id="addProd">+ Tambah produk</button></div>
-    <div class="card flat"><table class="rsp"><thead><tr><th>Produk</th><th>Harga (RM)</th><th>Stok</th><th>Terjual</th><th>Dijual</th></tr></thead><tbody id="prods"></tbody></table></div>
-  </section>
-
-  <section class="panel" data-panel="pelanggan" hidden>
-    <div class="ph"><div><h2>Pelanggan</h2><p>Senarai dikumpul secara automatik daripada pesanan.</p></div></div>
-    <div class="card flat"><table class="rsp"><thead><tr><th>Nama</th><th>Telefon</th><th>Pesanan</th><th>Jumlah belanja</th><th>Terakhir</th></tr></thead><tbody id="custs"></tbody></table></div>
-  </section>
-
-  <section class="panel" data-panel="laporan" hidden>
-    <div class="ph"><div><h2>Laporan</h2><p>Jualan 7 hari terakhir (pesanan yang tidak dibatalkan).</p></div></div>
+  <section class="panel" data-panel="masuk" hidden>
+    <div class="ph"><div><h2>Tambah stok</h2><p>Rekod setiap kali siap buat dan bekukan satu kumpulan (batch). Tarikh luput dikira automatik.</p></div></div>
     <div class="two">
-      <div class="card"><h3>Jualan harian</h3><div class="bars" id="bars" role="img" aria-label="Carta jualan 7 hari"></div></div>
-      <div class="card"><h3>Produk paling laris</h3><ol class="rank" id="rank"></ol></div>
+      <form class="card" id="inForm" novalidate>
+        <h3>Batch baharu</h3>
+        <label class="f" for="inProd">Produk</label><select class="in" id="inProd"></select>
+        <div class="row2"><div><label class="f" for="inQty">Bilangan pek</label><input class="in num" id="inQty" type="number" min="1" step="1" inputmode="numeric" required></div>
+          <div><label class="f" for="inCost">Kos sepek (RM)</label><input class="in num" id="inCost" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+        <div class="row2"><div><label class="f" for="inDate">Tarikh buat</label><input class="in" id="inDate" type="date" required></div>
+          <div><label class="f" for="inExp">Tarikh luput</label><input class="in" id="inExp" type="date" required></div></div>
+        <label class="f" for="inNote">Nota (pilihan)</label><input class="in" id="inNote" maxlength="60" placeholder="cth. inti kentang pedas">
+        <button class="btn full">Simpan stok masuk</button>
+        <p class="hint">Kos sepek = bahan + plastik untuk satu pek. Digunakan untuk kira untung.</p>
+      </form>
+      <div class="card"><h3>Stok masuk terkini</h3><table class="rsp"><thead><tr><th>Tarikh</th><th>Produk</th><th>Pek</th><th>Kos</th><th></th></tr></thead><tbody id="inList"></tbody></table></div>
     </div>
   </section>
 
+  <section class="panel" data-panel="keluar" hidden>
+    <div class="ph"><div><h2>Stok keluar</h2><p>Untuk jualan di luar kedai online (runner, borong, pasar) dan stok rosak atau sampel. Stok paling awal luput ditolak dahulu.</p></div></div>
+    <div class="two">
+      <form class="card" id="outForm" novalidate>
+        <h3>Rekod keluar</h3>
+        <label class="f" for="outProd">Produk</label><select class="in" id="outProd"></select>
+        <span class="f" style="display:block;font-size:13px;font-weight:600;margin:10px 0 4px">Jenis</span>
+        <div class="seg wrap" id="outType"></div>
+        <div class="row2"><div><label class="f" for="outQty">Bilangan pek</label><input class="in num" id="outQty" type="number" min="1" step="1" inputmode="numeric" required></div>
+          <div><label class="f" for="outPrice">Harga sepek (RM)</label><input class="in num" id="outPrice" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+        <div class="row2"><div><label class="f" for="outDate">Tarikh</label><input class="in" id="outDate" type="date" required></div>
+          <div><label class="f" for="outWho">Kepada (pilihan)</label><input class="in" id="outWho" maxlength="40" placeholder="cth. Runner Kak Lin"></div></div>
+        <button class="btn full">Simpan stok keluar</button>
+        <p class="hint" id="outAvail"></p>
+      </form>
+      <div class="card"><h3>Stok keluar terkini</h3><table class="rsp"><thead><tr><th>Tarikh</th><th>Produk</th><th>Jenis</th><th>Pek</th><th>Nilai</th><th></th></tr></thead><tbody id="outList"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="stok" hidden>
+    <div class="ph"><div><h2>Stok beku</h2><p>Baki setiap batch dalam peti sejuk beku, disusun ikut tarikh luput.</p></div></div>
+    <div class="kpis" id="stockCards"></div>
+    <div class="card flat"><table class="rsp"><thead><tr><th>Produk</th><th>Tarikh buat</th><th>Luput</th><th>Baki</th><th>Status</th><th></th></tr></thead><tbody id="batches"></tbody></table><p class="empty" id="batchesEmpty" hidden>Tiada stok. Tambah stok dahulu.</p></div>
+  </section>
+
+  <section class="panel" data-panel="untung" hidden>
+    <div class="ph"><div><h2>Untung rugi</h2><p>Jualan tolak kos produk, stok rosak dan belanja lain.</p></div><div class="filters" id="pRange" style="margin:0"></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Jualan</span><b class="num" id="pSales">RM0</b><small id="pPacks"></small></div>
+      <div class="kpi"><span>Kos produk dijual</span><b class="num" id="pCogs">RM0</b><small>ikut kos setiap batch</small></div>
+      <div class="kpi"><span>Rosak / sampel &amp; belanja</span><b class="num" id="pLoss">RM0</b><small id="pLossBy"></small></div>
+      <div class="kpi hi"><span>Untung bersih</span><b class="num" id="pNet">RM0</b><small id="pMargin"></small></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Ikut produk</h3><table class="rsp"><thead><tr><th>Produk</th><th>Terjual</th><th>Jualan</th><th>Kos</th><th>Untung kasar</th><th>Margin</th></tr></thead><tbody id="pByProd"></tbody></table></div>
+      <form class="card" id="expForm" novalidate><h3>Belanja lain</h3>
+        <div class="row2"><div><label class="f" for="expCat">Jenis</label><select class="in" id="expCat"><option>Plastik &amp; pelekat</option><option>Gas</option><option>Penghantaran</option><option>Elektrik</option><option>Lain-lain</option></select></div>
+          <div><label class="f" for="expAmt">Jumlah (RM)</label><input class="in num" id="expAmt" type="number" min="0" step="0.01" inputmode="decimal" required></div></div>
+        <label class="f" for="expDate">Tarikh</label><input class="in" id="expDate" type="date" required>
+        <button class="btn full">Tambah belanja</button>
+        <ul class="lines exp" id="expList"></ul>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="graf" hidden>
+    <div class="ph"><div><h2>Graf keluaran</h2><p id="gDesc"></p></div><div class="filters" id="gOpts" style="margin:0"></div></div>
+    <div class="card"><div class="legend" id="gLegend"></div><div class="bars stack" id="gBars" role="img"></div></div>
+    <div class="kpis" style="margin-top:16px" id="gTotals"></div>
+  </section>
+
+  <section class="panel" data-panel="pelanggan" hidden>
+    <div class="ph"><div><h2>Pelanggan</h2><p>Dikumpul automatik daripada pesanan kedai online.</p></div></div>
+    <div class="card flat"><table class="rsp"><thead><tr><th>Nama</th><th>Telefon</th><th>Pesanan</th><th>Jumlah belanja</th><th>Terakhir</th></tr></thead><tbody id="custs"></tbody></table></div>
+  </section>
+
   <section class="panel" data-panel="tetapan" hidden>
-    <div class="ph"><div><h2>Kemudahan owner</h2><p>Alat kecil yang jimatkan masa owner setiap hari.</p></div></div>
+    <div class="ph"><div><h2>Kemudahan owner</h2><p>Tetapan kedai, harga produk dan alat pantas.</p></div></div>
     <div class="two">
       <div class="card"><h3>Kawalan kedai</h3>
-        <div class="toggle"><div><b>Kedai dibuka</b><small>Matikan untuk tutup tempahan sementara (cuti, stok habis).</small></div><label class="sw"><input type="checkbox" id="optOpen"><i></i><span class="sr">Kedai dibuka</span></label></div>
+        <div class="toggle"><div><b>Kedai dibuka</b><small>Matikan untuk tutup tempahan sementara.</small></div><label class="sw"><input type="checkbox" id="optOpen"><i></i><span class="sr">Kedai dibuka</span></label></div>
         <div class="toggle"><div><b>Terima penghantaran</b><small>Jika dimatikan, pelanggan hanya boleh ambil sendiri.</small></div><label class="sw"><input type="checkbox" id="optDeliver"><i></i><span class="sr">Terima penghantaran</span></label></div>
-        <div class="toggle"><div><b>Amaran stok rendah</b><small>Tandakan produk bila stok tinggal 3 atau kurang.</small></div><label class="sw"><input type="checkbox" id="optLow"><i></i><span class="sr">Amaran stok rendah</span></label></div>
-        <label class="f" for="optName">Nama kedai</label><input class="in" id="optName" maxlength="30">
+        <div class="row2"><div><label class="f" for="optSoon">Amaran luput (hari sebelum)</label><input class="in num" id="optSoon" type="number" min="1" max="90"></div>
+          <div><label class="f" for="optName">Nama kedai</label><input class="in" id="optName" maxlength="30"></div></div>
+        <h3 style="margin-top:20px">Produk &amp; harga</h3>
+        <table class="rsp"><thead><tr><th>Produk</th><th>Harga jual</th><th>Kos sepek</th><th>Stok minimum</th><th>Tahan (hari)</th></tr></thead><tbody id="prods"></tbody></table>
       </div>
       <div class="card"><h3>Alat pantas</h3><div class="quick">
-        <button class="qa" data-q="sum"><b>Salin ringkasan hari ini</b><span>Jualan & pesanan, sedia untuk WhatsApp</span></button>
-        <button class="qa" data-q="csv"><b>Muat turun CSV</b><span>Buka dalam Excel / Google Sheets</span></button>
-        <button class="qa" data-q="print"><b>Cetak senarai sediaan</b><span>Item yang perlu dibuat hari ini</span></button>
-        <button class="qa" data-q="done"><b>Selesaikan semua yang dihantar</b><span>Kemas kini status sekali gus</span></button>
-      </div></div>
+        <button class="qa" data-q="sum"><b>Salin ringkasan hari ini</b><span>Sedia untuk WhatsApp</span></button>
+        <button class="qa" data-q="csv"><b>Muat turun CSV</b><span>Semua pergerakan stok</span></button>
+        <button class="qa" data-q="print"><b>Cetak senarai pek</b><span>Pesanan Baru &amp; Disediakan</span></button>
+        <button class="qa" data-q="expired"><b>Buang stok luput</b><span>Rekod sebagai rosak</span></button>
+        <button class="qa" data-q="backup"><b>Simpan backup</b><span>Fail .json ke telefon</span></button>
+        <button class="qa" data-q="restore"><b>Pulihkan backup</b><span>Dari fail .json</span></button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      <p class="hint">Data disimpan dalam pelayar peranti ini. Simpan backup seminggu sekali supaya data tak hilang bila tukar telefon.</p></div>
     </div>
   </section>
 </div>
@@ -302,64 +389,103 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rm = n => 'RM' + n.toFixed(2);
+const rm = n => (n < 0 ? '-RM' : 'RM') + Math.abs(n).toFixed(2);
 const pad = n => String(n).padStart(2, '0');
-const KEY = 'ayiyaaaa-demo-pengurusan-v1';
+const KEY = 'ayiyaaaa-demo-frozen-v1';
 const STATUS = { baru: 'Baru', sedia: 'Disediakan', hantar: 'Dihantar', selesai: 'Selesai' };
+const OUTT = { jual: 'Jualan luar', rosak: 'Rosak / luput', sampel: 'Sampel percuma', sendiri: 'Guna sendiri' };
 const HARI = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-const dayKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-
-// Ikon produk ringkas (SVG), tiada gambar luar
+const DAY = 864e5;
+const dk = d => { d = new Date(d); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const today = () => dk(Date.now());
+const addD = (k, n) => { const d = new Date(k + 'T12:00'); d.setDate(d.getDate() + n); return dk(d); };
+const fmtD = k => { const d = new Date(k + 'T12:00'); return d.getDate() + ' ' + BULAN[d.getMonth()]; };
+const daysTo = k => Math.round((new Date(k + 'T12:00') - new Date(today() + 'T12:00')) / DAY);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const ICON = {
-  kek: c => `<svg viewBox="0 0 64 64"><rect x="10" y="30" width="44" height="22" rx="4" fill="${c}"/><rect x="10" y="40" width="44" height="4" fill="#fff" opacity=".6"/><path d="M10 34c6 5 10-5 15 0s10-5 15 0 10-5 14 0V30H10z" fill="#fff"/><rect x="30" y="16" width="4" height="12" rx="2" fill="#E0384F"/><path d="M32 8c3 3 3 6 0 7-3-1-3-4 0-7z" fill="#F2B544"/></svg>`,
-  tart: c => `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="24" ry="10" fill="${c}"/><ellipse cx="32" cy="36" rx="20" ry="7" fill="#FFE08A"/><circle cx="24" cy="35" r="3" fill="#E0384F"/><circle cx="34" cy="33" r="3" fill="#E0384F"/><circle cx="40" cy="37" r="3" fill="#E0384F"/></svg>`,
-  cookie: c => `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="${c}"/><circle cx="25" cy="28" r="3" fill="#5B3A24"/><circle cx="37" cy="26" r="2.5" fill="#5B3A24"/><circle cx="38" cy="39" r="3" fill="#5B3A24"/><circle cx="26" cy="41" r="2.5" fill="#5B3A24"/></svg>`,
-  roll: c => `<svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="22" rx="11" fill="${c}"/><circle cx="20" cy="35" r="8" fill="#fff"/><path d="M20 35m-4 0a4 4 0 1 0 8 0a2 2 0 1 0-4 0" fill="none" stroke="${c}" stroke-width="2"/></svg>`,
-  cup: c => `<svg viewBox="0 0 64 64"><path d="M16 28h32l-4 24H20z" fill="${c}"/><path d="M14 28c0-8 8-14 18-14s18 6 18 14z" fill="#FFF3E6"/><circle cx="32" cy="12" r="4" fill="#E0384F"/></svg>`,
-  box: c => `<svg viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="28" rx="3" fill="${c}"/><rect x="10" y="18" width="44" height="9" rx="3" fill="${c}" opacity=".8"/><rect x="29" y="18" width="6" height="34" fill="#fff" opacity=".7"/></svg>`
+  kp: c => `<svg viewBox="0 0 64 64"><path d="M8 40c0-14 11-24 24-24s24 10 24 24z" fill="${c}"/><path d="M8 40h48" stroke="#B07A3A" stroke-width="3" stroke-dasharray="3 3"/><path d="M20 30c4-4 9-6 14-5" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>`,
+  sr: c => `<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="20" rx="10" fill="${c}"/><ellipse cx="16" cy="32" rx="5" ry="9" fill="#E9A15B"/><ellipse cx="16" cy="32" rx="2.5" ry="5" fill="#C2452D"/><path d="M26 26l4 12M36 26l4 12M46 26l2 8" stroke="#fff" stroke-width="2" opacity=".5"/></svg>`
 };
-const BG = ['#FCE7EE','#FFF1D6','#F3E7DA','#E8F1E4','#E6EEFA','#F6E7F5'];
+const BG = ['#FFF1D6', '#FCE7EE'];
+const COL = ['#C98B3A', '#B23A5A'];
 
+/* ---------- data contoh (harga & stok rekaan) ---------- */
 function seed() {
-  const P = [
-    { id: 'p1', n: 'Kek Coklat Moist (1kg)', p: 65, s: 6, ic: 'kek', c: '#6B3A2A', on: true },
-    { id: 'p2', n: 'Tart Strawberi (6 biji)', p: 24, s: 12, ic: 'tart', c: '#E9B872', on: true },
-    { id: 'p3', n: 'Biskut Choc Chip (balang)', p: 18, s: 2, ic: 'cookie', c: '#D9A066', on: true },
-    { id: 'p4', n: 'Swiss Roll Pandan', p: 22, s: 9, ic: 'roll', c: '#8DBF6A', on: true },
-    { id: 'p5', n: 'Cupcake Red Velvet (4 biji)', p: 20, s: 3, ic: 'cup', c: '#B23A5A', on: true },
-    { id: 'p6', n: 'Set Hadiah Mini', p: 45, s: 5, ic: 'box', c: '#C9A0DC', on: true }
-  ];
-  const names = [['Aina','011-2233 4455'],['Hafiz','013-998 1122'],['Mei Ling','016-447 2210'],['Sofia','012-765 4321'],['Arif','019-330 8877'],['Kavitha','017-221 6655'],['Nurul','014-552 1188']];
-  const O = []; let no = 1001; const now = new Date();
-  // 7 hari ke belakang, 1–4 pesanan sehari (data rekaan tetap supaya demo sama setiap kali)
-  const plan = [[2,1],[3,0],[1,4],[4,2],[2,3],[3,5],[4,1]];
-  plan.forEach(([count, off], di) => {
-    const d = new Date(now); d.setDate(now.getDate() - (6 - di));
-    for (let k = 0; k < count; k++) {
-      const c = names[(off + k * 3 + di) % names.length];
-      const a = P[(di + k) % P.length], b = P[(di + k + 2) % P.length];
-      const items = [{ id: a.id, q: 1 + ((k + di) % 2) }]; if ((k + di) % 3 === 0) items.push({ id: b.id, q: 1 });
-      const isToday = di === 6, isYest = di === 5;
-      let t = new Date(d); t.setHours(9 + k * 3, (k * 17 + di * 7) % 60, 0, 0);
-      if (isToday) { const s0 = new Date(now); s0.setHours(0, 0, 0, 0); t = new Date(s0.getTime() + (now - s0) * (k + 1) / (count + 1)); }
-      const st = isToday ? ['baru','baru','sedia','hantar'][k] : isYest ? (k === 0 ? 'hantar' : 'selesai') : 'selesai';
-      O.push({ no: no++, at: t.getTime(), name: c[0], phone: c[1], how: k % 2 ? 'Penghantaran' : 'Ambil sendiri', note: '', items, st });
+  const t = today();
+  const S = { prods: [
+      { id: 'kp', n: 'Karipap Frozen', unit: '10 biji / pek', p: 12, c: 7, min: 15, life: 90 },
+      { id: 'sr', n: 'Sardin Roll Frozen', unit: '10 biji / pek', p: 14, c: 8, min: 15, life: 90 } ],
+    batches: [], outs: [], orders: [], exps: [], nextNo: 2001,
+    opt: { open: true, deliver: true, soon: 14, name: 'Dapur Frozen Izzati' } };
+  const batch = (pid, q, made, note) => { const p = S.prods.find(x => x.id === pid); S.batches.push({ id: uid(), pid, q, left: q, made, exp: addD(made, p.life), c: p.c, note: note || '' }); };
+  batch('kp', 60, addD(t, -27)); batch('sr', 45, addD(t, -26));
+  batch('kp', 50, addD(t, -16)); batch('sr', 40, addD(t, -15));
+  batch('kp', 40, addD(t, -5));  batch('sr', 30, addD(t, -4));
+  const names = [['Aina','011-2233 4455'],['Hafiz','013-998 1122'],['Mei Ling','016-447 2210'],['Sofia','012-765 4321'],['Arif','019-330 8877'],['Kavitha','017-221 6655']];
+  const pat = [3,2,4,1,3,5,2,4,3,2,6,3,1,4,5,2,3,4,2,5,3,4,2,6,3,2,4,5];
+  for (let i = 26; i >= 0; i--) {
+    const day = addD(t, -i), a = pat[i % pat.length], b = pat[(i + 3) % pat.length];
+    if (i <= 6) {
+      // pesanan kedai online
+      const n = 1 + (i % 2), st = i === 0 ? ['baru', 'sedia'] : i === 1 ? ['hantar', 'selesai'] : ['selesai', 'selesai'];
+      for (let k = 0; k < n; k++) {
+        const c = names[(i + k * 2) % names.length], at = new Date(day + 'T' + pad(10 + k * 4) + ':' + pad((i * 11 + k * 7) % 60)).getTime();
+        const items = [{ id: k ? 'sr' : 'kp', q: 1 + ((i + k) % 3) }]; if ((i + k) % 2 === 0) items.push({ id: k ? 'kp' : 'sr', q: 1 });
+        place(S, { name: c[0], phone: c[1], how: k % 2 ? 'Penghantaran' : 'Ambil sendiri', note: '', items, st: st[k] || 'selesai', at: Math.min(at, Date.now() - (n - k) * 6e5) });
+      }
     }
-  });
-  return { prods: P, orders: O, opt: { open: true, deliver: true, low: true, name: 'Dapur Manis' } };
+    // jualan runner / borong
+    if (i % 2 === 0) out(S, 'kp', a, 'jual', 11, day, 'Runner Kak Lin');
+    if (i % 3 === 0) out(S, 'sr', b, 'jual', 13, day, 'Kedai runcit Pak Mat');
+  }
+  out(S, 'kp', 2, 'rosak', 0, addD(t, -9), 'Pek koyak'); out(S, 'sr', 1, 'sampel', 0, addD(t, -3), 'Sampel jiran');
+  // baki batch lama yang hampir luput (untuk tunjuk amaran)
+  S.batches.push({ id: uid(), pid: 'sr', q: 4, left: 4, made: addD(t, -84), exp: addD(t, 6), c: 8, note: 'Baki batch lama' });
+  S.exps.push({ id: uid(), d: addD(t, -20), cat: 'Plastik & pelekat', amt: 35 }, { id: uid(), d: addD(t, -12), cat: 'Gas', amt: 30 }, { id: uid(), d: addD(t, -2), cat: 'Penghantaran', amt: 18 });
+  return S;
 }
+// tolak stok ikut batch paling awal luput (FIFO)
+function alloc(S, pid, q) {
+  const bs = S.batches.filter(b => b.pid === pid && b.left > 0).sort((a, b) => a.exp.localeCompare(b.exp) || a.made.localeCompare(b.made));
+  if (bs.reduce((t, b) => t + b.left, 0) < q) return null;
+  const al = []; let need = q;
+  for (const b of bs) { if (!need) break; const take = Math.min(b.left, need); b.left -= take; need -= take; al.push({ b: b.id, q: take, c: b.c }); }
+  return al;
+}
+function out(S, pid, q, type, price, d, who, orderNo) {
+  const al = alloc(S, pid, q); if (!al) return null;
+  const o = { id: uid(), pid, q, type, price, d, who: who || '', al, orderNo: orderNo || 0 }; S.outs.push(o); return o;
+}
+function place(S, o) {
+  for (const i of o.items) if (stockOf(S, i.id) < i.q) return null;
+  const no = S.nextNo++;
+  o.items.forEach(i => out(S, i.id, i.q, 'jual', S.prods.find(p => p.id === i.id).p, dk(o.at), o.name, no));
+  o.items.forEach(i => { i.price = S.prods.find(p => p.id === i.id).p; });
+  S.orders.push(Object.assign({ no }, o)); return no;
+}
+const stockOf = (S, pid) => S.batches.filter(b => b.pid === pid).reduce((t, b) => t + b.left, 0);
+
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-if (!S || !S.prods) S = seed();
+if (!S || !S.prods || !S.batches) S = seed();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const prod = id => S.prods.find(p => p.id === id);
-const orderTotal = o => o.items.reduce((t, i) => t + (prod(i.id) ? prod(i.id).p : 0) * i.q, 0);
-const itemsTxt = o => o.items.map(i => (prod(i.id) ? prod(i.id).n : 'Produk dibuang') + ' ×' + i.q).join(', ');
+const stock = pid => stockOf(S, pid);
+const orderTotal = o => o.items.reduce((t, i) => t + (i.price != null ? i.price : prod(i.id).p) * i.q, 0);
+const itemsTxt = o => o.items.map(i => prod(i.id).n + ' ×' + i.q).join(', ');
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); };
-const sold = id => S.orders.reduce((t, o) => t + o.items.filter(i => i.id === id).reduce((a, i) => a + i.q, 0), 0);
-const tm = ts => { const d = new Date(ts), today = dayKey(new Date()) === dayKey(d); return (today ? 'Hari ini' : d.getDate() + ' ' + BULAN[d.getMonth()]) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const tm = ts => { const d = new Date(ts); return (dk(d) === today() ? 'Hari ini' : d.getDate() + ' ' + BULAN[d.getMonth()]) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const cost = o => o.al.reduce((t, a) => t + a.q * a.c, 0);
+function alerts() {
+  const list = [];
+  S.prods.forEach(p => { const s = stock(p.id); if (s <= p.min) list.push({ lvl: s ? 'amber' : 'red', t: `${p.n}: tinggal ${s} pek`, s: `bawah stok minimum (${p.min} pek)`, go: 'masuk' }); });
+  S.batches.filter(b => b.left > 0).forEach(b => { const d = daysTo(b.exp);
+    if (d < 0) list.push({ lvl: 'red', t: `${prod(b.pid).n}: ${b.left} pek sudah luput`, s: 'luput ' + fmtD(b.exp), go: 'stok' });
+    else if (d <= S.opt.soon) list.push({ lvl: 'amber', t: `${prod(b.pid).n}: ${b.left} pek luput dalam ${d} hari`, s: 'jual dahulu batch ini', go: 'stok' }); });
+  return list;
+}
 
-/* ---------- tukar paparan ---------- */
+/* ---------- paparan & log masuk ---------- */
 let loggedIn = false; try { loggedIn = sessionStorage.getItem(KEY + '-masuk') === '1'; } catch (e) {}
 function view(v) {
   const shop = v === 'shop', gate = !shop && !loggedIn;
@@ -372,7 +498,7 @@ $('#t-shop').onclick = () => view('shop'); $('#t-owner').onclick = () => view('o
 $('#lgGo').onclick = () => { loggedIn = true; try { sessionStorage.setItem(KEY + '-masuk', '1'); } catch (e) {} view('owner'); toast('Selamat datang, owner (demo)'); };
 $('#logout').onclick = () => { loggedIn = false; try { sessionStorage.removeItem(KEY + '-masuk'); } catch (e) {} view('owner'); toast('Anda telah log keluar'); };
 let panel = 'ringkasan';
-function go(p) { panel = p; $$('#side button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); $$('[data-panel]').forEach(s => s.hidden = s.dataset.panel !== p); drawOwner(); }
+function go(p) { panel = p; $$('#side button[data-p]').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); $$('[data-panel]').forEach(s => s.hidden = s.dataset.panel !== p); drawOwner(); scrollTo({ top: 0 }); }
 $('#side').onclick = e => { const b = e.target.closest('button[data-p]'); if (b) go(b.dataset.p); };
 
 /* ---------- kedai ---------- */
@@ -380,12 +506,11 @@ const cart = {};
 function drawShop() {
   $('#shopName').textContent = S.opt.name;
   $('#closedMsg').hidden = S.opt.open;
-  const list = S.prods.filter(p => p.on);
-  $('#menu').innerHTML = list.map((p, i) => {
-    const q = cart[p.id] || 0, out = p.s <= 0;
-    return `<article class="prod"><div class="pic" style="background:${BG[i % BG.length]}">${(ICON[p.ic] || ICON.box)(esc(p.c))}</div><div class="bd"><b>${esc(p.n)}</b>
-      <div class="meta"><span class="price num">${rm(p.p)}</span>${out ? '<span class="soldout">Habis</span>' : `<span>${p.s} tersedia</span>`}</div>
-      <div class="qty"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Kurang ${esc(p.n)}" ${q ? '' : 'disabled'}>−</button><span class="num" aria-live="polite">${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Tambah ${esc(p.n)}" ${out || q >= p.s || !S.opt.open ? 'disabled' : ''}>+</button></div></div></article>`;
+  $('#menu').innerHTML = S.prods.map((p, i) => {
+    const q = cart[p.id] || 0, s = stock(p.id), out = s <= 0;
+    return `<article class="prod"><div class="pic" style="background:${BG[i % 2]}">${(ICON[p.id] || ICON.kp)(COL[i % 2])}</div><div class="bd"><b>${esc(p.n)}</b><span class="muted" style="font-size:13px">${esc(p.unit)}</span>
+      <div class="meta"><span class="price num">${rm(p.p)}</span>${out ? '<span class="soldout">Habis</span>' : `<span>${s} pek ada</span>`}</div>
+      <div class="qty"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Kurang ${esc(p.n)}" ${q ? '' : 'disabled'}>−</button><span class="num" aria-live="polite">${q}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Tambah ${esc(p.n)}" ${out || q >= s || !S.opt.open ? 'disabled' : ''}>+</button></div></div></article>`;
   }).join('');
   const ids = Object.keys(cart).filter(id => cart[id] > 0 && prod(id));
   $('#lines').innerHTML = ids.map(id => `<li><span>${esc(prod(id).n)} ×${cart[id]}</span><span class="num">${rm(prod(id).p * cart[id])}</span></li>`).join('');
@@ -396,120 +521,190 @@ function drawShop() {
   if (!S.opt.deliver) document.querySelector('input[name=how][value="Ambil sendiri"]').checked = true;
   $('#placeBtn').disabled = !ids.length || !S.opt.open;
 }
-$('#menu').onclick = e => { const b = e.target.closest('button[data-id]'); if (!b) return; const p = prod(b.dataset.id); cart[p.id] = Math.max(0, Math.min(p.s, (cart[p.id] || 0) + +b.dataset.d)); drawShop(); };
+$('#menu').onclick = e => { const b = e.target.closest('button[data-id]'); if (!b) return; const id = b.dataset.id; cart[id] = Math.max(0, Math.min(stock(id), (cart[id] || 0) + +b.dataset.d)); drawShop(); };
 $('#orderForm').onsubmit = e => {
   e.preventDefault();
   const name = $('#cName').value.trim(), phone = $('#cPhone').value.trim();
   if (!name || !/^[0-9+\-\s]{9,15}$/.test(phone)) { toast('Isi nama dan nombor telefon yang sah.'); (name ? $('#cPhone') : $('#cName')).focus(); return; }
   const items = Object.keys(cart).filter(id => cart[id] > 0).map(id => ({ id, q: cart[id] }));
   if (!items.length) return;
-  items.forEach(i => { prod(i.id).s -= i.q; });
-  const no = Math.max(1000, ...S.orders.map(o => o.no)) + 1;
-  S.orders.push({ no, at: Date.now(), name, phone, how: document.querySelector('input[name=how]:checked').value, note: $('#cNote').value.trim(), items, st: 'baru' });
+  const no = place(S, { at: Date.now(), name, phone, how: document.querySelector('input[name=how]:checked').value, note: $('#cNote').value.trim(), items, st: 'baru' });
+  if (!no) { toast('Maaf, stok tidak mencukupi.'); drawShop(); return; }
   save(); Object.keys(cart).forEach(k => delete cart[k]); e.target.reset(); drawShop();
-  toast('Pesanan #' + no + ' dihantar! Buka “Panel owner” untuk lihat.');
+  toast('Pesanan #' + no + ' dihantar! Stok ditolak automatik.');
 };
 
 /* ---------- owner ---------- */
-let filter = 'semua';
+let filter = 'semua', pRange = 30, gRange = 14, gMode = 'keluar';
+const prodOpts = () => S.prods.map(p => `<option value="${p.id}">${esc(p.n)}</option>`).join('');
+function inRange(d, n) { return n === 0 || daysTo(d) > -n; }
+function profit(n) {
+  const outs = S.outs.filter(o => inRange(o.d, n)), sales = outs.filter(o => o.type === 'jual');
+  const r = { sales: sales.reduce((t, o) => t + o.q * o.price, 0), packs: sales.reduce((t, o) => t + o.q, 0), cogs: sales.reduce((t, o) => t + cost(o), 0),
+    loss: outs.filter(o => o.type !== 'jual').reduce((t, o) => t + cost(o), 0), exp: S.exps.filter(x => inRange(x.d, n)).reduce((t, x) => t + x.amt, 0) };
+  r.net = r.sales - r.cogs - r.loss - r.exp; r.by = S.prods.map(p => { const s = sales.filter(o => o.pid === p.id); const v = s.reduce((t, o) => t + o.q * o.price, 0), c = s.reduce((t, o) => t + cost(o), 0); return { p, q: s.reduce((t, o) => t + o.q, 0), v, c, g: v - c }; });
+  return r;
+}
 function drawOwner() {
-  const today = dayKey(new Date()), live = S.orders.filter(o => o.st !== 'batal');
-  const tOrders = live.filter(o => dayKey(new Date(o.at)) === today);
-  const nNew = S.orders.filter(o => o.st === 'baru').length;
+  const nNew = S.orders.filter(o => o.st === 'baru').length, al = alerts();
   $('#newBadge').hidden = !nNew; $('#newBadge').textContent = nNew;
-  const low = S.prods.filter(p => p.on && p.s <= 3);
+  $('#alertBadge').hidden = !al.length; $('#alertBadge').textContent = al.length;
+  const T = today();
   if (panel === 'ringkasan') {
     const d = new Date(); $('#todayLbl').textContent = HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + S.opt.name + (S.opt.open ? ' dibuka' : ' ditutup sementara');
-    $('#kSales').textContent = rm(tOrders.reduce((t, o) => t + orderTotal(o), 0));
-    $('#kSalesN').textContent = tOrders.length + ' pesanan';
-    $('#kNew').textContent = nNew;
-    $('#kProc').textContent = S.orders.filter(o => o.st === 'sedia' || o.st === 'hantar').length;
-    $('#kLow').textContent = S.opt.low ? low.length : '–';
-    const rec = [...S.orders].sort((a, b) => b.at - a.at).slice(0, 5);
-    $('#recent').innerHTML = rec.map(o => `<tr><td data-l="No.">#${o.no}</td><td data-l="Pelanggan">${esc(o.name)}</td><td data-l="Jumlah" class="num">${rm(orderTotal(o))}</td><td data-l="Status"><span class="pill s-${o.st}">${STATUS[o.st]}</span></td></tr>`).join('');
+    const ts = S.outs.filter(o => o.type === 'jual' && o.d === T);
+    $('#kSales').textContent = rm(ts.reduce((t, o) => t + o.q * o.price, 0)); $('#kSalesN').textContent = ts.reduce((t, o) => t + o.q, 0) + ' pek terjual';
+    $('#kProfit').textContent = rm(profit(30).net);
+    $('#kStock').textContent = S.prods.reduce((t, p) => t + stock(p.id), 0) + ' pek'; $('#kStockBy').textContent = S.prods.map(p => p.n.split(' ')[0] + ' ' + stock(p.id)).join(' · ');
+    $('#kAlert').textContent = al.length;
+    $('#alerts').innerHTML = al.length ? al.map(a => `<li class="al ${a.lvl}"><div><b>${esc(a.t)}</b><span>${esc(a.s)}</span></div><button class="btn ghost sm" data-go="${a.go}">${a.go === 'masuk' ? 'Tambah stok' : 'Lihat'}</button></li>`).join('') : '<li class="al ok"><div><b>Semua stok okay</b><span>Tiada stok rendah atau hampir luput.</span></div></li>';
   }
   if (panel === 'pesanan') {
     const counts = { semua: S.orders.length }; Object.keys(STATUS).forEach(k => counts[k] = S.orders.filter(o => o.st === k).length);
     $('#filters').innerHTML = [['semua', 'Semua'], ...Object.entries(STATUS)].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${l} (${counts[k]})</button>`).join('');
     const list = S.orders.filter(o => filter === 'semua' || o.st === filter).sort((a, b) => b.at - a.at);
     $('#orders').innerHTML = list.map(o => `<tr><td data-l="No."><b>#${o.no}</b></td><td data-l="Masa" class="muted">${tm(o.at)}</td><td data-l="Pelanggan">${esc(o.name)}<br><span class="muted num">${esc(o.phone)}</span></td><td data-l="Item">${esc(itemsTxt(o))}${o.note ? `<br><span class="muted">“${esc(o.note)}”</span>` : ''}</td><td data-l="Cara">${esc(o.how)}</td><td data-l="Jumlah" class="num"><b>${rm(orderTotal(o))}</b></td>
-      <td data-l="Status"><select class="in sm" data-no="${o.no}" aria-label="Status pesanan #${o.no}">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${o.st === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
-      <td data-l="Hubungi"><button class="btn ghost sm" data-wa="${o.no}">WhatsApp</button></td></tr>`).join('');
+      <td data-l="Status"><select class="in sm" data-no="${o.no}" aria-label="Status pesanan #${o.no}">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${o.st === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td></tr>`).join('');
     $('#ordersEmpty').hidden = list.length > 0;
   }
-  if (panel === 'produk') {
-    $('#prods').innerHTML = S.prods.map(p => `<tr><td data-l="Produk"><b>${esc(p.n)}</b></td>
-      <td data-l="Harga (RM)"><input class="in sm num" type="number" min="0" step="0.5" value="${p.p}" data-k="p" data-id="${p.id}" aria-label="Harga ${esc(p.n)}" style="width:90px;min-height:34px;padding:5px 8px"></td>
-      <td data-l="Stok"><span class="stock"><input class="in num" type="number" min="0" step="1" value="${p.s}" data-k="s" data-id="${p.id}" aria-label="Stok ${esc(p.n)}" style="min-height:34px;padding:5px 8px">${S.opt.low && p.s <= 3 ? '<span class="low">rendah</span>' : ''}</span></td>
-      <td data-l="Terjual" class="num">${sold(p.id)}</td>
-      <td data-l="Dijual"><label class="sw"><input type="checkbox" data-k="on" data-id="${p.id}" ${p.on ? 'checked' : ''}><i></i><span class="sr">Jual ${esc(p.n)}</span></label></td></tr>`).join('');
+  if (panel === 'masuk') {
+    if (!$('#inProd').options.length) { $('#inProd').innerHTML = prodOpts(); fillIn(); }
+    const rec = [...S.batches].sort((a, b) => b.made.localeCompare(a.made)).slice(0, 8);
+    $('#inList').innerHTML = rec.map(b => `<tr><td data-l="Tarikh">${fmtD(b.made)}</td><td data-l="Produk">${esc(prod(b.pid).n)}${b.note ? `<br><span class="muted">${esc(b.note)}</span>` : ''}</td><td data-l="Pek" class="num">${b.q}</td><td data-l="Kos" class="num">${rm(b.q * b.c)}</td>
+      <td data-l="">${b.left === b.q ? `<button class="btn ghost sm" data-delb="${b.id}">Padam</button>` : '<span class="muted" style="font-size:12px">sudah digunakan</span>'}</td></tr>`).join('');
+  }
+  if (panel === 'keluar') {
+    if (!$('#outProd').options.length) { $('#outProd').innerHTML = prodOpts(); $('#outType').innerHTML = Object.entries(OUTT).map(([k, l], i) => `<label><input type="radio" name="otype" value="${k}" ${i ? '' : 'checked'}><span>${l}</span></label>`).join(''); fillOut(); }
+    $('#outAvail').textContent = 'Stok ada: ' + stock($('#outProd').value) + ' pek';
+    const rec = S.outs.filter(o => !o.orderNo).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 8);
+    $('#outList').innerHTML = rec.map(o => `<tr><td data-l="Tarikh">${fmtD(o.d)}</td><td data-l="Produk">${esc(prod(o.pid).n)}${o.who ? `<br><span class="muted">${esc(o.who)}</span>` : ''}</td><td data-l="Jenis"><span class="pill t-${o.type}">${OUTT[o.type]}</span></td><td data-l="Pek" class="num">${o.q}</td>
+      <td data-l="Nilai" class="num">${o.type === 'jual' ? rm(o.q * o.price) : '<span class="low">-' + rm(cost(o)) + '</span>'}</td><td data-l=""><button class="btn ghost sm" data-delo="${o.id}">Batal</button></td></tr>`).join('');
+  }
+  if (panel === 'stok') {
+    $('#stockCards').innerHTML = S.prods.map(p => { const s = stock(p.id); return `<div class="kpi"><span>${esc(p.n)}</span><b class="num ${s <= p.min ? 'low' : ''}">${s} pek</b><small>minimum ${p.min} pek · nilai ${rm(S.batches.filter(b => b.pid === p.id).reduce((t, b) => t + b.left * b.c, 0))}</small></div>`; }).join('') +
+      `<div class="kpi"><span>Jumlah dalam peti beku</span><b class="num">${S.prods.reduce((t, p) => t + stock(p.id), 0)} pek</b><small>nilai kos ${rm(S.batches.reduce((t, b) => t + b.left * b.c, 0))}</small></div>`;
+    const bs = S.batches.filter(b => b.left > 0).sort((a, b) => a.exp.localeCompare(b.exp));
+    $('#batches').innerHTML = bs.map(b => { const d = daysTo(b.exp), st = d < 0 ? ['s-luput', 'Luput'] : d <= S.opt.soon ? ['s-sedia', 'Luput dalam ' + d + ' hari'] : ['s-selesai', 'Elok'];
+      return `<tr><td data-l="Produk"><b>${esc(prod(b.pid).n)}</b>${b.note ? `<br><span class="muted">${esc(b.note)}</span>` : ''}</td><td data-l="Tarikh buat">${fmtD(b.made)}</td><td data-l="Luput">${fmtD(b.exp)}</td><td data-l="Baki" class="num"><b>${b.left}</b> / ${b.q} pek</td><td data-l="Status"><span class="pill ${st[0]}">${st[1]}</span></td>
+      <td data-l="">${d < 0 ? `<button class="btn ghost sm" data-waste="${b.id}">Rekod rosak</button>` : ''}</td></tr>`; }).join('');
+    $('#batchesEmpty').hidden = bs.length > 0;
+  }
+  if (panel === 'untung') {
+    $('#pRange').innerHTML = [[7, '7 hari'], [30, '30 hari'], [0, 'Semua']].map(([n, l]) => `<button class="chip" data-r="${n}" aria-pressed="${pRange === n}">${l}</button>`).join('');
+    const r = profit(pRange);
+    $('#pSales').textContent = rm(r.sales); $('#pPacks').textContent = r.packs + ' pek terjual';
+    $('#pCogs').textContent = rm(r.cogs);
+    $('#pLoss').textContent = rm(r.loss + r.exp); $('#pLossBy').textContent = 'rosak/sampel ' + rm(r.loss) + ' · belanja ' + rm(r.exp);
+    $('#pNet').textContent = rm(r.net); $('#pNet').classList.toggle('low', r.net < 0); $('#pMargin').textContent = r.sales ? 'margin ' + Math.round(r.net / r.sales * 100) + '%' : '';
+    $('#pByProd').innerHTML = r.by.map(x => `<tr><td data-l="Produk"><b>${esc(x.p.n)}</b></td><td data-l="Terjual" class="num">${x.q} pek</td><td data-l="Jualan" class="num">${rm(x.v)}</td><td data-l="Kos" class="num">${rm(x.c)}</td><td data-l="Untung kasar" class="num"><b>${rm(x.g)}</b></td><td data-l="Margin" class="num">${x.v ? Math.round(x.g / x.v * 100) + '%' : '–'}</td></tr>`).join('');
+    if (!$('#expDate').value) $('#expDate').value = today();
+    $('#expList').innerHTML = [...S.exps].sort((a, b) => b.d.localeCompare(a.d)).slice(0, 6).map(x => `<li><span>${fmtD(x.d)} · ${esc(x.cat)}</span><span class="num">${rm(x.amt)} <button type="button" class="x" data-dele="${x.id}" aria-label="Padam belanja">×</button></span></li>`).join('');
+  }
+  if (panel === 'graf') {
+    $('#gOpts').innerHTML = [['keluar', 'Stok keluar'], ['masuk', 'Stok dibuat']].map(([k, l]) => `<button class="chip" data-g="${k}" aria-pressed="${gMode === k}">${l}</button>`).join('') +
+      [[7, '7 hari'], [14, '14 hari'], [30, '30 hari']].map(([n, l]) => `<button class="chip" data-gr="${n}" aria-pressed="${gRange === n}">${l}</button>`).join('');
+    $('#gDesc').textContent = gMode === 'keluar' ? 'Bilangan pek keluar sehari (semua jenis), ikut produk.' : 'Bilangan pek dibuat dan dibekukan sehari, ikut produk.';
+    const days = []; for (let i = gRange - 1; i >= 0; i--) days.push(addD(T, -i));
+    const val = (pid, d) => gMode === 'keluar' ? S.outs.filter(o => o.pid === pid && o.d === d).reduce((t, o) => t + o.q, 0) : S.batches.filter(b => b.pid === pid && b.made === d).reduce((t, b) => t + b.q, 0);
+    const tot = days.map(d => S.prods.reduce((t, p) => t + val(p.id, d), 0)), max = Math.max(1, ...tot);
+    $('#gLegend').innerHTML = S.prods.map((p, i) => `<span><i style="background:${COL[i % 2]}"></i>${esc(p.n)}</span>`).join('');
+    $('#gBars').classList.toggle('dense', gRange > 14);
+    $('#gBars').innerHTML = days.map((d, di) => `<div class="bar ${d === T ? 'today' : ''}"><em class="num">${tot[di] || ''}</em><div class="stk" style="height:${Math.round(tot[di] / max * 100)}%">${S.prods.map((p, i) => { const v = val(p.id, d); return v ? `<i style="flex:${v};background:${COL[i % 2]}" title="${esc(p.n)}: ${v} pek"></i>` : ''; }).join('')}</div><span>${d === T ? 'Hari ini' : (gRange > 14 ? new Date(d + 'T12:00').getDate() : HARI[new Date(d + 'T12:00').getDay()].slice(0, 3))}</span></div>`).join('');
+    $('#gBars').setAttribute('aria-label', ($('#gDesc').textContent) + ' ' + days.map((d, i) => fmtD(d) + ': ' + tot[i] + ' pek').join(', '));
+    $('#gTotals').innerHTML = S.prods.map((p, i) => { const n = days.reduce((t, d) => t + val(p.id, d), 0); return `<div class="kpi"><span>${esc(p.n)}</span><b class="num" style="color:${COL[i % 2]}">${n} pek</b><small>purata ${(n / gRange).toFixed(1)} pek sehari</small></div>`; }).join('') +
+      `<div class="kpi"><span>Jumlah ${gRange} hari</span><b class="num">${tot.reduce((a, b) => a + b, 0)} pek</b><small>${gMode === 'keluar' ? 'keluar' : 'dibuat'}</small></div>`;
   }
   if (panel === 'pelanggan') {
     const m = {};
     S.orders.forEach(o => { const k = o.phone.replace(/\D/g, ''); const c = m[k] || (m[k] = { name: o.name, phone: o.phone, n: 0, t: 0, last: 0 }); c.n++; c.t += orderTotal(o); if (o.at > c.last) { c.last = o.at; c.name = o.name; } });
     $('#custs').innerHTML = Object.values(m).sort((a, b) => b.t - a.t).map(c => `<tr><td data-l="Nama"><b>${esc(c.name)}</b></td><td data-l="Telefon" class="num">${esc(c.phone)}</td><td data-l="Pesanan" class="num">${c.n}</td><td data-l="Jumlah belanja" class="num">${rm(c.t)}</td><td data-l="Terakhir" class="muted">${tm(c.last)}</td></tr>`).join('');
   }
-  if (panel === 'laporan') {
-    const days = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
-    const vals = days.map(d => live.filter(o => dayKey(new Date(o.at)) === dayKey(d)).reduce((t, o) => t + orderTotal(o), 0));
-    const max = Math.max(1, ...vals);
-    $('#bars').innerHTML = days.map((d, i) => `<div class="bar ${i === 6 ? 'today' : ''}"><em class="num">${vals[i] ? 'RM' + Math.round(vals[i]) : ''}</em><i style="height:${Math.round(vals[i] / max * 100)}%"></i><span>${i === 6 ? 'Hari ini' : HARI[d.getDay()].slice(0, 3)}</span></div>`).join('');
-    $('#bars').setAttribute('aria-label', 'Jualan 7 hari: ' + days.map((d, i) => HARI[d.getDay()] + ' ' + rm(vals[i])).join(', '));
-    const r = S.prods.map(p => ({ n: p.n, q: sold(p.id) })).sort((a, b) => b.q - a.q).slice(0, 5), top = Math.max(1, r[0] ? r[0].q : 1);
-    $('#rank').innerHTML = r.map(x => `<li><span>${esc(x.n)}</span><b class="num">${x.q} unit</b><span class="track"><i style="width:${Math.round(x.q / top * 100)}%"></i></span></li>`).join('');
-  }
   if (panel === 'tetapan') {
-    $('#optOpen').checked = S.opt.open; $('#optDeliver').checked = S.opt.deliver; $('#optLow').checked = S.opt.low;
+    $('#optOpen').checked = S.opt.open; $('#optDeliver').checked = S.opt.deliver;
     if (document.activeElement !== $('#optName')) $('#optName').value = S.opt.name;
+    if (document.activeElement !== $('#optSoon')) $('#optSoon').value = S.opt.soon;
+    const f = (p, k, step) => `<input class="in num sm" type="number" min="0" step="${step}" value="${p[k]}" data-k="${k}" data-id="${p.id}" aria-label="${k} ${esc(p.n)}">`;
+    $('#prods').innerHTML = S.prods.map(p => `<tr><td data-l="Produk"><b>${esc(p.n)}</b><br><span class="muted">${esc(p.unit)}</span></td><td data-l="Harga jual (RM)">${f(p, 'p', .5)}</td><td data-l="Kos sepek (RM)">${f(p, 'c', .1)}</td><td data-l="Stok minimum">${f(p, 'min', 1)}</td><td data-l="Tahan (hari)">${f(p, 'life', 1)}</td></tr>`).join('');
   }
 }
-$('#filters').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; drawOwner(); } };
-$('#orders').addEventListener('change', e => { const s = e.target.closest('select[data-no]'); if (!s) return; const o = S.orders.find(x => x.no === +s.dataset.no); o.st = s.value; save(); drawOwner(); toast('Pesanan #' + o.no + ' → ' + STATUS[o.st]); });
-$('#orders').addEventListener('click', e => { const b = e.target.closest('[data-wa]'); if (b) toast('Dalam sistem sebenar, butang ini buka WhatsApp pelanggan dengan mesej siap ditulis.'); });
-$('#prods').addEventListener('change', e => {
-  const el = e.target.closest('[data-k]'); if (!el) return; const p = prod(el.dataset.id);
-  if (el.dataset.k === 'on') p.on = el.checked; else { const v = Math.max(0, +el.value || 0); p[el.dataset.k] = el.dataset.k === 's' ? Math.round(v) : v; }
-  save(); drawOwner(); toast('Disimpan: ' + p.n);
+function fillIn() { const p = prod($('#inProd').value); $('#inCost').value = p.c; if (!$('#inDate').value) $('#inDate').value = today(); $('#inExp').value = addD($('#inDate').value, p.life); }
+function fillOut() { const p = prod($('#outProd').value), t = document.querySelector('input[name=otype]:checked').value; $('#outPrice').value = t === 'jual' ? (p.p - 1) : 0; $('#outPrice').disabled = t !== 'jual'; if (!$('#outDate').value) $('#outDate').value = today(); $('#outAvail').textContent = 'Stok ada: ' + stock(p.id) + ' pek'; }
+$('#inProd').onchange = fillIn; $('#inDate').onchange = () => { $('#inExp').value = addD($('#inDate').value, prod($('#inProd').value).life); };
+$('#outProd').onchange = fillOut; $('#outType').addEventListener('change', fillOut);
+$('#inForm').onsubmit = e => { e.preventDefault();
+  const q = Math.round(+$('#inQty').value), c = Math.max(0, +$('#inCost').value || 0), made = $('#inDate').value, exp = $('#inExp').value;
+  if (!(q > 0) || !made || !exp) { toast('Isi bilangan pek dan tarikh.'); return; }
+  if (exp <= made) { toast('Tarikh luput mesti selepas tarikh buat.'); return; }
+  S.batches.push({ id: uid(), pid: $('#inProd').value, q, left: q, made, exp, c, note: $('#inNote').value.trim() }); save();
+  $('#inQty').value = ''; $('#inNote').value = ''; drawOwner(); toast(q + ' pek ' + prod($('#inProd').value).n + ' ditambah ke stok'); };
+$('#outForm').onsubmit = e => { e.preventDefault();
+  const pid = $('#outProd').value, q = Math.round(+$('#outQty').value), t = document.querySelector('input[name=otype]:checked').value, d = $('#outDate').value;
+  if (!(q > 0) || !d) { toast('Isi bilangan pek dan tarikh.'); return; }
+  if (q > stock(pid)) { toast('Stok tak cukup. Ada ' + stock(pid) + ' pek sahaja.'); return; }
+  out(S, pid, q, t, t === 'jual' ? Math.max(0, +$('#outPrice').value || 0) : 0, d, $('#outWho').value.trim()); save();
+  $('#outQty').value = ''; $('#outWho').value = ''; drawOwner(); toast(q + ' pek direkod: ' + OUTT[t]); };
+$('#expForm').onsubmit = e => { e.preventDefault(); const a = +$('#expAmt').value; if (!(a > 0) || !$('#expDate').value) { toast('Isi jumlah belanja.'); return; }
+  S.exps.push({ id: uid(), d: $('#expDate').value, cat: $('#expCat').value, amt: a }); save(); $('#expAmt').value = ''; drawOwner(); toast('Belanja ditambah'); };
+document.getElementById('v-owner').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.go) go(t.dataset.go);
+  else if (t.dataset.f) { filter = t.dataset.f; drawOwner(); }
+  else if (t.dataset.r) { pRange = +t.dataset.r; drawOwner(); }
+  else if (t.dataset.gr) { gRange = +t.dataset.gr; drawOwner(); }
+  else if (t.dataset.g) { gMode = t.dataset.g; drawOwner(); }
+  else if (t.dataset.delb) { S.batches = S.batches.filter(b => b.id !== t.dataset.delb); save(); drawOwner(); toast('Stok masuk dipadam'); }
+  else if (t.dataset.delo) { const o = S.outs.find(x => x.id === t.dataset.delo); o.al.forEach(a => { const b = S.batches.find(x => x.id === a.b); if (b) b.left += a.q; }); S.outs = S.outs.filter(x => x !== o); save(); drawOwner(); toast('Rekod dibatalkan, stok dipulangkan'); }
+  else if (t.dataset.dele) { S.exps = S.exps.filter(x => x.id !== t.dataset.dele); save(); drawOwner(); }
+  else if (t.dataset.waste) { const b = S.batches.find(x => x.id === t.dataset.waste); out(S, b.pid, b.left, 'rosak', 0, today(), 'Luput ' + fmtD(b.exp)); save(); drawOwner(); toast('Stok luput direkod sebagai rosak'); }
 });
-$('#addProd').onclick = () => { const n = S.prods.length + 1; S.prods.push({ id: 'p' + Date.now(), n: 'Produk baharu ' + n, p: 10, s: 10, ic: 'box', c: '#C9A0DC', on: false }); save(); drawOwner(); toast('Produk ditambah (dimatikan). Ubah harga & hidupkan bila sedia.'); };
-['optOpen', 'optDeliver', 'optLow'].forEach(id => $('#' + id).addEventListener('change', e => { S.opt[{ optOpen: 'open', optDeliver: 'deliver', optLow: 'low' }[id]] = e.target.checked; save(); drawOwner(); toast('Tetapan disimpan'); }));
+$('#orders').addEventListener('change', e => { const s = e.target.closest('select[data-no]'); if (!s) return; const o = S.orders.find(x => x.no === +s.dataset.no); o.st = s.value; save(); drawOwner(); toast('Pesanan #' + o.no + ' → ' + STATUS[o.st]); });
+$('#prods').addEventListener('change', e => { const el = e.target.closest('[data-k]'); if (!el) return; const p = prod(el.dataset.id), k = el.dataset.k, v = Math.max(0, +el.value || 0); p[k] = (k === 'min' || k === 'life') ? Math.round(v) : v; save(); toast('Disimpan: ' + p.n); });
+$('#optOpen').onchange = e => { S.opt.open = e.target.checked; save(); drawOwner(); toast('Tetapan disimpan'); };
+$('#optDeliver').onchange = e => { S.opt.deliver = e.target.checked; save(); toast('Tetapan disimpan'); };
+$('#optSoon').onchange = e => { S.opt.soon = Math.min(90, Math.max(1, Math.round(+e.target.value) || 14)); save(); drawOwner(); toast('Tetapan disimpan'); };
 $('#optName').addEventListener('input', e => { S.opt.name = e.target.value.trim().slice(0, 30) || 'Kedai saya'; $('#shopName').textContent = S.opt.name; save(); });
 
-/* ---------- kemudahan owner ---------- */
+/* ---------- alat pantas ---------- */
 function summary() {
-  const today = dayKey(new Date()), t = S.orders.filter(o => dayKey(new Date(o.at)) === today);
-  const d = new Date();
+  const T = today(), d = new Date(), ts = S.outs.filter(o => o.type === 'jual' && o.d === T);
   return `Ringkasan ${S.opt.name}, ${HARI[d.getDay()]} ${d.getDate()} ${BULAN[d.getMonth()]}\n` +
-    `Pesanan: ${t.length}\nJualan: ${rm(t.reduce((a, o) => a + orderTotal(o), 0))}\n` +
-    Object.entries(STATUS).map(([k, l]) => `${l}: ${S.orders.filter(o => o.st === k).length}`).join(' · ') +
-    (S.prods.some(p => p.on && p.s <= 3) ? `\nStok rendah: ${S.prods.filter(p => p.on && p.s <= 3).map(p => p.n).join(', ')}` : '');
+    `Terjual: ${ts.reduce((t, o) => t + o.q, 0)} pek (${rm(ts.reduce((t, o) => t + o.q * o.price, 0))})\n` +
+    'Baki stok: ' + S.prods.map(p => p.n + ' ' + stock(p.id) + ' pek').join(', ') +
+    `\nPesanan baharu: ${S.orders.filter(o => o.st === 'baru').length}` + (alerts().length ? '\nPerhatian: ' + alerts().map(a => a.t).join('; ') : '');
 }
+const download = (name, data, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); };
 function csv() {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-  const rows = [['No', 'Tarikh', 'Nama', 'Telefon', 'Item', 'Cara', 'Nota', 'Jumlah (RM)', 'Status']].concat(
-    [...S.orders].sort((a, b) => a.at - b.at).map(o => { const d = new Date(o.at); return [o.no, dayKey(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()), o.name, o.phone, itemsTxt(o), o.how, o.note, orderTotal(o).toFixed(2), STATUS[o.st]]; }));
-  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pesanan-demo.csv'; document.body.append(a); a.click(); a.remove();
-  toast('CSV dimuat turun');
+  const rows = [['Tarikh', 'Pergerakan', 'Produk', 'Pek', 'Harga sepek (RM)', 'Kos (RM)', 'Kepada / nota', 'No. pesanan']];
+  S.batches.forEach(b => rows.push([b.made, 'Masuk', prod(b.pid).n, b.q, '', (b.q * b.c).toFixed(2), b.note, '']));
+  S.outs.forEach(o => rows.push([o.d, OUTT[o.type] + (o.orderNo ? ' (kedai online)' : ''), prod(o.pid).n, -o.q, o.price.toFixed(2), cost(o).toFixed(2), o.who, o.orderNo || '']));
+  rows.splice(1, rows.length, ...rows.slice(1).sort((a, b) => String(a[0]).localeCompare(b[0])));
+  download('stok-dapur-frozen.csv', '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv'); toast('CSV dimuat turun');
 }
-function printPrep() {
-  const need = {}; S.orders.filter(o => o.st === 'baru' || o.st === 'sedia').forEach(o => o.items.forEach(i => { if (prod(i.id)) need[i.id] = (need[i.id] || 0) + i.q; }));
+function printPack() {
+  const need = {}; S.orders.filter(o => o.st === 'baru' || o.st === 'sedia').forEach(o => o.items.forEach(i => need[i.id] = (need[i.id] || 0) + i.q));
   const w = window.open('', '_blank'); if (!w) { toast('Benarkan pop-up untuk cetak.'); return; }
-  w.document.write('<!doctype html><meta charset="utf-8"><title>Senarai sediaan</title><body style="font-family:system-ui;padding:24px"><h2>Senarai sediaan · ' + esc(S.opt.name) + '</h2><p>Untuk pesanan Baru & Disediakan</p><ul>' +
-    (Object.keys(need).map(id => '<li style="font-size:18px;margin:6px 0">' + esc(prod(id).n) + ' — <b>' + need[id] + '</b></li>').join('') || '<li>Tiada item perlu disediakan.</li>') + '</ul><p style="color:#888">Demo Ayiyaaaa Studio · data rekaan</p></body>');
+  w.document.write('<!doctype html><meta charset="utf-8"><title>Senarai pek</title><body style="font-family:system-ui;padding:24px"><h2>Senarai pek · ' + esc(S.opt.name) + '</h2><p>Untuk pesanan Baru &amp; Disediakan</p><ul>' +
+    (Object.keys(need).map(id => '<li style="font-size:18px;margin:6px 0">' + esc(prod(id).n) + ' — <b>' + need[id] + ' pek</b></li>').join('') || '<li>Tiada pesanan perlu dipek.</li>') + '</ul><p style="color:#888">Demo Ayiyaaaa Studio · data contoh</p></body>');
   w.document.close(); w.focus(); w.print();
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('.qa'); if (!b) return;
-  const q = b.dataset.q;
+  const b = e.target.closest('.qa'); if (!b) return; const q = b.dataset.q;
   if (q === 'new') { filter = 'baru'; go('pesanan'); }
-  else if (q === 'low') go('produk');
-  else if (q === 'sum') { const t = summary(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Ringkasan disalin. Tampal di WhatsApp.'), () => { prompt('Salin ringkasan ini:', t); }); }
+  else if (q === 'goto-masuk') go('masuk');
+  else if (q === 'goto-keluar') go('keluar');
+  else if (q === 'sum') { const t = summary(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Ringkasan disalin. Tampal di WhatsApp.'), () => prompt('Salin ringkasan ini:', t)); }
   else if (q === 'csv') csv();
-  else if (q === 'print') printPrep();
-  else if (q === 'done') { let n = 0; S.orders.forEach(o => { if (o.st === 'hantar') { o.st = 'selesai'; n++; } }); save(); drawOwner(); toast(n ? n + ' pesanan ditandakan Selesai' : 'Tiada pesanan berstatus Dihantar'); }
+  else if (q === 'print') printPack();
+  else if (q === 'expired') { let n = 0; S.batches.filter(x => x.left > 0 && daysTo(x.exp) < 0).forEach(x => { n += x.left; out(S, x.pid, x.left, 'rosak', 0, today(), 'Luput ' + fmtD(x.exp)); }); save(); drawOwner(); toast(n ? n + ' pek luput direkod sebagai rosak' : 'Tiada stok luput'); }
+  else if (q === 'backup') { download('backup-dapur-frozen-' + today() + '.json', JSON.stringify(S), 'application/json'); toast('Backup disimpan'); }
+  else if (q === 'restore') $('#restoreFile').click();
 });
-$('#reset').onclick = () => { if (!confirm('Set semula demo kepada data asal?')) return; S = seed(); save(); Object.keys(cart).forEach(k => delete cart[k]); filter = 'semua'; drawShop(); drawOwner(); toast('Demo diset semula'); };
+$('#restoreFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.prods) || !Array.isArray(d.batches) || !Array.isArray(d.outs)) throw 0;
+    if (!confirm('Gantikan data sekarang dengan backup ini?')) return; S = d; save(); drawShop(); drawOwner(); toast('Backup dipulihkan'); }
+  catch (x) { toast('Fail backup tidak sah.'); } };
+$('#reset').onclick = () => { if (!confirm('Set semula demo kepada data contoh?')) return; S = seed(); save(); Object.keys(cart).forEach(k => delete cart[k]); filter = 'semua'; $('#inProd').innerHTML = ''; $('#outProd').innerHTML = ''; drawShop(); if (!$('#v-owner').hidden) drawOwner(); toast('Demo diset semula'); };
 
 drawShop();
 })();
