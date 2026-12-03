@@ -213,6 +213,11 @@
   .plan li { position: relative; padding-left: 28px; }
   .plan li::before { content: ""; position: absolute; left: 0; top: .3em; width: 17px; height: 17px; background: var(--pink-d); -webkit-mask: var(--flower) center / contain no-repeat; mask: var(--flower) center / contain no-repeat; }
   .plan .btn { margin-top: auto; }
+  .plan .eg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -12px 0 24px; }
+  .plan .eg span { width: 100%; font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); }
+  .plan .eg a { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--ink); background: var(--cream); border: 2px solid var(--cherry); border-radius: 999px; padding: 5px 12px; transition: transform .25s var(--pop), background-color .2s; }
+  .plan .eg a:hover { background: var(--pink); transform: rotate(-3deg); }
+  .plan .eg a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .note { margin: 50px auto 0; text-align: center; font-size: 15px; font-weight: 600; max-width: 620px; background: var(--butter); padding: 12px 20px; transform: rotate(-.8deg); box-shadow: 0 8px 18px rgba(142,27,58,.1); }
 
   /* ---------- cara (sky + clouds, notepad) ---------- */
@@ -514,6 +519,7 @@
         <p class="price"><b>RM29</b><span class="was">Asal <s>RM49</s></span></p>
         <p class="for">Untuk kad kahwin digital, resume dan profil peribadi.</p>
         <ul><li>Satu halaman website</li><li>Gambar dan maklumat sendiri</li><li>Butang terus ke WhatsApp</li><li>Peta lokasi jika diperlukan</li><li>Mesra telefon</li></ul>
+        <div class="eg"><span>Tengok contoh:</span><a href="contoh/kad-kahwin/">💌 Kad kahwin</a><a href="contoh/resume/">📄 Resume</a><a href="contoh/profil/">🧁 Profil</a></div>
         <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Ayiyaaaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Mini%20%28RM29%29." target="_blank" rel="noopener">Saya nak pakej Mini</a>
       </article>
       <article class="plan plan-mid">
