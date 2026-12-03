@@ -137,11 +137,15 @@
   .who .sec-head::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 18px; background: radial-gradient(circle, var(--cherry) 6px, transparent 6.5px) 4px 0 / 26px 18px repeat-x; }
   .who .eyebrow { background: var(--pink); } .who .eyebrow::after { border-top-color: var(--pink); }
   .who h2 { font-size: clamp(38px, 5vw, 62px); }
-  .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 280px)); justify-content: center; gap: 26px; }
-  .who-item { position: relative; display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 26px 30px; text-align: center; background: #FFF8EE; border-radius: 12px; box-shadow: 0 6px 16px rgba(92,20,36,.10); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-  .who-item::after { content: ""; position: absolute; inset: 7px; border: 1.5px dashed rgba(142,27,58,.55); border-radius: 8px; pointer-events: none; }
-  .who-item b { font-family: var(--sans); font-weight: 600; font-size: 19px; line-height: 1.35; color: #5C1424; text-wrap: balance; }
-  .who-item:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(92,20,36,.14); }
+  .who-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: center; gap: 28px; }
+  .who-item { position: relative; display: flex; align-items: center; gap: 16px; min-height: 104px; padding: 22px 22px 22px 24px; border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); transition: transform .3s var(--pop), box-shadow .3s var(--pop); }
+  .who-item:nth-child(1) { background: var(--sage); }
+  .who-item:nth-child(2) { background: var(--sky); }
+  .who-item .no { flex: none; font-family: var(--chunky); font-size: 34px; line-height: 1; color: transparent; -webkit-text-stroke: 1.6px var(--ink); }
+  .who-item b { flex: 1; font-family: var(--sans); font-weight: 700; font-size: 19px; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+  .who-item .go { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--cream); font-size: 18px; transition: transform .35s var(--pop); }
+  .who-item:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+  .who-item:hover .go { transform: rotate(-45deg); }
 
   /* ---------- checker band ---------- */
   .checker-band { height: 24px; background: conic-gradient(var(--cherry) 25%, var(--pink) 0 50%, var(--cherry) 0 75%, var(--pink) 0) 0 0 / 24px 24px; }
@@ -283,7 +287,7 @@
   .js .who-item.reveal { transition: opacity .6s var(--ease), transform .7s var(--pop), box-shadow .4s var(--pop); }
   .js .who-item.reveal:not(.in) { transform: translateY(24px); }
   .js .who-item.reveal.in { transform: none; }
-  .js .who-item.reveal.in:hover { transform: translateY(-3px); transition-delay: 0s; }
+  .js .who-item.reveal.in:hover { transform: translate(-3px, -3px); transition-delay: 0s; }
   .js .work.reveal { transition: opacity .7s var(--ease), transform .8s var(--pop), box-shadow .45s var(--pop); }
   .js .work.reveal.in:nth-child(1) { transform: rotate(-1.5deg); }
   .js .work.reveal.in:nth-child(2) { transform: rotate(1.5deg) translateY(40px); }
@@ -315,7 +319,7 @@
     .hero-grid { grid-template-columns: 1fr; gap: 60px; }
     .hero-art { max-width: 560px; width: 100%; margin: 0 auto; }
     .hero-text .say, .hero-text .arrow { display: none; }
-    .who-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 260px)); gap: 20px; }
+    .who-grid { grid-template-columns: repeat(2, minmax(0, 300px)); gap: 22px; }
     .works { grid-template-columns: 1fr; gap: 60px; max-width: 620px; margin: 0 auto; }
     .work:nth-child(2), .js .work.reveal.in:nth-child(2) { transform: rotate(1.5deg); }
     .work:nth-child(2):hover, .js .work.reveal.in:nth-child(2):hover { transform: rotate(0) translateY(-8px); }
@@ -352,10 +356,11 @@
     .who, #kerja, #cara { padding: 80px 0 90px; }
     .pakej-sec { padding: 90px 0 90px; }
     .who .sec-head { padding: 32px 22px 30px; margin-bottom: 48px; }
-    .who-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-    .who-item { min-height: 104px; padding: 20px 16px; }
-    .who-item::after { inset: 6px; }
-    .who-item b { font-size: 15.5px; }
+    .who-grid { grid-template-columns: 1fr; gap: 18px; max-width: 340px; margin: 0 auto; }
+    .who-item { min-height: 86px; padding: 18px 16px 18px 18px; gap: 14px; box-shadow: 5px 5px 0 var(--ink); }
+    .who-item .no { font-size: 28px; }
+    .who-item b { font-size: 17px; }
+    .who-item .go { width: 34px; height: 34px; font-size: 15px; }
     #kerja .sec-head, .pakej-sec .sec-head { margin-bottom: 50px; }
     #cara .sec-head { margin-bottom: 70px; }
     #kerja .badge { right: -2%; top: -62px; width: 92px; height: 92px; font-size: 11px; }
@@ -451,8 +456,8 @@
       <h2>Macam-macam boleh, bukan untuk bisnes sahaja!</h2>
     </div>
     <div class="who-grid">
-      <div class="who-item reveal"><b>Kedai online &amp; sistem pengurusan</b></div>
-      <div class="who-item reveal" style="--d:.08s"><b>Sekolah, madrasah &amp; masjid</b></div>
+      <div class="who-item reveal"><span class="no" aria-hidden="true">01</span><b>Kedai online &amp; sistem pengurusan</b><span class="go" aria-hidden="true">↗</span></div>
+      <div class="who-item reveal" style="--d:.08s"><span class="no" aria-hidden="true">02</span><b>Sekolah, madrasah &amp; masjid</b><span class="go" aria-hidden="true">↗</span></div>
     </div>
   </div>
 </section>
