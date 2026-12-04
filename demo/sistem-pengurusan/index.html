@@ -246,8 +246,8 @@ textarea.in{resize:vertical;min-height:70px}
     <div class="container">
       <div class="steps">
         <div class="step reveal"><span class="n">1</span><h3>Pilih produk</h3><p>Tengok produk dan tentukan berapa pek yang awak nak.</p></div>
-        <div class="step reveal"><span class="n">2</span><h3>Isi borang order</h3><p>Masukkan nama dan pilih ambil sendiri atau penghantaran.</p></div>
-        <div class="step reveal"><span class="n">3</span><h3>Hantar ke WhatsApp</h3><p>Mesej siap ditulis. Penjual sahkan masa ambil atau hantar dan cara bayaran.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>Isi borang order</h3><p>Masukkan nama dan pilih ambil sendiri atau COD.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>Hantar ke WhatsApp</h3><p>Mesej siap ditulis. Penjual sahkan masa dan tempat ambil atau COD.</p></div>
       </div>
     </div>
   </section>
@@ -276,7 +276,7 @@ textarea.in{resize:vertical;min-height:70px}
           <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5l-14.2 11"/></svg></div><h3>Sedia goreng</h3><p>Terus dari peti beku ke kuali, tak perlu dicairkan.</p></div>
           <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></div><h3>10 biji setiap pek</h3><p>Senang simpan, senang kira untuk keluarga.</p></div>
           <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-5A8 8 0 1 1 21 12z"/></svg></div><h3>Order mudah</h3><p>Isi borang, mesej WhatsApp siap ditulis untuk awak.</p></div>
-          <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Ambil atau hantar</h3><p>Pilih cara terima dalam borang order.</p></div>
+          <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Ambil sendiri atau COD</h3><p>Pilih cara terima dalam borang order.</p></div>
         </div>
       </div>
     </div>
@@ -287,7 +287,7 @@ textarea.in{resize:vertical;min-height:70px}
       <div class="cta-box reveal">
         <span class="eyebrow">Ada soalan?</span>
         <h2>Tanya dulu, <em>order kemudian.</em></h2>
-        <p class="lead">Mesej kami di WhatsApp untuk tanya stok, masa ambil atau kawasan penghantaran.</p>
+        <p class="lead">Mesej kami di WhatsApp untuk tanya stok, masa ambil atau kawasan COD.</p>
         <a href="#" class="btn btn-wa js-wa" data-msg="Assalamualaikum Dapur Frozen Izzati, saya ada soalan."><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat di WhatsApp</a>
       </div>
     </div>
@@ -328,11 +328,11 @@ textarea.in{resize:vertical;min-height:70px}
     <span class="f">Cara terima</span>
     <div class="seg" role="radiogroup" aria-label="Cara terima">
       <label><input type="radio" name="how" value="Ambil sendiri" checked><span>Ambil sendiri</span></label>
-      <label><input type="radio" name="how" value="Penghantaran"><span>Penghantaran</span></label>
+      <label><input type="radio" name="how" value="COD"><span>COD</span></label>
     </div>
     <div id="addrWrap" hidden>
-      <label class="f" for="cAddr">Alamat penghantaran</label>
-      <textarea class="in" id="cAddr" maxlength="200" autocomplete="street-address"></textarea>
+      <label class="f" for="cAddr">Lokasi COD</label>
+      <textarea class="in" id="cAddr" maxlength="200" autocomplete="off" placeholder="cth. tempat jumpa atau kawasan rumah"></textarea>
     </div>
     <label class="f" for="cNote">Nota (pilihan)</label>
     <input class="in" id="cNote" maxlength="80" placeholder="cth. ambil petang Sabtu">
@@ -411,7 +411,7 @@ textarea.in{resize:vertical;min-height:70px}
   $('dlgClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   form.addEventListener('change', e => {
-    if (e.target.name === 'how') $('addrWrap').hidden = e.target.value !== 'Penghantaran';
+    if (e.target.name === 'how') $('addrWrap').hidden = e.target.value !== 'COD';
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -421,12 +421,12 @@ textarea.in{resize:vertical;min-height:70px}
     const note = $('cNote').value.trim();
     if (!qty.some(q => q > 0)) { $('err').textContent = 'Pilih sekurang-kurangnya 1 pek.'; return; }
     if (!name) { $('err').textContent = 'Sila isi nama.'; $('cName').focus(); return; }
-    if (how === 'Penghantaran' && !addr) { $('err').textContent = 'Sila isi alamat penghantaran.'; $('cAddr').focus(); return; }
+    if (how === 'COD' && !addr) { $('err').textContent = 'Sila isi lokasi COD.'; $('cAddr').focus(); return; }
     const lines = PRODUCTS.map((p, i) => qty[i] ? `• ${p.n} x ${qty[i]} pek = ${rm(p.p * qty[i])}` : '').filter(Boolean);
     const total = PRODUCTS.reduce((s, p, i) => s + p.p * qty[i], 0);
     const msg = [
       `Assalamualaikum ${SHOP}, saya nak order:`, '', ...lines, '', `Anggaran jumlah: ${rm(total)}`, '',
-      `Nama: ${name}`, `Cara terima: ${how}`, how === 'Penghantaran' ? `Alamat: ${addr}` : '', note ? `Nota: ${note}` : ''
+      `Nama: ${name}`, `Cara terima: ${how}`, how === 'COD' ? `Lokasi COD: ${addr}` : '', note ? `Nota: ${note}` : ''
     ].filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i < a.length - 1)).join('\n').trim();
     window.open(waLink(msg), '_blank', 'noopener');
     dlg.close();
