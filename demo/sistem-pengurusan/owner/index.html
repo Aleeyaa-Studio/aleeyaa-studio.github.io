@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Owner · Dapur Frozen Izzati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Halaman owner: untung rugi Dapur Frozen Izzati. Data dalam Supabase, dikunci RLS (owner sahaja). */
+:root{--cream:#FFF8F0;--paper:#FFFFFF;--line:#EADFD6;--ink:#2B1F23;--mute:#6F5F64;--cherry:#8E1B3A;--cherry-2:#B23A5A;--pink:#FFE3EE;
+  --green:#2F7D5B;--green-bg:#E3F4EA;--red:#B3261E;--red-bg:#FDE7E5;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry-2);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--cherry);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:22px;flex:none}
+.brand{margin-right:auto;line-height:1.15}
+.brand b{font-family:var(--serif);font-weight:400;font-size:22px;display:block}
+.brand small{color:var(--mute);font-size:12px}
+.who{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;background:var(--cherry);color:#fff}
+.btn:hover{background:#7A1631}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cherry-2)}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn.full{width:100%}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0 0 8px}
+h1{font-size:clamp(32px,6vw,44px)}
+h2{font-size:26px}
+h3{font-size:15px;margin:0 0 12px}
+.muted{color:var(--mute)}
+
+/* log masuk */
+.login{min-height:calc(100dvh - 64px);display:grid;place-items:center;padding:32px 16px}
+.login .card{width:100%;max-width:400px;padding:28px 24px}
+.login p{margin:0 0 18px}
+.f{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--cream)}
+.in:focus{border-color:var(--cherry-2);outline:none;box-shadow:0 0 0 3px var(--pink)}
+.msg{font-size:14px;margin:12px 0 0;min-height:1.2em}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+
+/* papan */
+main.board{padding-top:24px;padding-bottom:60px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:26px;line-height:1.2;margin-top:4px}
+.kpi.profit b.pos{color:var(--green)}.kpi.profit b.neg{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:9px;font-weight:600;font-size:14px}
+.seg input:checked+span{border-color:var(--cherry);background:var(--pink);color:var(--cherry)}
+.seg input:focus-visible+span{outline:3px solid var(--cherry-2);outline-offset:2px}
+form .btn{margin-top:14px}
+
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+.del{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px}
+.del:hover{color:var(--red)}
+.empty{color:var(--mute);font-size:14px;margin:6px 0 0}
+.pos{color:var(--green)}.neg{color:var(--red)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:50;max-width:calc(100% - 32px)}
+
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .kpi b{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <span class="logo" aria-hidden="true">I</span>
+  <div class="brand"><b>Dapur Frozen Izzati</b><small>Halaman owner · untung rugi</small></div>
+  <span class="who" id="who" hidden></span>
+  <button class="btn ghost sm" id="logout" hidden>Log keluar</button>
+</div></header>
+
+<!-- Log masuk -->
+<section class="login" id="vLogin" hidden>
+  <div class="card">
+    <h1>Log masuk owner</h1>
+    <p class="muted">Masukkan emel owner. Kami hantar pautan log masuk ke emel tu. Tak perlu kata laluan.</p>
+    <form id="loginForm" novalidate>
+      <label class="f" for="email">Emel</label>
+      <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required>
+      <button class="btn full" id="sendBtn">Hantar pautan log masuk</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Bukan owner -->
+<section class="login" id="vDenied" hidden>
+  <div class="card">
+    <h1>Tiada akses</h1>
+    <p class="muted">Akaun ini belum didaftarkan sebagai owner. Minta Ayiyaaaa Studio tambah emel ini dahulu.</p>
+    <button class="btn ghost full" id="logout2">Log keluar</button>
+  </div>
+</section>
+
+<!-- Papan owner -->
+<main class="board wrap" id="vBoard" hidden>
+  <div class="head">
+    <div><h1>Untung rugi</h1><p class="muted">Rekod jualan dan belanja. Untung = jualan − belanja.</p></div>
+    <div><label class="f" for="month" style="margin-top:0">Bulan</label><input class="in" id="month" type="month" style="width:auto"></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Jualan</span><b class="num" id="kSales">RM0.00</b><small class="muted" id="kPacks"></small></div>
+    <div class="kpi"><span>Belanja</span><b class="num" id="kExp">RM0.00</b></div>
+    <div class="kpi profit"><span>Untung bersih</span><b class="num" id="kProfit">RM0.00</b></div>
+  </div>
+
+  <div class="grid2">
+    <form class="card" id="saleForm" novalidate>
+      <h3>Tambah jualan</h3>
+      <div class="row2">
+        <div><label class="f" for="sDate">Tarikh</label><input class="in" id="sDate" type="date" required></div>
+        <div><label class="f" for="sProd">Produk</label>
+          <select class="in" id="sProd"><option>Karipap Frozen</option><option>Sardin Roll Frozen</option></select></div>
+      </div>
+      <div class="row2">
+        <div><label class="f" for="sPacks">Bilangan pek</label><input class="in num" id="sPacks" type="number" min="1" max="1000" step="1" inputmode="numeric" required></div>
+        <div><label class="f" for="sPrice">Harga sepek (RM)</label><input class="in num" id="sPrice" type="number" min="0" max="10000" step="0.01" inputmode="decimal" required></div>
+      </div>
+      <span class="f">Cara terima</span>
+      <div class="seg"><label><input type="radio" name="sHow" value="COD" checked><span>COD</span></label><label><input type="radio" name="sHow" value="Ambil sendiri"><span>Ambil sendiri</span></label></div>
+      <label class="f" for="sNote">Nota (pilihan)</label><input class="in" id="sNote" maxlength="120" placeholder="cth. nama pelanggan">
+      <button class="btn full">Simpan jualan</button>
+      <p class="msg" id="saleMsg" role="status"></p>
+    </form>
+
+    <form class="card" id="expForm" novalidate>
+      <h3>Tambah belanja</h3>
+      <div class="row2">
+        <div><label class="f" for="eDate">Tarikh</label><input class="in" id="eDate" type="date" required></div>
+        <div><label class="f" for="eCat">Jenis</label>
+          <select class="in" id="eCat"><option>Bahan mentah</option><option>Pembungkusan</option><option>Minyak &amp; gas</option><option>Pengangkutan</option><option>Lain-lain</option></select></div>
+      </div>
+      <label class="f" for="eAmt">Jumlah (RM)</label><input class="in num" id="eAmt" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required>
+      <label class="f" for="eNote">Nota (pilihan)</label><input class="in" id="eNote" maxlength="120" placeholder="cth. tepung, sardin, plastik">
+      <button class="btn full">Simpan belanja</button>
+      <p class="msg" id="expMsg" role="status"></p>
+    </form>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3>6 bulan terakhir</h3>
+    <div class="tw"><table><thead><tr><th>Bulan</th><th class="r">Jualan</th><th class="r">Belanja</th><th class="r">Untung</th></tr></thead><tbody id="trend"></tbody></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>Jualan bulan ini</h3>
+      <div class="tw"><table><thead><tr><th>Tarikh</th><th>Produk</th><th class="r">Pek</th><th class="r">Jumlah</th><th></th></tr></thead><tbody id="saleList"></tbody></table></div>
+      <p class="empty" id="saleEmpty" hidden>Belum ada jualan bulan ini.</p></div>
+    <div class="card"><h3>Belanja bulan ini</h3>
+      <div class="tw"><table><thead><tr><th>Tarikh</th><th>Jenis</th><th class="r">Jumlah</th><th></th></tr></thead><tbody id="expList"></tbody></table></div>
+      <p class="empty" id="expEmpty" hidden>Belum ada belanja bulan ini.</p></div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
+<script>
+(() => {
+  // Alamat projek & kunci AWAM (publishable). Selamat diletak di sini: data dilindungi RLS.
+  // JANGAN sekali-kali letak secret key / service_role di sini.
+  const SB_URL = 'https://lxcwvczerbgasufuwqzw.supabase.co';
+  const SB_KEY = 'sb_publishable_7hLw_D4WuQiWDZGTAvwXHg_Yj0Zw1Lz';
+  const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' } });
+
+  const $ = id => document.getElementById(id);
+  const rm = n => (n < 0 ? '−RM' : 'RM') + Math.abs(n).toFixed(2);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const monthStr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+  const BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  const fmtD = s => { const [y, m, d] = s.split('-'); return `${+d} ${BULAN[+m - 1]}`; };
+  const fmtM = s => { const [y, m] = s.split('-'); return `${BULAN[+m - 1]} ${y}`; };
+  let toastT; const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2600); };
+  const show = v => ['vLogin', 'vDenied', 'vBoard'].forEach(id => $(id).hidden = id !== v);
+
+  // ---------- log masuk ----------
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('email').value.trim(), msg = $('loginMsg');
+    msg.className = 'msg';
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.className = 'msg bad'; msg.textContent = 'Sila isi emel yang betul.'; return; }
+    $('sendBtn').disabled = true; msg.textContent = 'Menghantar…';
+    // shouldCreateUser:false → hanya emel yang telah dijemput boleh log masuk.
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    $('sendBtn').disabled = false;
+    // Mesej sama untuk semua emel supaya orang luar tak boleh teka emel owner.
+    if (error && error.status === 429) { msg.className = 'msg bad'; msg.textContent = 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.'; return; }
+    msg.className = 'msg ok'; msg.textContent = 'Jika emel ini berdaftar, pautan log masuk telah dihantar. Semak peti masuk (dan folder spam).';
+  });
+  const logout = async () => { await sb.auth.signOut(); location.replace(location.pathname); };
+  $('logout').addEventListener('click', logout);
+  $('logout2').addEventListener('click', logout);
+
+  async function route(session) {
+    const signedIn = !!session;
+    $('logout').hidden = !signedIn; $('who').hidden = !signedIn;
+    if (!signedIn) { show('vLogin'); return; }
+    $('who').textContent = session.user.email || '';
+    const { data, error } = await sb.from('owners').select('user_id').eq('user_id', session.user.id).maybeSingle();
+    if (error || !data) { show('vDenied'); return; }
+    show('vBoard');
+    if (!$('month').value) $('month').value = monthStr(new Date());
+    $('sDate').value = $('sDate').value || todayStr();
+    $('eDate').value = $('eDate').value || todayStr();
+    load();
+  }
+
+  // ---------- data ----------
+  const monthRange = m => { const [y, mo] = m.split('-').map(Number); const end = new Date(y, mo, 1); return [`${m}-01`, `${end.getFullYear()}-${pad(end.getMonth() + 1)}-01`]; };
+
+  async function load() {
+    const m = $('month').value;
+    const [y, mo] = m.split('-').map(Number);
+    const startD = new Date(y, mo - 6, 1);
+    const from = `${monthStr(startD)}-01`, to = monthRange(m)[1];
+    const [s, e] = await Promise.all([
+      sb.from('sales').select('id,sold_on,product,packs,price_per_pack,method,note').gte('sold_on', from).lt('sold_on', to).order('sold_on', { ascending: false }).order('created_at', { ascending: false }),
+      sb.from('expenses').select('id,spent_on,category,amount,note').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }).order('created_at', { ascending: false })
+    ]);
+    if (s.error || e.error) { toast('Tak dapat muat data. Cuba muat semula halaman.'); return; }
+    const sales = s.data.map(r => ({ ...r, total: r.packs * Number(r.price_per_pack) }));
+    const exps = e.data.map(r => ({ ...r, amount: Number(r.amount) }));
+    const inM = (d) => d.startsWith(m);
+    const mSales = sales.filter(r => inM(r.sold_on)), mExps = exps.filter(r => inM(r.spent_on));
+    const tS = mSales.reduce((a, r) => a + r.total, 0), tE = mExps.reduce((a, r) => a + r.amount, 0), tP = tS - tE;
+    $('kSales').textContent = rm(tS);
+    $('kPacks').textContent = mSales.reduce((a, r) => a + r.packs, 0) + ' pek terjual';
+    $('kExp').textContent = rm(tE);
+    $('kProfit').textContent = rm(tP); $('kProfit').className = 'num ' + (tP >= 0 ? 'pos' : 'neg');
+
+    // trend 6 bulan
+    const rows = [];
+    for (let i = 5; i >= 0; i--) {
+      const k = monthStr(new Date(y, mo - 1 - i, 1));
+      const a = sales.filter(r => r.sold_on.startsWith(k)).reduce((x, r) => x + r.total, 0);
+      const b = exps.filter(r => r.spent_on.startsWith(k)).reduce((x, r) => x + r.amount, 0);
+      rows.push(`<tr><td>${fmtM(k)}</td><td class="r num">${rm(a)}</td><td class="r num">${rm(b)}</td><td class="r num ${a - b >= 0 ? 'pos' : 'neg'}">${rm(a - b)}</td></tr>`);
+    }
+    $('trend').innerHTML = rows.join('');
+
+    $('saleList').innerHTML = mSales.map(r => `<tr><td>${fmtD(r.sold_on)}</td><td>${esc(r.product)}<br><small class="muted">${esc(r.method)}${r.note ? ' · ' + esc(r.note) : ''}</small></td><td class="r num">${r.packs}</td><td class="r num">${rm(r.total)}</td><td><button class="del" data-t="sales" data-id="${esc(r.id)}">Padam</button></td></tr>`).join('');
+    $('saleEmpty').hidden = mSales.length > 0;
+    $('expList').innerHTML = mExps.map(r => `<tr><td>${fmtD(r.spent_on)}</td><td>${esc(r.category)}${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ''}</td><td class="r num">${rm(r.amount)}</td><td><button class="del" data-t="expenses" data-id="${esc(r.id)}">Padam</button></td></tr>`).join('');
+    $('expEmpty').hidden = mExps.length > 0;
+  }
+  $('month').addEventListener('change', () => { if ($('month').value) load(); });
+
+  $('saleForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('saleMsg'); msg.className = 'msg';
+    const packs = parseInt($('sPacks').value, 10), price = parseFloat($('sPrice').value);
+    if (!$('sDate').value || !(packs >= 1 && packs <= 1000) || !(price >= 0 && price <= 10000)) { msg.className = 'msg bad'; msg.textContent = 'Semak tarikh, bilangan pek dan harga.'; return; }
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const { error } = await sb.from('sales').insert({ sold_on: $('sDate').value, product: $('sProd').value, packs, price_per_pack: price, method: document.querySelector('input[name=sHow]:checked').value, note: $('sNote').value.trim() || null });
+    if (btn) btn.disabled = false;
+    if (error) { msg.className = 'msg bad'; msg.textContent = 'Tak berjaya simpan. Cuba lagi.'; return; }
+    msg.textContent = ''; $('sPacks').value = ''; $('sNote').value = ''; toast('Jualan disimpan.'); load();
+  });
+
+  $('expForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('expMsg'); msg.className = 'msg';
+    const amt = parseFloat($('eAmt').value);
+    if (!$('eDate').value || !(amt > 0 && amt <= 100000)) { msg.className = 'msg bad'; msg.textContent = 'Semak tarikh dan jumlah.'; return; }
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const { error } = await sb.from('expenses').insert({ spent_on: $('eDate').value, category: $('eCat').value, amount: amt, note: $('eNote').value.trim() || null });
+    if (btn) btn.disabled = false;
+    if (error) { msg.className = 'msg bad'; msg.textContent = 'Tak berjaya simpan. Cuba lagi.'; return; }
+    msg.textContent = ''; $('eAmt').value = ''; $('eNote').value = ''; toast('Belanja disimpan.'); load();
+  });
+
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.del'); if (!b) return;
+    if (!confirm('Padam rekod ini? Tindakan ini tak boleh dibatalkan.')) return;
+    const { error } = await sb.from(b.dataset.t).delete().eq('id', b.dataset.id);
+    if (error) { toast('Tak berjaya padam.'); return; }
+    toast('Rekod dipadam.'); load();
+  });
+
+  // ---------- mula ----------
+  sb.auth.onAuthStateChange((ev, session) => {
+    if (ev === 'SIGNED_IN' && location.hash) history.replaceState(null, '', location.pathname);
+    if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') setTimeout(() => route(session), 0);
+  });
+})();
+</script>
+</body>
+</html>
