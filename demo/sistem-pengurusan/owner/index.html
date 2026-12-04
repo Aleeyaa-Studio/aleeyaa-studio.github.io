@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-nHSrGFs1applbN56XPTbdZ9t1goK7+lzKmtVNxr0x0s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-2Qanb/9sMaFuIWQYEruLF2vPQgnD0XTuNqvKANQ6EAY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -49,6 +49,8 @@ html[data-theme=malam] .btn{color:#22121A}
 .in:focus{border-color:var(--accent-2);outline:none;box-shadow:0 0 0 4px var(--soft)}
 .msg{font-size:14px;margin:12px 0 0;min-height:1.2em}
 .msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+.code-in{font-size:24px;letter-spacing:.3em;text-align:center;font-weight:700}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
 
 /* ---------- logo & ilustrasi ---------- */
 .mark{display:flex;align-items:center;gap:10px}
@@ -247,14 +249,21 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
     <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
     <div class="mark"><span class="logo" aria-hidden="true">I</span><span><b>Dapur Frozen Izzati</b><small>Sistem owner</small></span></div>
     <h1>Hai bos! 👋</h1>
-    <p class="muted">Masukkan emel owner. Kami hantar pautan log masuk ke emel tu. Kali pertama je guna emel, lepas tu guna PIN.</p>
+    <p class="muted">Masukkan emel owner. Kami hantar kod log masuk ke emel tu. Kali pertama je guna emel, lepas tu guna PIN.</p>
     <form id="loginForm" novalidate>
       <label class="f" for="email">Emel</label>
       <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@emel.com">
-      <button class="btn full" id="sendBtn">Hantar pautan log masuk</button>
+      <button class="btn full" id="sendBtn">Hantar kod log masuk</button>
       <p class="msg" id="loginMsg" role="status"></p>
-      <p class="tip">💡 Buka pautan dalam Safari atau Chrome, bukan dalam app Gmail, supaya log masuk kekal.</p>
     </form>
+    <form id="codeForm" novalidate hidden>
+      <label class="f" for="code">Kod dari emel</label>
+      <input class="in code-in" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required placeholder="123456">
+      <button class="btn full" id="codeBtn">Masuk</button>
+      <p class="msg" id="codeMsg" role="status"></p>
+      <button type="button" class="linkbtn" id="backEmail">← Tukar emel / hantar kod semula</button>
+    </form>
+    <p class="tip">💡 Buka emel, salin kod nombor tu, dan taip di sini. Tak perlu tekan pautan dalam emel.</p>
   </div>
 </section>
 
@@ -524,8 +533,28 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
     $('sendBtn').disabled = false;
     // Mesej sama untuk semua emel supaya orang luar tak boleh teka emel owner.
     if (error && error.status === 429) { msg.className = 'msg bad'; msg.textContent = 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.'; return; }
-    msg.className = 'msg ok'; msg.textContent = 'Jika emel ini berdaftar, pautan log masuk telah dihantar. Semak peti masuk (dan folder spam).';
+    msg.textContent = '';
+    loginEmail = email;
+    $('loginForm').hidden = true; $('codeForm').hidden = false;
+    const cm = $('codeMsg'); cm.className = 'msg ok'; cm.textContent = 'Jika emel ini berdaftar, kod log masuk telah dihantar. Semak peti masuk (dan folder spam).';
+    $('code').value = ''; $('code').focus();
   });
+  let loginEmail = '';
+  $('codeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const token = $('code').value.replace(/\D/g, ''), cm = $('codeMsg');
+    if (token.length < 6) { cm.className = 'msg bad'; cm.textContent = 'Kod mesti sekurang-kurangnya 6 nombor.'; return; }
+    $('codeBtn').disabled = true; cm.className = 'msg'; cm.textContent = 'Menyemak kod…';
+    const { error } = await sb.auth.verifyOtp({ email: loginEmail, token, type: 'email' });
+    $('codeBtn').disabled = false;
+    if (error) {
+      cm.className = 'msg bad';
+      cm.textContent = error.status === 429 ? 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.' : 'Kod salah atau dah tamat tempoh. Semak semula, atau minta kod baru.';
+      return;
+    }
+    cm.className = 'msg ok'; cm.textContent = 'Berjaya! Sedang masuk…';
+  });
+  $('backEmail').addEventListener('click', () => { $('codeForm').hidden = true; $('loginForm').hidden = false; $('loginMsg').textContent = ''; $('email').focus(); });
   const logout = async () => { try { localStorage.removeItem('dfi-pin'); localStorage.removeItem('dfi-pin-fail'); } catch (e) {} await sb.auth.signOut(); location.replace(location.pathname); };
   $('logout').addEventListener('click', logout);
   $('logout2').addEventListener('click', logout);
@@ -560,8 +589,8 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
       if (linkErr) {
         const m = $('loginMsg'); m.className = 'msg bad';
         m.textContent = linkErr === 'otp_expired'
-          ? 'Pautan ni dah tamat tempoh atau dah pernah digunakan (pautan hanya boleh guna sekali). Tekan butang di atas untuk minta pautan baru, kemudian terus buka pautan terbaru dalam Safari.'
-          : 'Pautan log masuk tak sah. Tekan butang di atas untuk minta pautan baru.';
+          ? 'Pautan ni dah tamat tempoh atau dah pernah digunakan (pautan hanya boleh guna sekali). Tekan butang di atas untuk minta kod baru, dan taip kod tu di sini.'
+          : 'Pautan log masuk tak sah. Tekan butang di atas untuk minta kod baru.';
         history.replaceState(null, '', location.pathname);
       }
       return;
