@@ -57,6 +57,7 @@ html[data-theme=malam] .btn{color:#22121A}
 /* ---------- logo & ilustrasi ---------- */
 .mark{display:flex;align-items:center;gap:10px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:24px;flex:none;transform:rotate(-6deg);box-shadow:0 8px 18px -10px var(--accent)}
+.logo-img{background:#FFF8F0;padding:3px;object-fit:contain;transform:none;border:1.5px solid var(--line);box-shadow:0 6px 14px -10px rgba(36,64,107,.5)}
 .mark b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.05;display:block}
 .mark small{color:var(--mute);font-size:12px}
 
@@ -242,6 +243,16 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 .pin-card .key:hover{background:#D3E5FB}
 .pin-card .key.sm{font-size:12px}
 .forgot{width:100%;background:rgba(255,255,255,.92);border:1.5px solid #C9DDF5;border-radius:18px;padding:13px 16px;font-family:'Fredoka',var(--sans);font-size:15px;font-weight:600;color:var(--rose);box-shadow:var(--shadow);cursor:pointer}
+.solo .login-card{max-width:none;padding:22px 20px;text-align:center;background:rgba(255,255,255,.92);border:1.5px solid #C9DDF5;box-shadow:0 18px 40px -22px rgba(62,120,196,.45)}
+.solo .login-card h1{font-family:'Fredoka',var(--sans);font-weight:600;font-size:clamp(22px,6vw,28px);color:var(--rose);margin-bottom:4px}
+.solo .login-card .login-sub{margin:0 0 6px;font-family:'Fredoka',var(--sans);font-weight:500;color:#5E7EAA}
+.solo .login-card form{text-align:left}
+.solo .login-card .f{font-family:'Fredoka',var(--sans);font-weight:600;color:var(--rose)}
+.solo .login-card .in{background:var(--blush);border-color:#CFE0F6;color:var(--rose)}
+.solo .login-card .in:focus{border-color:#9DC0EA;box-shadow:0 0 0 4px #E3EEFC}
+.solo .login-card .btn{background:var(--cherry);font-family:'Fredoka',var(--sans);font-weight:600;font-size:16px;box-shadow:0 10px 22px -12px var(--cherry)}
+.solo .login-card .btn:hover{background:#3266AA}
+.solo .login-card .linkbtn{color:var(--rose);border-color:#C9DDF5;font-family:'Fredoka',var(--sans)}
 .forgot:hover{border-color:var(--accent-2)}
 .side-foot .row{display:flex;gap:6px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -275,11 +286,15 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 <!-- Log masuk -->
 <section class="solo" id="vLogin" hidden>
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
-  <div class="card">
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
-    <div class="mark"><span class="logo" aria-hidden="true">I</span><span><b>Dapur Frozen Izzati</b><small>Sistem owner</small></span></div>
+  <div class="pin-wrap">
+  <div class="brand">
+    <img class="brand-logo" src="logo.jpg" alt="Logo Izzati Frozen Food" width="108" height="108">
+    <p class="brand-name">Frozen Food Izzati</p>
+    <p class="brand-sys">BUSINESS SYSTEM</p>
+  </div>
+  <div class="card login-card">
     <h1>Hai bos! 👋</h1>
-    <p class="muted">Lupa paskod? Masukkan emel</p>
+    <p class="login-sub">Lupa paskod? Masukkan emel</p>
     <form id="loginForm" novalidate>
       <label class="f" for="email">Emel</label>
       <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@emel.com">
@@ -293,6 +308,7 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
       <p class="msg" id="codeMsg" role="status"></p>
       <button type="button" class="linkbtn" id="backEmail">← Hantar kod semula</button>
     </form>
+  </div>
   </div>
 </section>
 
@@ -336,14 +352,14 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 <!-- Aplikasi owner -->
 <div class="app" id="vApp" hidden>
   <div class="mtop">
-    <span class="logo" aria-hidden="true">I</span>
+    <img class="logo logo-img" src="logo.jpg" alt="" width="42" height="42">
     <b id="mTitle">Dashboard</b>
     <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#ic-burger"/></svg></button>
   </div>
   <div class="scrim" id="scrim"></div>
 
   <nav class="side" id="side" aria-label="Menu owner">
-    <div class="mark"><span class="logo" aria-hidden="true">I</span><span><b>Dapur Frozen Izzati</b><small>Sistem owner</small></span></div>
+    <div class="mark"><img class="logo logo-img" src="logo.jpg" alt="" width="42" height="42"><span><b>Dapur Frozen Izzati</b><small>Sistem owner</small></span></div>
     <div class="grp">Utama</div>
     <button class="nav" data-tab="dashboard"><svg class="i"><use href="#ic-home"/></svg>Dashboard</button>
     <button class="nav soon" disabled><svg class="i"><use href="#ic-order"/></svg>Order<span class="pill">akan datang</span></button>
