@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-Vw53IwAhK8uRFpzh0N526sLMQwZZ1m82xUu8/kEKsOQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-3/CbmLQox189oSUndVfsAQprhKTCBfSQIpiwfTkmDh8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -281,8 +281,8 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
   <div class="card pin-card">
     <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
-    <h1 id="pinTitle">Hai bos! 👋</h1>
-    <p class="pin-sub" id="pinSub">Masukkan PIN</p>
+    <h1 id="pinTitle">Hi Aleeyaa!</h1>
+    <p class="pin-sub" id="pinSub">Enter Passcode</p>
     <p class="muted" id="pinHint" style="margin:0;font-size:14px"></p>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="pin-msg" id="pinMsg" role="status" aria-live="polite"></p>
@@ -290,9 +290,9 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
       <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
       <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
       <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
-      <button class="key sm" data-k="clear">Padam semua</button><button class="key" data-k="0">0</button><button class="key" data-k="back" aria-label="Padam satu"><svg class="i"><use href="#ic-back"/></svg></button>
+      <button class="key sm" data-k="clear">Clear</button><button class="key" data-k="0">0</button><button class="key" data-k="back" aria-label="Padam satu"><svg class="i"><use href="#ic-back"/></svg></button>
     </div>
-    <button class="linkbtn" id="pinForgot">Lupa paskod? Masukkan emel</button>
+    <button class="linkbtn" id="pinForgot">Forgot passcode?</button>
   </div>
 </section>
 
@@ -623,10 +623,9 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   function dots() { document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length)); }
   function pinMsg(t, cls) { const m = $('pinMsg'); m.textContent = t || ''; m.className = 'pin-msg' + (cls ? ' ' + cls : ''); }
   function shake() { const d = $('dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); }
-  function hour() { const h = new Date().getHours(); return h < 12 ? 'Selamat pagi' : h < 15 ? 'Selamat tengah hari' : h < 19 ? 'Selamat petang' : 'Selamat malam'; }
   function openPin(mode) {
     pinMode = mode; pinBuf = ''; pinFirst = ''; dots(); pinMsg('');
-    if (mode === 'unlock') { $('pinTitle').textContent = `${hour()}, bos! 👋`; $('pinSub').textContent = 'Masukkan PIN'; $('pinHint').textContent = ''; }
+    if (mode === 'unlock') { $('pinTitle').textContent = 'Hi Aleeyaa!'; $('pinSub').textContent = 'Enter Passcode'; $('pinHint').textContent = ''; }
     else { $('pinTitle').textContent = mode === 'change' ? 'Tukar PIN 🔒' : 'Set PIN 🔒'; $('pinSub').textContent = 'Pilih PIN 6 digit'; $('pinHint').textContent = 'Lepas ni, buka sistem cuma perlu PIN ni.'; }
     $('pinForgot').hidden = mode !== 'unlock';
     unlocked = false; show('vPin');
