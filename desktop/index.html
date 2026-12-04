@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Ayiyaaaa Desktop · Ayiyaaaa Studio</title>
+<title>Aleeyaa Desktop · Aleeyaa Studio</title>
 <meta name="description" content="Buat wallpaper desktop comel sendiri: jam, to-do, kalendar, timer fokus dan macam-macam tema.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 
 </head>
 <body>
-<a href="../" style="display:inline-block;margin:10px 0 0 14px;font:600 13px Fredoka,system-ui,sans-serif;background:#fff;color:#2d1d45;border:2px solid #2d1d45;border-radius:999px;padding:5px 12px;text-decoration:none;box-shadow:2px 2px 0 #2d1d45">← Ayiyaaaa Studio</a>
+<a href="../" style="display:inline-block;margin:10px 0 0 14px;font:600 13px Fredoka,system-ui,sans-serif;background:#fff;color:#2d1d45;border:2px solid #2d1d45;border-radius:999px;padding:5px 12px;text-decoration:none;box-shadow:2px 2px 0 #2d1d45">← Aleeyaa Studio</a>
 <!-- ======================= STUDIO (generator) STYLES ======================= -->
 <style>
 /* Layout: sticker-style control panel on the left, live 16:9 wallpaper preview pinned on the right; stacks on phones. */
@@ -715,7 +715,7 @@ code{font-family:'VT323',monospace;font-size:17px;background:#f1eafc;padding:0 5
 <div class="app">
   <header>
     <div>
-      <h1>Ayiyaaaa <span>Desktop</span></h1>
+      <h1>Aleeyaa <span>Desktop</span></h1>
       <p class="tag">reka wallpaper desktop comel kau sendiri ✦</p>
     </div>
     <p class="note">Ubah apa-apa di kiri. Preview di kanan boleh diklik dan dicuba.</p>
@@ -1427,7 +1427,7 @@ IDEAS.forEach(t=>{const b=document.createElement('button');b.type='button';b.cla
 const LOADING=['AI tengah pilih warna… 🎨','tengah susun sticker… ✨','tengah tulis kata semangat… 💌','hampir siap… 🫶'];
 let sample=null,ctl=null,loadT=0;
 function promptFor(vibe){
-  return 'You design themes for "Ayiyaaaa Desktop", a cute, playful Gen-Z desktop wallpaper for Malaysian users. Every design has the same widgets (big clock, 3 polaroids, 2 sticky notes, to-do list, calendar, pomodoro radio, plant, a small pet, water glass) but a different scene and layout:\n'
+  return 'You design themes for "Aleeyaa Desktop", a cute, playful Gen-Z desktop wallpaper for Malaysian users. Every design has the same widgets (big clock, 3 polaroids, 2 sticky notes, to-do list, calendar, pomodoro radio, plant, a small pet, water glass) but a different scene and layout:\n'
   +'- papan: illustrated pegboard / cork / grid / chalk / wood board on a patterned wall\n- y2k: retro computer desktop with pop-up windows, pixel type and chrome stars\n- dopamine: freeform bright graphic-design layout with checkerboard, wavy blobs and funky type\n- journal: digital scrapbook with paper texture, washi tape, polaroids and handwriting\n- cafe: the whole screen is a chalkboard cafe menu; focus time fills a big coffee cup\n- lofi: one big rainy night window over a city; the rain gets heavy while focusing\n\n'
   +'The user describes the vibe they want:\n"""'+vibe.slice(0,300)+'"""\n\n'
   +'Create 3 clearly DIFFERENT theme options for that vibe. Use a different design for each option (pick the ones that suit the vibe best). Vary palette, clock font, decoration and layout between the three.\n'
@@ -1466,7 +1466,7 @@ else $('#aiMsg').textContent='AI hanya ada bila link ni dibuka dalam Claude. �
 /* ---------- build + download ---------- */
 function buildFile(){
   const c=structuredClone(cfg);c.vibes=c.vibes.map(v=>v.trim()).filter(Boolean);
-  const title=('Ayiyaaaa Desktop · '+(c.name||'bestie')).replace(/[&<>"']/g,'');
+  const title=('Aleeyaa Desktop · '+(c.name||'bestie')).replace(/[&<>"']/g,'');
   const json=JSON.stringify(c).replace(/</g,'\\u003c');
   return '<!doctype html>\n<html lang="ms">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+title+'</title>\n'
     +'<link rel="stylesheet" href="'+$('#fontLink').href+'">\n'
@@ -1479,8 +1479,8 @@ let dlCap=null;
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dlCap=d}).catch(()=>{})}
 $('#dlBtn').onclick=async()=>{
   const st=$('#dlStatus'),rf=READY[cfg.scene];let html,name;
-  if(rf){try{html=await (await fetch(rf)).text()}catch(e){st.textContent='Tak dapat ambil fail. Cuba lagi.';return}name='Ayiyaaaa-Desktop-'+rf}
-  else{html=buildFile();name='Ayiyaaaa-Desktop-'+slug(cfg.name)+'.html'}
+  if(rf){try{html=await (await fetch(rf)).text()}catch(e){st.textContent='Tak dapat ambil fail. Cuba lagi.';return}name='Aleeyaa-Desktop-'+rf}
+  else{html=buildFile();name='Aleeyaa-Desktop-'+slug(cfg.name)+'.html'}
   if(dlCap){
     try{await dlCap.save({filename:name,data:html});st.textContent='✓ Siap! Ikut langkah di bawah.'}
     catch(e){st.textContent=e&&e.code==='declined'?'Download dibatalkan.':e&&e.code==='rate_limited'?'Tunggu sekejap, cuba lagi.':'Tak dapat download di sini. Cuba buka dalam browser komputer.'}
