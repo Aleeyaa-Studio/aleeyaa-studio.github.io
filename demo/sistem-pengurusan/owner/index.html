@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-3/CbmLQox189oSUndVfsAQprhKTCBfSQIpiwfTkmDh8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-1zZPxELIaUQcn4ruQgfPOZdZ3wm0axk+hNCjLUwuUt4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <title>Owner · Dapur Frozen Izzati</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&display=swap">
 <style>
 /* Halaman owner Dapur Frozen Izzati: menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
 :root{--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--disp:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--r:22px;--side-w:272px;--shadow:0 14px 34px -20px rgba(60,20,40,.35);--green:#23855A;--red:#C0362C;--amber:#B86E00}
@@ -218,6 +218,22 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 .key svg.i{width:24px;height:24px;margin:0 auto}
 .linkbtn{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;margin-top:16px;font-size:13px;font-weight:700;color:var(--ink)}
 .linkbtn:hover{border-color:var(--accent-2)}
+/* Skrin paskod: jenama + kad + butang lupa */
+.pin-wrap{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+.brand{text-align:center;display:flex;flex-direction:column;align-items:center}
+.logo.big{width:58px;height:58px;font-size:32px;border-radius:18px;margin-bottom:10px}
+.brand-name{margin:0;font-family:var(--disp);font-weight:800;font-size:26px;line-height:1.15;color:var(--ink)}
+.brand-sys{margin:4px 0 0;font-family:'Poppins',var(--sans);font-weight:400;font-size:12px;letter-spacing:.22em;color:var(--mute)}
+.brand-tag{margin:12px 0 0;padding:7px 16px;border-radius:14px;background:color-mix(in srgb,var(--paper) 55%,transparent);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:13px;font-weight:600;color:var(--ink);opacity:.8}
+.solo .pin-card{max-width:none;padding:22px 20px}
+.pin-card h1{font-size:clamp(22px,6vw,28px)}
+.pin-card .dots{margin:14px 0 4px}
+.pin-card .dots i{width:14px;height:14px}
+.pin-card .keypad{max-width:250px;gap:9px}
+.pin-card .key{height:50px;border-radius:16px;font-size:20px}
+.pin-card .key.sm{font-size:12px}
+.forgot{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px 16px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+.forgot:hover{border-color:var(--accent-2)}
 .side-foot .row{display:flex;gap:6px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -284,10 +300,16 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 <!-- Skrin PIN (kunci & set PIN) -->
 <section class="solo" id="vPin" hidden>
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+  <div class="pin-wrap">
+  <div class="brand">
+    <span class="logo big" aria-hidden="true">I</span>
+    <p class="brand-name">Frozen Food Izzati</p>
+    <p class="brand-sys">BUSINESS SYSTEM</p>
+    <p class="brand-tag">Good Food, Ready When You Are</p>
+  </div>
   <div class="card pin-card">
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
-    <h1 id="pinTitle">Hi Aleeyaa!</h1>
-    <p class="pin-sub" id="pinSub">Enter Passcode</p>
+    <h1 id="pinTitle">Hi Aleeyaaa!</h1>
+    <p class="pin-sub" id="pinSub">Lets Go~</p>
     <p class="muted" id="pinHint" style="margin:0;font-size:14px"></p>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="pin-msg" id="pinMsg" role="status" aria-live="polite"></p>
@@ -297,7 +319,8 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
       <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
       <button class="key sm" data-k="clear">Clear</button><button class="key" data-k="0">0</button><button class="key" data-k="back" aria-label="Padam satu"><svg class="i"><use href="#ic-back"/></svg></button>
     </div>
-    <button class="linkbtn" id="pinForgot">Forgot passcode?</button>
+  </div>
+  <button class="forgot" id="pinForgot">Forgot passcode?</button>
   </div>
 </section>
 
@@ -630,7 +653,7 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   function shake() { const d = $('dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); }
   function openPin(mode) {
     pinMode = mode; pinBuf = ''; pinFirst = ''; dots(); pinMsg('');
-    if (mode === 'unlock') { $('pinTitle').textContent = 'Hi Aleeyaa!'; $('pinSub').textContent = 'Enter Passcode'; $('pinHint').textContent = ''; }
+    if (mode === 'unlock') { $('pinTitle').textContent = 'Hi Aleeyaaa!'; $('pinSub').textContent = 'Lets Go~'; $('pinHint').textContent = ''; }
     else { $('pinTitle').textContent = mode === 'change' ? 'Tukar PIN 🔒' : 'Set PIN 🔒'; $('pinSub').textContent = 'Pilih PIN 6 digit'; $('pinHint').textContent = 'Lepas ni, buka sistem cuma perlu PIN ni.'; }
     $('pinForgot').hidden = mode !== 'unlock';
     unlocked = false; show('vPin');
