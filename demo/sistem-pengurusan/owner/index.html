@@ -1,28 +1,30 @@
 <!doctype html>
-<html lang="ms" data-theme="ceri">
+<html lang="ms" data-theme="pastel">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-FxlHwVSLpgI0STHQ0ULyG+BFzcfpqTYqQzQcINDeI5k='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-EXqXjNUZfkTXc+MHzFGy64xbZvrSSQWokfqVoywKU2o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
-try { var t = localStorage.getItem('dfi-tema'); if (t && /^(ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <title>Owner · Dapur Frozen Izzati</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&family=Fredoka:wght@500;600;700&family=DM+Serif+Display&family=Nunito:wght@500;600;700;800&display=swap">
 <style>
 /* Halaman owner Dapur Frozen Izzati: menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
 :root{--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--disp:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--r:22px;--side-w:272px;--shadow:0 14px 34px -20px rgba(60,20,40,.35);--green:#23855A;--red:#C0362C;--amber:#B86E00}
+html[data-theme=pastel]{--bg:#EAF3FD;--paper:#FFFFFF;--line:#D2E3F6;--ink:#1C2B40;--mute:#5E7491;--accent:#3E78C4;--accent-h:#3266AA;--accent-2:#8DB8EC;--soft:#E1EEFC;--g1:#D6E7FB;--g2:#FFE6EE;--g3:#E6E0FB;--t1:#F7FAFF;--t2:#FFE8EF;--t3:#ECE6FD;--t4:#DDF5EC;--side:#DCEAFB;--side-2:#F3F8FF;--side-ink:#1C2B40;--side-mute:#6A82A2;--side-act:#FFFFFF;--side-hover:#FFFFFFA6;color-scheme:light}
 html[data-theme=ceri]{--bg:#FFF5F8;--paper:#FFFFFF;--line:#F6DCE6;--ink:#2E1A24;--mute:#7A5E6A;--accent:#C92A63;--accent-h:#AD2155;--accent-2:#F06595;--soft:#FFE3EE;--g1:#FFD3E4;--g2:#FFE6D1;--g3:#E8DCFF;--t1:#FFE3EE;--t2:#FFEBD9;--t3:#EEE5FF;--t4:#DDF7EA;--side:#FFE1EC;--side-2:#FFF4F8;--side-ink:#2E1A24;--side-mute:#94707F;--side-act:#FFFFFF;--side-hover:#FFFFFFA6;color-scheme:light}
 html[data-theme=pandan]{--bg:#F3FBF1;--paper:#FFFFFF;--line:#D6ECCF;--ink:#1B301E;--mute:#58735D;--accent:#237A35;--accent-h:#1C672C;--accent-2:#51CF66;--soft:#E1F6DB;--g1:#CFF3C4;--g2:#FFF1BF;--g3:#D3EFF7;--t1:#E1F6DB;--t2:#FFF3C4;--t3:#DDF0FA;--t4:#FFE6DA;--side:#DDF4D5;--side-2:#F4FCF1;--side-ink:#1B301E;--side-mute:#66876B;--side-act:#FFFFFF;--side-hover:#FFFFFFA6;color-scheme:light}
 html[data-theme=laut]{--bg:#F2F8FF;--paper:#FFFFFF;--line:#D3E4F7;--ink:#13263C;--mute:#557089;--accent:#1971C2;--accent-h:#1560A8;--accent-2:#4DABF7;--soft:#DCEEFF;--g1:#CDE6FF;--g2:#E4DCFF;--g3:#D1F5EE;--t1:#DCEEFF;--t2:#E8E1FF;--t3:#D7F5EE;--t4:#FFE8D6;--side:#DCEBFF;--side-2:#F4F9FF;--side-ink:#13263C;--side-mute:#66819E;--side-act:#FFFFFF;--side-hover:#FFFFFFA6;color-scheme:light}
 html[data-theme=malam]{--bg:#15121A;--paper:#201B26;--line:#352D3D;--ink:#F3EDF5;--mute:#A99FB0;--accent:#F06595;--accent-h:#F483AA;--accent-2:#F7A1C0;--soft:#3B2331;--g1:#3B2331;--g2:#2B2540;--g3:#1E3330;--t1:#33202C;--t2:#33281F;--t3:#29233A;--t4:#1D302B;--side:#1D1823;--side-2:#1A151F;--side-ink:#F3EDF5;--side-mute:#958B9C;--side-act:#2E2536;--side-hover:#FFFFFF12;--shadow:0 14px 34px -20px rgba(0,0,0,.8);--green:#6FD6A4;--red:#FF8A80;--amber:#FFC266;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
+html[data-theme=pastel] body{background:#E3EEFB !important}
 body{color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh;
   background:radial-gradient(60vmax 40vmax at 0% 0%,var(--g1),transparent 60%),radial-gradient(50vmax 40vmax at 100% 0%,var(--g3),transparent 60%),radial-gradient(60vmax 40vmax at 90% 100%,var(--g2),transparent 60%),var(--bg);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -49,15 +51,22 @@ html[data-theme=malam] .btn{color:#22121A}
 .in:focus{border-color:var(--accent-2);outline:none;box-shadow:0 0 0 4px var(--soft)}
 .msg{font-size:14px;margin:12px 0 0;min-height:1.2em}
 .msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+.code-in{font-size:24px;letter-spacing:.3em;text-align:center;font-weight:700}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
 
 /* ---------- logo & ilustrasi ---------- */
 .mark{display:flex;align-items:center;gap:10px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:24px;flex:none;transform:rotate(-6deg);box-shadow:0 8px 18px -10px var(--accent)}
+.logo-img{background:#FFF8F0;padding:3px;object-fit:contain;transform:none;border:1.5px solid var(--line);box-shadow:0 6px 14px -10px rgba(36,64,107,.5)}
 .mark b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.05;display:block}
 .mark small{color:var(--mute);font-size:12px}
 
 /* ---------- log masuk ---------- */
 .solo{min-height:100dvh;display:grid;place-items:center;padding:32px 16px;position:relative;overflow:hidden}
+/* Latar depan: sama dengan latar dalam (jalur biru lembut) */
+.solo{--gc:rgba(244,170,192,.32);--rose:#24406B;--cherry:#3E78C4;--blush:#E3EEFC;
+  background:repeating-linear-gradient(90deg,#EDF4FC 0 36px,#E4EEFA 36px 72px)}
+.solo .blob{display:none}
 .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;pointer-events:none}
 .blob.a{width:260px;height:260px;background:var(--g1);top:-60px;left:-70px}
 .blob.b{width:200px;height:200px;background:var(--g3);bottom:-50px;right:-40px}
@@ -211,7 +220,110 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 .key svg.i{width:24px;height:24px;margin:0 auto}
 .linkbtn{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;margin-top:16px;font-size:13px;font-weight:700;color:var(--ink)}
 .linkbtn:hover{border-color:var(--accent-2)}
+/* Skrin paskod: jenama + kad + butang lupa */
+.pin-wrap{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+.brand{text-align:center;display:flex;flex-direction:column;align-items:center;padding:14px 34px 4px}
+.brand-logo{display:block;width:108px;height:108px;box-sizing:border-box;padding:10px;border-radius:30px;object-fit:contain;background:#FFF8F0;border:2px solid #BFD6F2;margin-bottom:12px;box-shadow:0 12px 26px -14px rgba(36,64,107,.45)}
+.logo.big{width:58px;height:58px;font-size:32px;border-radius:18px;margin-bottom:10px;background:linear-gradient(135deg,#F7A8BE,#E0607E);box-shadow:0 10px 22px -10px #E0607E}
+.brand-name{margin:0;font-family:'Fredoka',var(--sans);font-weight:700;font-size:28px;line-height:1.05;color:var(--rose)}
+.brand-sys{margin:1px 0 0;line-height:1.2;font-family:'Poppins',var(--sans);font-weight:400;font-size:12px;letter-spacing:.22em;color:#5E7EAA}
+.brand-tag{margin:12px 0 0;padding:7px 16px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid #C9DDF5;font-size:13px;font-weight:600;color:var(--rose);opacity:.95;font-family:'Fredoka',var(--sans)}
+.brand p.brand-name{margin:0}.brand p.brand-sys{margin:2px 0 0}.brand p.brand-tag{margin:14px 0 0}
+.solo .pin-card{max-width:none;padding:22px 20px;background:rgba(255,255,255,.92);border:1.5px solid #C9DDF5;box-shadow:0 18px 40px -22px rgba(62,120,196,.45)}
+.solo .pin-card h1{font-family:'Fredoka',var(--sans);font-weight:600;color:var(--rose)}
+.solo .pin-sub{font-family:'Fredoka',var(--sans);font-weight:500;color:#5E7EAA}
+.solo .dots i{border-color:#9DC0EA}.solo .dots i.on{background:var(--cherry);border-color:var(--cherry)}
+.pin-card h1{font-size:clamp(22px,6vw,28px)}
+.pin-card .dots{margin:14px 0 4px}
+.pin-card .dots i{width:14px;height:14px}
+.pin-card .keypad{max-width:250px;gap:9px}
+.pin-card .key{height:50px;border-radius:16px;font-size:21px;font-family:'Fredoka',var(--sans);font-weight:600;background:var(--blush);border-color:#CFE0F6;color:var(--rose)}
+.pin-card .key:hover{background:#D3E5FB}
+.pin-card .key.sm{font-size:12px}
+.forgot{width:100%;background:rgba(255,255,255,.92);border:1.5px solid #C9DDF5;border-radius:18px;padding:13px 16px;font-family:'Fredoka',var(--sans);font-size:15px;font-weight:600;color:var(--rose);box-shadow:var(--shadow);cursor:pointer}
+.solo .login-card{max-width:none;padding:22px 20px;text-align:center;background:rgba(255,255,255,.92);border:1.5px solid #C9DDF5;box-shadow:0 18px 40px -22px rgba(62,120,196,.45)}
+.solo .login-card h1{font-family:'Fredoka',var(--sans);font-weight:600;font-size:clamp(22px,6vw,28px);color:var(--rose);margin-bottom:4px}
+.solo .login-card .login-sub{margin:0 0 6px;font-family:'Fredoka',var(--sans);font-weight:500;color:#5E7EAA}
+.solo .login-card form{text-align:left}
+.solo .login-card .f{font-family:'Fredoka',var(--sans);font-weight:600;color:var(--rose)}
+.solo .login-card .in{background:var(--blush);border-color:#CFE0F6;color:var(--rose)}
+.solo .login-card .in:focus{border-color:#9DC0EA;box-shadow:0 0 0 4px #E3EEFC}
+.solo .login-card .btn{background:var(--cherry);font-family:'Fredoka',var(--sans);font-weight:600;font-size:16px;box-shadow:0 10px 22px -12px var(--cherry)}
+.solo .login-card .btn:hover{background:#3266AA}
+.solo .login-card .linkbtn{color:var(--rose);border-color:#C9DDF5;font-family:'Fredoka',var(--sans)}
+.forgot:hover{border-color:var(--accent-2)}
 .side-foot .row{display:flex;gap:6px;flex-wrap:wrap}
+/* ================= Gaya kemas & profesional (bahagian dalam) ================= */
+:root{--sans:"Nunito",system-ui,sans-serif;--title-f:"DM Serif Display",Georgia,serif;--bar:var(--accent-h);--title:var(--ink);--in-bg:var(--bg)}
+html[data-theme=pastel]{--bar:#2F5E9E;--title:#22406E;--in-bg:#F4F8FE;--line:#D9E6F6}
+html[data-theme=pastel] body{background:repeating-linear-gradient(90deg,#EDF4FC 0 36px,#E4EEFA 36px 72px) !important}
+html[data-theme=malam]{--bar:#2A2232;--in-bg:#1A1620}
+/* tajuk */
+.content-head h1{font-family:var(--title-f);font-weight:400;letter-spacing:0;font-size:clamp(30px,4vw,38px);color:var(--title);margin-bottom:4px}
+.content-head p{font-size:15px}
+.card h3,.form-head h3{font-family:var(--title-f);font-weight:400;font-size:22px;letter-spacing:0;color:var(--title)}
+.card{border-radius:24px;border:1.5px solid var(--line);box-shadow:0 10px 30px -22px rgba(34,64,110,.45);padding:24px}
+/* isian */
+.f{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:16px 0 7px}
+.in{background:var(--in-bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-weight:600}
+.seg span{border-radius:14px;background:var(--in-bg)}
+.btn{border-radius:14px;font-weight:800;letter-spacing:.01em}
+/* jadual */
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+td{border-bottom:1.5px dashed var(--line);padding:12px 8px}
+.empty{border-radius:14px}
+td{white-space:nowrap}td:nth-child(2){white-space:normal;min-width:120px}
+td .tag{font-size:10.5px;padding:1px 8px;margin-top:3px;white-space:nowrap}
+.del{font-size:12px;font-weight:700;text-decoration:none;color:var(--red);background:#FDECEC;border-radius:8px;padding:4px 8px}
+html[data-theme=malam] .del{background:rgba(255,138,128,.12)}
+@media (max-width:480px){.card{padding:18px 14px}td,th{padding:10px 4px;font-size:13px}th{font-size:10px;letter-spacing:.05em}td:nth-child(2){min-width:92px}.del{padding:4px 6px}}
+/* kad salam: polos, tanpa kartun */
+.hello{background:var(--bar);border-radius:24px;box-shadow:0 16px 36px -24px var(--bar)}
+.hello h2{font-family:var(--title-f);font-weight:400;letter-spacing:0;max-width:none;font-size:clamp(26px,3.6vw,34px)}
+.hello p{max-width:none}
+.hello .chip{border-radius:10px}
+/* KPI & pintasan: kad putih, ikon berwarna kecil */
+.kpi,.kpi:nth-child(n){background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 10px 26px -22px rgba(34,64,110,.45)}
+.kpi:hover,.qa:hover{transform:none}
+.kpi .ico{box-shadow:none;border-radius:12px}
+.kpi:nth-child(1) .ico{background:#E1EEFC}.kpi:nth-child(2) .ico{background:#FFF1D9}.kpi:nth-child(3) .ico{background:#ECE6FD}.kpi:nth-child(4) .ico{background:#DDF5EC}
+.kpi b{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
+.qa,.qa:nth-child(n){background:var(--paper);border:1.5px solid var(--line);border-radius:16px}
+.qa:hover{border-color:var(--accent-2)}
+.qa .ico{border-radius:12px}
+.qa:nth-child(1) .ico{background:#E1EEFC}.qa:nth-child(2) .ico{background:#FFF1D9;color:#B86E00}.qa:nth-child(3) .ico{background:#ECE6FD;color:#6F4BD8}.qa:nth-child(4) .ico{background:#DDF5EC;color:#23855A}
+html[data-theme=malam] .kpi .ico,html[data-theme=malam] .qa .ico{background:var(--soft)}
+/* menu tepi */
+.side{padding:0 12px 18px;background:var(--paper);gap:2px}
+.side-head{margin:0 -12px 12px;padding:26px 16px 22px;background:var(--bar);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:27px 27px 0 0}
+.side-logo{width:92px;height:92px;border-radius:50%;object-fit:contain;background:#FFF8F0;padding:8px;border:4px solid rgba(255,255,255,.75);box-shadow:0 10px 24px -14px rgba(0,0,0,.6);margin-bottom:12px}
+.side-head b{font-family:var(--title-f);font-weight:400;font-size:24px;line-height:1.1}
+.side-head small{font-size:11px;letter-spacing:.24em;margin-top:6px;opacity:.85;font-weight:700}
+.grp{margin:12px 10px 4px;font-size:10.5px}
+.nav{border-radius:16px;padding:7px 10px;gap:12px;font-size:15px}
+.nav svg.i{width:38px;height:38px;padding:9px;border-radius:12px;background:#E1EEFC;color:#2F5E9E;stroke-width:1.8}
+.nav:nth-of-type(5n+2) svg.i{background:#FFF1D9;color:#B86E00}
+.nav:nth-of-type(5n+3) svg.i{background:#DDF5EC;color:#23855A}
+.nav:nth-of-type(5n+4) svg.i{background:#ECE6FD;color:#6F4BD8}
+.nav:nth-of-type(5n+5) svg.i{background:#FFE6EE;color:#C2416B}
+.nav.soon svg.i{opacity:.6}
+.nav .pill{background:var(--in-bg);border:1px solid var(--line);border-radius:8px}
+.nav[aria-current=page]{background:var(--bar);color:#fff;box-shadow:0 10px 22px -14px var(--bar)}
+.nav[aria-current=page] svg.i{background:#fff;color:var(--bar)}
+html[data-theme=malam] .nav svg.i{background:var(--soft);color:var(--accent-2)}
+html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]{color:var(--ink)}
+.side-foot{border-top:1.5px dashed var(--line);margin-top:auto;padding-top:14px}
+.side-foot button{border-radius:12px}
+@media (max-width:860px){
+  .mtop{margin:0;border-radius:0;border:0;background:var(--bar);color:#fff;padding:12px 14px;top:0;gap:12px;box-shadow:0 8px 20px -14px rgba(0,0,0,.45)}
+  .mtop b{font-family:var(--title-f);font-weight:400;font-size:22px;color:#fff}
+  .menu-btn{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff}
+  .mtop-logo{width:38px;height:38px;border-radius:50%;object-fit:contain;background:#FFF8F0;padding:3px;border:2px solid rgba(255,255,255,.7)}
+  .side{border-radius:0 24px 24px 0;padding-top:0}
+  .side-head{border-radius:0 23px 0 0}
+  .content{padding:20px 16px 56px}
+  .content-head h1{font-size:32px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -243,18 +355,30 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 <!-- Log masuk -->
 <section class="solo" id="vLogin" hidden>
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
-  <div class="card">
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
-    <div class="mark"><span class="logo" aria-hidden="true">I</span><span><b>Dapur Frozen Izzati</b><small>Sistem owner</small></span></div>
+  <div class="pin-wrap">
+  <div class="brand">
+    <img class="brand-logo" src="logo.jpg" alt="Logo Izzati Frozen Food" width="108" height="108">
+    <p class="brand-name">Frozen Food Izzati</p>
+    <p class="brand-sys">BUSINESS SYSTEM</p>
+  </div>
+  <div class="card login-card">
     <h1>Hai bos! 👋</h1>
-    <p class="muted">Masukkan emel owner. Kami hantar pautan log masuk ke emel tu. Kali pertama je guna emel, lepas tu guna PIN.</p>
+    <p class="login-sub">Lupa paskod? Masukkan emel</p>
     <form id="loginForm" novalidate>
       <label class="f" for="email">Emel</label>
       <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@emel.com">
       <button class="btn full" id="sendBtn">Hantar pautan log masuk</button>
       <p class="msg" id="loginMsg" role="status"></p>
-      <p class="tip">💡 Buka pautan dalam Safari atau Chrome, bukan dalam app Gmail, supaya log masuk kekal.</p>
+      <button type="button" class="linkbtn" id="haveCode">Dapat kod 6 digit? Taip di sini</button>
     </form>
+    <form id="codeForm" novalidate hidden>
+      <label class="f" for="code">Kod dari emel</label>
+      <input class="in code-in" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required placeholder="123456">
+      <button class="btn full" id="codeBtn">Masuk</button>
+      <p class="msg" id="codeMsg" role="status"></p>
+      <button type="button" class="linkbtn" id="backEmail">← Kembali</button>
+    </form>
+  </div>
   </div>
 </section>
 
@@ -271,10 +395,16 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 <!-- Skrin PIN (kunci & set PIN) -->
 <section class="solo" id="vPin" hidden>
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+  <div class="pin-wrap">
+  <div class="brand">
+    <img class="brand-logo" src="logo.jpg" alt="Logo Izzati Frozen Food" width="108" height="108">
+    <p class="brand-name">Frozen Food Izzati</p>
+    <p class="brand-sys">BUSINESS SYSTEM</p>
+    <p class="brand-tag">Good Food, Ready When You Are</p>
+  </div>
   <div class="card pin-card">
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
-    <h1 id="pinTitle">Hai bos! 👋</h1>
-    <p class="pin-sub" id="pinSub">Masukkan PIN</p>
+    <h1 id="pinTitle">Hi Aleeyaaa! 👋</h1>
+    <p class="pin-sub" id="pinSub">Lets Go~</p>
     <p class="muted" id="pinHint" style="margin:0;font-size:14px"></p>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="pin-msg" id="pinMsg" role="status" aria-live="polite"></p>
@@ -282,23 +412,24 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
       <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
       <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
       <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
-      <button class="key sm" data-k="clear">Padam semua</button><button class="key" data-k="0">0</button><button class="key" data-k="back" aria-label="Padam satu"><svg class="i"><use href="#ic-back"/></svg></button>
+      <button class="key sm" data-k="clear">Clear</button><button class="key" data-k="0">0</button><button class="key" data-k="back" aria-label="Padam satu"><svg class="i"><use href="#ic-back"/></svg></button>
     </div>
-    <button class="linkbtn" id="pinForgot">Lupa PIN? Log masuk guna emel</button>
+  </div>
+  <button class="forgot" id="pinForgot">Forgot passcode?</button>
   </div>
 </section>
 
 <!-- Aplikasi owner -->
 <div class="app" id="vApp" hidden>
   <div class="mtop">
-    <span class="logo" aria-hidden="true">I</span>
-    <b id="mTitle">Dashboard</b>
     <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#ic-burger"/></svg></button>
+    <img class="mtop-logo" src="logo.jpg" alt="" width="38" height="38">
+    <b>Frozen Food Izzati</b>
   </div>
   <div class="scrim" id="scrim"></div>
 
   <nav class="side" id="side" aria-label="Menu owner">
-    <div class="mark"><span class="logo" aria-hidden="true">I</span><span><b>Dapur Frozen Izzati</b><small>Sistem owner</small></span></div>
+    <div class="side-head"><img class="side-logo" src="logo.jpg" alt="" width="92" height="92"><b>Frozen Food Izzati</b><small>BUSINESS SYSTEM</small></div>
     <div class="grp">Utama</div>
     <button class="nav" data-tab="dashboard"><svg class="i"><use href="#ic-home"/></svg>Dashboard</button>
     <button class="nav soon" disabled><svg class="i"><use href="#ic-order"/></svg>Order<span class="pill">akan datang</span></button>
@@ -330,8 +461,6 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
         <span class="chip" id="hDate"></span>
         <h2 id="hGreet">Hai bos ✨</h2>
         <p id="hLine">Jom tengok jualan hari ni.</p>
-        <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
       </div>
       <div class="kpis">
         <div class="kpi"><span class="ico"><svg class="i"><use href="#ic-sun"/></svg></span><span>Jualan hari ini</span><b class="num" id="kToday">RM0.00</b><small id="kTodayN"></small></div>
@@ -418,6 +547,7 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
         <h3>Pilih vibe warna 🎨</h3>
         <p class="muted" style="margin:-6px 0 16px;font-size:14px">Tema disimpan dalam peranti ini sahaja.</p>
         <div class="themes" id="themes">
+          <button class="th" data-t="pastel"><span class="sw"><i style="background:#DDEBFA"></i><i style="background:#3E78C4"></i><i style="background:#8DB8EC"></i><i style="background:#FFFFFF"></i></span><b>Biru Pastel</b><small>Jalur biru & hati putih</small></button>
           <button class="th" data-t="ceri"><span class="sw"><i style="background:#FFD3E4"></i><i style="background:#C92A63"></i><i style="background:#F06595"></i><i style="background:#FFE6D1"></i></span><b>Ceri</b><small>Merah jambu ceria</small></button>
           <button class="th" data-t="pandan"><span class="sw"><i style="background:#CFF3C4"></i><i style="background:#237A35"></i><i style="background:#51CF66"></i><i style="background:#FFF1BF"></i></span><b>Pandan</b><small>Hijau segar</small></button>
           <button class="th" data-t="laut"><span class="sw"><i style="background:#CDE6FF"></i><i style="background:#1971C2"></i><i style="background:#4DABF7"></i><i style="background:#E4DCFF"></i></span><b>Laut</b><small>Biru langit</small></button>
@@ -442,6 +572,11 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   // JANGAN sekali-kali letak secret key / service_role di sini.
   const SB_URL = 'https://lxcwvczerbgasufuwqzw.supabase.co';
   const SB_KEY = 'sb_publishable_7hLw_D4WuQiWDZGTAvwXHg_Yj0Zw1Lz';
+  // Baca ralat pautan emel (cth. pautan dah tamat / dah digunakan) SEBELUM Supabase kosongkan alamat.
+  const linkErr = (() => {
+    const q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+    return q.get('error_code') || q.get('error') || '';
+  })();
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' } });
 
   const $ = id => document.getElementById(id);
@@ -485,7 +620,7 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
     document.querySelectorAll('.nav[data-tab]').forEach(b => {
       if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1]; $('mTitle').textContent = TABS[tab][0];
+    $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1];
     $('monthBox').hidden = tab === 'tema';
     $('pTitle').parentElement.parentElement.classList.toggle('dash', tab === 'dashboard');
     setMenu(false);
@@ -519,8 +654,31 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
     $('sendBtn').disabled = false;
     // Mesej sama untuk semua emel supaya orang luar tak boleh teka emel owner.
     if (error && error.status === 429) { msg.className = 'msg bad'; msg.textContent = 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.'; return; }
-    msg.className = 'msg ok'; msg.textContent = 'Jika emel ini berdaftar, pautan log masuk telah dihantar. Semak peti masuk (dan folder spam).';
+    loginEmail = email;
+    msg.className = 'msg ok'; msg.textContent = 'Pautan dihantar. Buka emel dan tekan pautan (tekan biasa, bukan tekan lama).';
   });
+  $('haveCode').addEventListener('click', () => {
+    const email = $('email').value.trim(), msg = $('loginMsg');
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.className = 'msg bad'; msg.textContent = 'Isi emel dulu.'; return; }
+    loginEmail = email; msg.textContent = '';
+    $('loginForm').hidden = true; $('codeForm').hidden = false; $('codeMsg').textContent = ''; $('code').value = ''; $('code').focus();
+  });
+  let loginEmail = '';
+  $('codeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const token = $('code').value.replace(/\D/g, ''), cm = $('codeMsg');
+    if (token.length < 6) { cm.className = 'msg bad'; cm.textContent = 'Kod mesti sekurang-kurangnya 6 nombor.'; return; }
+    $('codeBtn').disabled = true; cm.className = 'msg'; cm.textContent = 'Menyemak kod…';
+    const { error } = await sb.auth.verifyOtp({ email: loginEmail, token, type: 'email' });
+    $('codeBtn').disabled = false;
+    if (error) {
+      cm.className = 'msg bad';
+      cm.textContent = error.status === 429 ? 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.' : 'Kod salah atau dah tamat.';
+      return;
+    }
+    cm.className = 'msg ok'; cm.textContent = 'Berjaya! Sedang masuk…';
+  });
+  $('backEmail').addEventListener('click', () => { $('codeForm').hidden = true; $('loginForm').hidden = false; $('loginMsg').textContent = ''; $('email').focus(); });
   const logout = async () => { try { localStorage.removeItem('dfi-pin'); localStorage.removeItem('dfi-pin-fail'); } catch (e) {} await sb.auth.signOut(); location.replace(location.pathname); };
   $('logout').addEventListener('click', logout);
   $('logout2').addEventListener('click', logout);
@@ -550,7 +708,17 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   const errText = (err, what) => `Tak berjaya ${what}${err && err.code ? ' (kod ' + err.code + ')' : ''}. Cuba lagi.`;
 
   async function route(session) {
-    if (!session) { show('vLogin'); return; }
+    if (!session) {
+      show('vLogin');
+      if (linkErr) {
+        const m = $('loginMsg'); m.className = 'msg bad';
+        m.textContent = linkErr === 'otp_expired'
+          ? 'Pautan dah tamat. Minta pautan baru.'
+          : 'Pautan tak sah. Minta pautan baru.';
+        history.replaceState(null, '', location.pathname);
+      }
+      return;
+    }
     $('who').textContent = session.user.email || '';
     const { data, error } = await sb.from('owners').select('user_id').eq('user_id', session.user.id).maybeSingle();
     if (error || !data) { show('vDenied'); return; }
@@ -580,10 +748,9 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   function dots() { document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length)); }
   function pinMsg(t, cls) { const m = $('pinMsg'); m.textContent = t || ''; m.className = 'pin-msg' + (cls ? ' ' + cls : ''); }
   function shake() { const d = $('dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); }
-  function hour() { const h = new Date().getHours(); return h < 12 ? 'Selamat pagi' : h < 15 ? 'Selamat tengah hari' : h < 19 ? 'Selamat petang' : 'Selamat malam'; }
   function openPin(mode) {
     pinMode = mode; pinBuf = ''; pinFirst = ''; dots(); pinMsg('');
-    if (mode === 'unlock') { $('pinTitle').textContent = `${hour()}, bos! 👋`; $('pinSub').textContent = 'Masukkan PIN'; $('pinHint').textContent = ''; }
+    if (mode === 'unlock') { $('pinTitle').textContent = 'Hi Aleeyaaa! 👋'; $('pinSub').textContent = 'Lets Go~'; $('pinHint').textContent = ''; }
     else { $('pinTitle').textContent = mode === 'change' ? 'Tukar PIN 🔒' : 'Set PIN 🔒'; $('pinSub').textContent = 'Pilih PIN 6 digit'; $('pinHint').textContent = 'Lepas ni, buka sistem cuma perlu PIN ni.'; }
     $('pinForgot').hidden = mode !== 'unlock';
     unlocked = false; show('vPin');
