@@ -17,10 +17,10 @@ try { var t = localStorage.getItem('dfi-tema'); if (t && /^(ceri|pandan|laut|mal
 <style>
 /* Halaman owner Dapur Frozen Izzati: menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
 :root{--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--r:16px;--side-w:268px}
-html[data-theme=ceri]{--bg:#FFF8F0;--paper:#FFFFFF;--line:#EADFD6;--ink:#2B1F23;--mute:#6F5F64;--accent:#8E1B3A;--accent-h:#7A1631;--accent-2:#B23A5A;--soft:#FFE3EE;--side:#2B1F23;--side-ink:#F6EDEF;--side-mute:#B9A7AD;--side-act:#FFFFFF1A;color-scheme:light}
-html[data-theme=pandan]{--bg:#F5F8F1;--paper:#FFFFFF;--line:#DCE5D3;--ink:#1F2A1C;--mute:#5E6B59;--accent:#2F6B3A;--accent-h:#255830;--accent-2:#4C8A55;--soft:#E2F0DC;--side:#1F2A1C;--side-ink:#EEF4EA;--side-mute:#A9B8A3;--side-act:#FFFFFF1A;color-scheme:light}
-html[data-theme=laut]{--bg:#F3F7FB;--paper:#FFFFFF;--line:#D9E3EE;--ink:#17222E;--mute:#5A6878;--accent:#1F5A96;--accent-h:#184B7E;--accent-2:#3C77B3;--soft:#E0ECF8;--side:#17222E;--side-ink:#EAF1F8;--side-mute:#A3B2C3;--side-act:#FFFFFF1A;color-scheme:light}
-html[data-theme=malam]{--bg:#16131A;--paper:#201C25;--line:#342E3B;--ink:#F1ECF3;--mute:#A79FAD;--accent:#E07A98;--accent-h:#EA91AB;--accent-2:#F0A3B9;--soft:#3A2430;--side:#0F0D12;--side-ink:#F1ECF3;--side-mute:#8E8694;--side-act:#FFFFFF14;color-scheme:dark}
+html[data-theme=ceri]{--bg:#FFF6F9;--paper:#FFFFFF;--line:#F5D9E3;--ink:#3A1E2A;--mute:#7D5F6B;--accent:#C92A63;--accent-h:#AD2155;--accent-2:#F06595;--soft:#FFE3EE;--side:#FFE6EF;--side-ink:#3A1E2A;--side-mute:#9C7383;--side-act:#FFFFFF;--side-hover:#FFFFFF99;color-scheme:light}
+html[data-theme=pandan]{--bg:#F4FBF2;--paper:#FFFFFF;--line:#D3EBCB;--ink:#1E3320;--mute:#5B7660;--accent:#237A35;--accent-h:#1C672C;--accent-2:#51CF66;--soft:#E3F7DF;--side:#E4F5DE;--side-ink:#1E3320;--side-mute:#6B8C70;--side-act:#FFFFFF;--side-hover:#FFFFFF99;color-scheme:light}
+html[data-theme=laut]{--bg:#F2F8FF;--paper:#FFFFFF;--line:#D0E3F7;--ink:#14273D;--mute:#587089;--accent:#1971C2;--accent-h:#1560A8;--accent-2:#4DABF7;--soft:#DCEEFF;--side:#E1EFFF;--side-ink:#14273D;--side-mute:#6B86A3;--side-act:#FFFFFF;--side-hover:#FFFFFF99;color-scheme:light}
+html[data-theme=malam]{--bg:#16131A;--paper:#201C25;--line:#342E3B;--ink:#F1ECF3;--mute:#A79FAD;--accent:#E07A98;--accent-h:#EA91AB;--accent-2:#F0A3B9;--soft:#3A2430;--side:#0F0D12;--side-ink:#F1ECF3;--side-mute:#8E8694;--side-act:#FFFFFF14;--side-hover:#FFFFFF14;color-scheme:dark}
 :root{--green:#2F7D5B;--red:#B3261E}
 html[data-theme=malam]{--green:#6FCF9E;--red:#FF8A80}
 *{box-sizing:border-box}
@@ -66,11 +66,12 @@ html[data-theme=malam] .btn{color:#1A1015}
 .side{background:var(--side);color:var(--side-ink);padding:20px 14px;position:sticky;top:0;height:100dvh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:4px}
 .side .mark{padding:0 8px;margin-bottom:18px}
 .side .mark small{color:var(--side-mute)}
-.side .logo{background:var(--accent-2)}
+.side .logo{background:var(--accent)}
 .grp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--side-mute);margin:16px 10px 6px;font-weight:700}
 .nav{display:flex;align-items:center;gap:10px;width:100%;white-space:nowrap;border:0;background:none;color:var(--side-ink);text-align:left;padding:10px 12px;border-radius:12px;font-weight:500;font-size:15px}
-.nav:hover{background:var(--side-act)}
-.nav[aria-current=page]{background:var(--side-act);box-shadow:inset 3px 0 0 var(--accent-2);font-weight:700}
+.nav:hover{background:var(--side-hover)}
+.nav[aria-current=page]{background:var(--side-act);box-shadow:inset 3px 0 0 var(--accent),0 1px 3px rgba(0,0,0,.06);font-weight:700;color:var(--accent)}
+html[data-theme=malam] .nav[aria-current=page]{color:var(--side-ink)}
 .nav.soon{color:var(--side-mute);cursor:default}
 .nav.soon:hover{background:none}
 .nav .pill{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;border-radius:999px;padding:1px 6px;opacity:.8;white-space:nowrap}
@@ -85,14 +86,15 @@ html[data-theme=malam] .btn{color:#1A1015}
 .monthbox .in{width:auto;padding:8px 12px}
 
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--accent-2);border-radius:var(--r);padding:16px;min-width:0}
+.kpi:nth-child(2){border-top-color:var(--accent)}.kpi:nth-child(3){border-top-color:#F5A524}.kpi:nth-child(4){border-top-color:var(--green)}
 .kpi span{font-size:13px;color:var(--mute)}
 .kpi b{display:block;font-size:24px;line-height:1.2;margin-top:4px}
 .kpi small{color:var(--mute);font-size:12px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qa{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;color:var(--ink)}
+.qa{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:14px;color:var(--ink)}
 .qa:hover{border-color:var(--accent-2)}
 .qa b{font-size:14px}.qa span{font-size:12px;color:var(--mute)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -134,9 +136,10 @@ td.r,th.r{text-align:right}
   .side{position:fixed;left:0;top:0;bottom:0;width:min(300px,84vw);z-index:50;transform:translateX(-105%);visibility:hidden;transition:transform .25s ease,visibility .25s;height:100dvh}
   .app.open .side{transform:none;visibility:visible}
   .app.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
-  .mtop{display:flex;align-items:center;gap:12px;background:var(--side);color:var(--side-ink);padding:10px 16px;position:sticky;top:0;z-index:30}
+  .mtop{display:flex;align-items:center;gap:12px;background:var(--accent);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:30}
+  html[data-theme=malam] .mtop{background:var(--side);color:var(--side-ink)}
   .mtop b{font-family:var(--serif);font-weight:400;font-size:20px}
-  .menu-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--side-mute);background:none;color:var(--side-ink);display:grid;place-items:center}
+  .menu-btn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.55);background:none;color:inherit;display:grid;place-items:center}
   .content{padding:20px 16px 56px}
   .grid2{grid-template-columns:minmax(0,1fr)}
 }
@@ -308,9 +311,9 @@ td.r,th.r{text-align:right}
         <h3>Pilih tema warna</h3>
         <p class="muted" style="margin:-4px 0 16px;font-size:14px">Tema disimpan dalam peranti ini sahaja.</p>
         <div class="themes" id="themes">
-          <button class="th" data-t="ceri"><span class="sw"><i style="background:#2B1F23"></i><i style="background:#8E1B3A"></i><i style="background:#FFE3EE"></i><i style="background:#FFF8F0"></i></span><b>Ceri</b><small>Merah ceri &amp; krim</small></button>
-          <button class="th" data-t="pandan"><span class="sw"><i style="background:#1F2A1C"></i><i style="background:#2F6B3A"></i><i style="background:#E2F0DC"></i><i style="background:#F5F8F1"></i></span><b>Pandan</b><small>Hijau lembut</small></button>
-          <button class="th" data-t="laut"><span class="sw"><i style="background:#17222E"></i><i style="background:#1F5A96"></i><i style="background:#E0ECF8"></i><i style="background:#F3F7FB"></i></span><b>Laut</b><small>Biru tenang</small></button>
+          <button class="th" data-t="ceri"><span class="sw"><i style="background:#FFE6EF"></i><i style="background:#C92A63"></i><i style="background:#F06595"></i><i style="background:#FFF6F9"></i></span><b>Ceri</b><small>Merah jambu ceria</small></button>
+          <button class="th" data-t="pandan"><span class="sw"><i style="background:#E4F5DE"></i><i style="background:#237A35"></i><i style="background:#51CF66"></i><i style="background:#F4FBF2"></i></span><b>Pandan</b><small>Hijau segar</small></button>
+          <button class="th" data-t="laut"><span class="sw"><i style="background:#E1EFFF"></i><i style="background:#1971C2"></i><i style="background:#4DABF7"></i><i style="background:#F2F8FF"></i></span><b>Laut</b><small>Biru langit</small></button>
           <button class="th" data-t="malam"><span class="sw"><i style="background:#0F0D12"></i><i style="background:#201C25"></i><i style="background:#E07A98"></i><i style="background:#F1ECF3"></i></span><b>Malam</b><small>Gelap, selesa di mata</small></button>
         </div>
       </div>
