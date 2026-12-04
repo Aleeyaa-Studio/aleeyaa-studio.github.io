@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-Ma9AnvHmS1V0hVK14JODCqQjcRwAouQ7L9AtLBS3TaI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-ESUMJ06lqTuNyke1UFMP5ND1cGxURNvBrTt/ZiNCJcQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <title>Owner · Dapur Frozen Izzati</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&family=Fredoka:wght@500;600;700&family=DM+Serif+Display&family=Nunito:wght@500;600;700;800&display=swap">
 <style>
 /* Halaman owner Dapur Frozen Izzati: menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
 :root{--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--disp:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--r:22px;--side-w:272px;--shadow:0 14px 34px -20px rgba(60,20,40,.35);--green:#23855A;--red:#C0362C;--amber:#B86E00}
@@ -63,11 +63,9 @@ html[data-theme=malam] .btn{color:#22121A}
 
 /* ---------- log masuk ---------- */
 .solo{min-height:100dvh;display:grid;place-items:center;padding:32px 16px;position:relative;overflow:hidden}
-/* Latar depan: jalur biru pastel + hati putih */
+/* Latar depan: sama dengan latar dalam (jalur biru lembut) */
 .solo{--gc:rgba(244,170,192,.32);--rose:#24406B;--cherry:#3E78C4;--blush:#E3EEFC;
-  background-color:#DDEBFA;
-  background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="120" height="112" viewBox="0 0 120 112"%3E%3Cpath d="M0 4C0-1 6-1 7 3.5C8-1 14-1 14 4C14 8 9 11 7 14C5 11 0 8 0 4Z" fill="%23fff" transform="translate(16 14) rotate(-8 7 7)"/%3E%3Cpath d="M0 4C0-1 6-1 7 3.5C8-1 14-1 14 4C14 8 9 11 7 14C5 11 0 8 0 4Z" fill="%23fff" transform="translate(76 70) rotate(8 7 7)"/%3E%3C/svg%3E'),repeating-linear-gradient(90deg,#DDEBFA 0 12px,#C9DDF5 12px 24px);
-  background-size:120px 112px,auto}
+  background:repeating-linear-gradient(90deg,#EDF4FC 0 36px,#E4EEFA 36px 72px)}
 .solo .blob{display:none}
 .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;pointer-events:none}
 .blob.a{width:260px;height:260px;background:var(--g1);top:-60px;left:-70px}
@@ -255,6 +253,77 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 .solo .login-card .linkbtn{color:var(--rose);border-color:#C9DDF5;font-family:'Fredoka',var(--sans)}
 .forgot:hover{border-color:var(--accent-2)}
 .side-foot .row{display:flex;gap:6px;flex-wrap:wrap}
+/* ================= Gaya kemas & profesional (bahagian dalam) ================= */
+:root{--sans:"Nunito",system-ui,sans-serif;--title-f:"DM Serif Display",Georgia,serif;--bar:var(--accent-h);--title:var(--ink);--in-bg:var(--bg)}
+html[data-theme=pastel]{--bar:#2F5E9E;--title:#22406E;--in-bg:#F4F8FE;--line:#D9E6F6}
+html[data-theme=pastel] body{background:repeating-linear-gradient(90deg,#EDF4FC 0 36px,#E4EEFA 36px 72px) !important}
+html[data-theme=malam]{--bar:#2A2232;--in-bg:#1A1620}
+/* tajuk */
+.content-head h1{font-family:var(--title-f);font-weight:400;letter-spacing:0;font-size:clamp(30px,4vw,38px);color:var(--title);margin-bottom:4px}
+.content-head p{font-size:15px}
+.card h3,.form-head h3{font-family:var(--title-f);font-weight:400;font-size:22px;letter-spacing:0;color:var(--title)}
+.card{border-radius:24px;border:1.5px solid var(--line);box-shadow:0 10px 30px -22px rgba(34,64,110,.45);padding:24px}
+/* isian */
+.f{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:16px 0 7px}
+.in{background:var(--in-bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-weight:600}
+.seg span{border-radius:14px;background:var(--in-bg)}
+.btn{border-radius:14px;font-weight:800;letter-spacing:.01em}
+/* jadual */
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+td{border-bottom:1.5px dashed var(--line);padding:12px 8px}
+.empty{border-radius:14px}
+td{white-space:nowrap}td:nth-child(2){white-space:normal;min-width:120px}
+td .tag{font-size:10.5px;padding:1px 8px;margin-top:3px;white-space:nowrap}
+.del{font-size:12px;font-weight:700;text-decoration:none;color:var(--red);background:#FDECEC;border-radius:8px;padding:4px 8px}
+html[data-theme=malam] .del{background:rgba(255,138,128,.12)}
+@media (max-width:480px){.card{padding:18px 14px}td,th{padding:10px 4px;font-size:13px}th{font-size:10px;letter-spacing:.05em}td:nth-child(2){min-width:92px}.del{padding:4px 6px}}
+/* kad salam: polos, tanpa kartun */
+.hello{background:var(--bar);border-radius:24px;box-shadow:0 16px 36px -24px var(--bar)}
+.hello h2{font-family:var(--title-f);font-weight:400;letter-spacing:0;max-width:none;font-size:clamp(26px,3.6vw,34px)}
+.hello p{max-width:none}
+.hello .chip{border-radius:10px}
+/* KPI & pintasan: kad putih, ikon berwarna kecil */
+.kpi,.kpi:nth-child(n){background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 10px 26px -22px rgba(34,64,110,.45)}
+.kpi:hover,.qa:hover{transform:none}
+.kpi .ico{box-shadow:none;border-radius:12px}
+.kpi:nth-child(1) .ico{background:#E1EEFC}.kpi:nth-child(2) .ico{background:#FFF1D9}.kpi:nth-child(3) .ico{background:#ECE6FD}.kpi:nth-child(4) .ico{background:#DDF5EC}
+.kpi b{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
+.qa,.qa:nth-child(n){background:var(--paper);border:1.5px solid var(--line);border-radius:16px}
+.qa:hover{border-color:var(--accent-2)}
+.qa .ico{border-radius:12px}
+.qa:nth-child(1) .ico{background:#E1EEFC}.qa:nth-child(2) .ico{background:#FFF1D9;color:#B86E00}.qa:nth-child(3) .ico{background:#ECE6FD;color:#6F4BD8}.qa:nth-child(4) .ico{background:#DDF5EC;color:#23855A}
+html[data-theme=malam] .kpi .ico,html[data-theme=malam] .qa .ico{background:var(--soft)}
+/* menu tepi */
+.side{padding:0 12px 18px;background:var(--paper);gap:2px}
+.side-head{margin:0 -12px 12px;padding:26px 16px 22px;background:var(--bar);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:27px 27px 0 0}
+.side-logo{width:92px;height:92px;border-radius:50%;object-fit:contain;background:#FFF8F0;padding:8px;border:4px solid rgba(255,255,255,.75);box-shadow:0 10px 24px -14px rgba(0,0,0,.6);margin-bottom:12px}
+.side-head b{font-family:var(--title-f);font-weight:400;font-size:24px;line-height:1.1}
+.side-head small{font-size:11px;letter-spacing:.24em;margin-top:6px;opacity:.85;font-weight:700}
+.grp{margin:12px 10px 4px;font-size:10.5px}
+.nav{border-radius:16px;padding:7px 10px;gap:12px;font-size:15px}
+.nav svg.i{width:38px;height:38px;padding:9px;border-radius:12px;background:#E1EEFC;color:#2F5E9E;stroke-width:1.8}
+.nav:nth-of-type(5n+2) svg.i{background:#FFF1D9;color:#B86E00}
+.nav:nth-of-type(5n+3) svg.i{background:#DDF5EC;color:#23855A}
+.nav:nth-of-type(5n+4) svg.i{background:#ECE6FD;color:#6F4BD8}
+.nav:nth-of-type(5n+5) svg.i{background:#FFE6EE;color:#C2416B}
+.nav.soon svg.i{opacity:.6}
+.nav .pill{background:var(--in-bg);border:1px solid var(--line);border-radius:8px}
+.nav[aria-current=page]{background:var(--bar);color:#fff;box-shadow:0 10px 22px -14px var(--bar)}
+.nav[aria-current=page] svg.i{background:#fff;color:var(--bar)}
+html[data-theme=malam] .nav svg.i{background:var(--soft);color:var(--accent-2)}
+html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]{color:var(--ink)}
+.side-foot{border-top:1.5px dashed var(--line);margin-top:auto;padding-top:14px}
+.side-foot button{border-radius:12px}
+@media (max-width:860px){
+  .mtop{margin:0;border-radius:0;border:0;background:var(--bar);color:#fff;padding:12px 14px;top:0;gap:12px;box-shadow:0 8px 20px -14px rgba(0,0,0,.45)}
+  .mtop b{font-family:var(--title-f);font-weight:400;font-size:22px;color:#fff}
+  .menu-btn{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff}
+  .mtop-logo{width:38px;height:38px;border-radius:50%;object-fit:contain;background:#FFF8F0;padding:3px;border:2px solid rgba(255,255,255,.7)}
+  .side{border-radius:0 24px 24px 0;padding-top:0}
+  .side-head{border-radius:0 23px 0 0}
+  .content{padding:20px 16px 56px}
+  .content-head h1{font-size:32px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -352,14 +421,14 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
 <!-- Aplikasi owner -->
 <div class="app" id="vApp" hidden>
   <div class="mtop">
-    <img class="logo logo-img" src="logo.jpg" alt="" width="42" height="42">
-    <b id="mTitle">Dashboard</b>
     <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#ic-burger"/></svg></button>
+    <img class="mtop-logo" src="logo.jpg" alt="" width="38" height="38">
+    <b>Frozen Food Izzati</b>
   </div>
   <div class="scrim" id="scrim"></div>
 
   <nav class="side" id="side" aria-label="Menu owner">
-    <div class="mark"><img class="logo logo-img" src="logo.jpg" alt="" width="42" height="42"><span><b>Frozen Food Izzati</b><small>Business System</small></span></div>
+    <div class="side-head"><img class="side-logo" src="logo.jpg" alt="" width="92" height="92"><b>Frozen Food Izzati</b><small>BUSINESS SYSTEM</small></div>
     <div class="grp">Utama</div>
     <button class="nav" data-tab="dashboard"><svg class="i"><use href="#ic-home"/></svg>Dashboard</button>
     <button class="nav soon" disabled><svg class="i"><use href="#ic-order"/></svg>Order<span class="pill">akan datang</span></button>
@@ -391,8 +460,6 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
         <span class="chip" id="hDate"></span>
         <h2 id="hGreet">Hai bos ✨</h2>
         <p id="hLine">Jom tengok jualan hari ni.</p>
-        <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><use href="#karipap"/></svg><svg viewBox="0 0 120 80"><use href="#sardin"/></svg></div>
       </div>
       <div class="kpis">
         <div class="kpi"><span class="ico"><svg class="i"><use href="#ic-sun"/></svg></span><span>Jualan hari ini</span><b class="num" id="kToday">RM0.00</b><small id="kTodayN"></small></div>
@@ -552,7 +619,7 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
     document.querySelectorAll('.nav[data-tab]').forEach(b => {
       if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1]; $('mTitle').textContent = TABS[tab][0];
+    $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1];
     $('monthBox').hidden = tab === 'tema';
     $('pTitle').parentElement.parentElement.classList.toggle('dash', tab === 'dashboard');
     setMenu(false);
