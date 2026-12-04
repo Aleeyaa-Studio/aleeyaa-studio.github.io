@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-FxlHwVSLpgI0STHQ0ULyG+BFzcfpqTYqQzQcINDeI5k='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-PSj3lQK1TgH4AUuub1SluHne6LI/s11FM3vDhE58O7Y=' 'sha256-nHSrGFs1applbN56XPTbdZ9t1goK7+lzKmtVNxr0x0s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -442,6 +442,11 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   // JANGAN sekali-kali letak secret key / service_role di sini.
   const SB_URL = 'https://lxcwvczerbgasufuwqzw.supabase.co';
   const SB_KEY = 'sb_publishable_7hLw_D4WuQiWDZGTAvwXHg_Yj0Zw1Lz';
+  // Baca ralat pautan emel (cth. pautan dah tamat / dah digunakan) SEBELUM Supabase kosongkan alamat.
+  const linkErr = (() => {
+    const q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+    return q.get('error_code') || q.get('error') || '';
+  })();
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' } });
 
   const $ = id => document.getElementById(id);
@@ -550,7 +555,17 @@ html[data-theme=malam] .tag{color:var(--accent-2)}
   const errText = (err, what) => `Tak berjaya ${what}${err && err.code ? ' (kod ' + err.code + ')' : ''}. Cuba lagi.`;
 
   async function route(session) {
-    if (!session) { show('vLogin'); return; }
+    if (!session) {
+      show('vLogin');
+      if (linkErr) {
+        const m = $('loginMsg'); m.className = 'msg bad';
+        m.textContent = linkErr === 'otp_expired'
+          ? 'Pautan ni dah tamat tempoh atau dah pernah digunakan (pautan hanya boleh guna sekali). Tekan butang di atas untuk minta pautan baru, kemudian terus buka pautan terbaru dalam Safari.'
+          : 'Pautan log masuk tak sah. Tekan butang di atas untuk minta pautan baru.';
+        history.replaceState(null, '', location.pathname);
+      }
+      return;
+    }
     $('who').textContent = session.user.email || '';
     const { data, error } = await sb.from('owners').select('user_id').eq('user_id', session.user.id).maybeSingle();
     if (error || !data) { show('vDenied'); return; }
