@@ -231,19 +231,6 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
   </aside>
 </main>
 
-<!-- ================= LOG MASUK (demo) ================= -->
-<div id="v-login" class="login" hidden>
-  <div class="lg-card">
-    <span class="logo" aria-hidden="true">I</span>
-    <h2>Log masuk owner</h2>
-    <p class="muted">Panel ini hanya untuk owner kedai.</p>
-    <label class="f" for="lgEmail">Email</label><input class="in" id="lgEmail" value="owner@dapurfrozen.demo" disabled>
-    <label class="f" for="lgPass">Kata laluan</label><input class="in" id="lgPass" type="password" value="demo-sahaja" disabled>
-    <button class="btn full" id="lgGo" type="button">Masuk sebagai owner (demo)</button>
-    <p class="lg-note">Dalam sistem sebenar, owner log masuk dengan email &amp; kata laluan sendiri. Dalam demo ini, tekan butang di atas untuk terus masuk.</p>
-  </div>
-</div>
-
 <!-- ================= OWNER ================= -->
 <div id="v-owner" class="owner" role="tabpanel" aria-labelledby="t-owner" hidden>
   <nav class="side" role="tablist" aria-label="Menu owner" id="side">
@@ -256,7 +243,6 @@ select.in.sm{min-height:34px;padding:5px 8px;font-size:13px;width:auto}
     <button role="tab" data-p="graf" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Graf keluaran</button>
     <button role="tab" data-p="pelanggan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/></svg>Pelanggan</button>
     <button role="tab" data-p="tetapan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Kemudahan owner</button>
-    <button type="button" class="logout" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Log keluar</button>
   </nav>
 
   <section class="panel" data-panel="ringkasan">
@@ -486,17 +472,14 @@ function alerts() {
 }
 
 /* ---------- paparan & log masuk ---------- */
-let loggedIn = false; try { loggedIn = sessionStorage.getItem(KEY + '-masuk') === '1'; } catch (e) {}
 function view(v) {
-  const shop = v === 'shop', gate = !shop && !loggedIn;
+  const shop = v === 'shop';
   $('#t-shop').setAttribute('aria-selected', shop); $('#t-owner').setAttribute('aria-selected', !shop);
-  $('#v-shop').hidden = !shop; $('#v-owner').hidden = shop || gate; $('#v-login').hidden = !gate;
-  shop ? drawShop() : gate ? $('#lgGo').focus() : drawOwner();
+  $('#v-shop').hidden = !shop; $('#v-owner').hidden = shop;
+  shop ? drawShop() : drawOwner();
   scrollTo({ top: 0 });
 }
 $('#t-shop').onclick = () => view('shop'); $('#t-owner').onclick = () => view('owner');
-$('#lgGo').onclick = () => { loggedIn = true; try { sessionStorage.setItem(KEY + '-masuk', '1'); } catch (e) {} view('owner'); toast('Selamat datang, owner (demo)'); };
-$('#logout').onclick = () => { loggedIn = false; try { sessionStorage.removeItem(KEY + '-masuk'); } catch (e) {} view('owner'); toast('Anda telah log keluar'); };
 let panel = 'ringkasan';
 function go(p) { panel = p; $$('#side button[data-p]').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); $$('[data-panel]').forEach(s => s.hidden = s.dataset.panel !== p); drawOwner(); scrollTo({ top: 0 }); }
 $('#side').onclick = e => { const b = e.target.closest('button[data-p]'); if (b) go(b.dataset.p); };
