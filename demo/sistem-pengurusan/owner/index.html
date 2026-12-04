@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-ESUMJ06lqTuNyke1UFMP5ND1cGxURNvBrTt/ZiNCJcQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-EXqXjNUZfkTXc+MHzFGy64xbZvrSSQWokfqVoywKU2o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -367,15 +367,16 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     <form id="loginForm" novalidate>
       <label class="f" for="email">Emel</label>
       <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@emel.com">
-      <button class="btn full" id="sendBtn">Hantar kod log masuk</button>
+      <button class="btn full" id="sendBtn">Hantar pautan log masuk</button>
       <p class="msg" id="loginMsg" role="status"></p>
+      <button type="button" class="linkbtn" id="haveCode">Dapat kod 6 digit? Taip di sini</button>
     </form>
     <form id="codeForm" novalidate hidden>
       <label class="f" for="code">Kod dari emel</label>
       <input class="in code-in" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required placeholder="123456">
       <button class="btn full" id="codeBtn">Masuk</button>
       <p class="msg" id="codeMsg" role="status"></p>
-      <button type="button" class="linkbtn" id="backEmail">← Hantar kod semula</button>
+      <button type="button" class="linkbtn" id="backEmail">← Kembali</button>
     </form>
   </div>
   </div>
@@ -653,11 +654,14 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     $('sendBtn').disabled = false;
     // Mesej sama untuk semua emel supaya orang luar tak boleh teka emel owner.
     if (error && error.status === 429) { msg.className = 'msg bad'; msg.textContent = 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.'; return; }
-    msg.textContent = '';
     loginEmail = email;
-    $('loginForm').hidden = true; $('codeForm').hidden = false;
-    const cm = $('codeMsg'); cm.className = 'msg ok'; cm.textContent = 'Kod dihantar. Semak emel.';
-    $('code').value = ''; $('code').focus();
+    msg.className = 'msg ok'; msg.textContent = 'Pautan dihantar. Buka emel dan tekan pautan (tekan biasa, bukan tekan lama).';
+  });
+  $('haveCode').addEventListener('click', () => {
+    const email = $('email').value.trim(), msg = $('loginMsg');
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.className = 'msg bad'; msg.textContent = 'Isi emel dulu.'; return; }
+    loginEmail = email; msg.textContent = '';
+    $('loginForm').hidden = true; $('codeForm').hidden = false; $('codeMsg').textContent = ''; $('code').value = ''; $('code').focus();
   });
   let loginEmail = '';
   $('codeForm').addEventListener('submit', async e => {
@@ -709,8 +713,8 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
       if (linkErr) {
         const m = $('loginMsg'); m.className = 'msg bad';
         m.textContent = linkErr === 'otp_expired'
-          ? 'Pautan dah tamat. Minta kod baru.'
-          : 'Pautan tak sah. Minta kod baru.';
+          ? 'Pautan dah tamat. Minta pautan baru.'
+          : 'Pautan tak sah. Minta pautan baru.';
         history.replaceState(null, '', location.pathname);
       }
       return;
