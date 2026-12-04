@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-3C35Jp6r5lYZqJAwbRLH3Xf0zCEYnU2yZw4mHPkDX70=' 'sha256-5YbgTWLMtDFLduFQPSwfSkVj3LdJXPGT3tT7Gj1Ho8g='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-3C35Jp6r5lYZqJAwbRLH3Xf0zCEYnU2yZw4mHPkDX70=' 'sha256-UvNk4dZAUyNkJG+z9XX+vvBIBZI8lt1OmwA8BsPVJpk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }</script>
 <title>Owner · Dapur Frozen Izzati</title>
@@ -119,6 +119,7 @@ td.r,th.r{text-align:right}
       <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required>
       <button class="btn full" id="sendBtn">Hantar pautan log masuk</button>
       <p class="msg" id="loginMsg" role="status"></p>
+      <p class="muted" style="font-size:13px;margin:14px 0 0">Tip: buka pautan dalam Safari atau Chrome, bukan dalam app Gmail, supaya log masuk kekal.</p>
     </form>
   </div>
 </section>
@@ -234,6 +235,31 @@ td.r,th.r{text-align:right}
   $('logout').addEventListener('click', logout);
   $('logout2').addEventListener('click', logout);
 
+  // ---------- sesi ----------
+  // Sesi boleh tamat (cth. browser dalam app Gmail). Sebelum baca/tulis, pastikan sesi sah;
+  // jika ditolak kerana sesi, cuba sambung semula sekali, kemudian minta log masuk semula.
+  const authErr = err => !!err && (err.code === '42501' || err.code === 'PGRST301' || err.code === 'PGRST303' || err.status === 401);
+  async function ensureSession() {
+    let { data: { session } } = await sb.auth.getSession();
+    const soon = session && session.expires_at && session.expires_at * 1000 - Date.now() < 60000;
+    if (!session || soon) { const r = await sb.auth.refreshSession(); session = (r.data && r.data.session) || null; }
+    return session;
+  }
+  function expired() {
+    $('logout').hidden = true; $('who').hidden = true;
+    show('vLogin');
+    const m = $('loginMsg'); m.className = 'msg bad'; m.textContent = 'Sesi log masuk dah tamat. Sila log masuk semula.';
+    return { error: { expired: true } };
+  }
+  async function run(q) {
+    if (!(await ensureSession())) return expired();
+    let res = await q();
+    if (authErr(res.error)) { const r = await sb.auth.refreshSession(); if (r.data && r.data.session) res = await q(); }
+    if (authErr(res.error)) return expired();
+    return res;
+  }
+  const errText = (err, what) => `Tak berjaya ${what}${err && err.code ? ' (kod ' + err.code + ')' : ''}. Cuba lagi.`;
+
   async function route(session) {
     const signedIn = !!session;
     $('logout').hidden = !signedIn; $('who').hidden = !signedIn;
@@ -256,10 +282,12 @@ td.r,th.r{text-align:right}
     const [y, mo] = m.split('-').map(Number);
     const startD = new Date(y, mo - 6, 1);
     const from = `${monthStr(startD)}-01`, to = monthRange(m)[1];
+    if (!(await ensureSession())) { expired(); return; }
     const [s, e] = await Promise.all([
       sb.from('sales').select('id,sold_on,product,packs,price_per_pack,method,note').gte('sold_on', from).lt('sold_on', to).order('sold_on', { ascending: false }).order('created_at', { ascending: false }),
       sb.from('expenses').select('id,spent_on,category,amount,note').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }).order('created_at', { ascending: false })
     ]);
+    if (authErr(s.error) || authErr(e.error)) { expired(); return; }
     if (s.error || e.error) { toast('Tak dapat muat data. Cuba muat semula halaman.'); return; }
     const sales = s.data.map(r => ({ ...r, total: r.packs * Number(r.price_per_pack) }));
     const exps = e.data.map(r => ({ ...r, amount: Number(r.amount) }));
@@ -294,9 +322,11 @@ td.r,th.r{text-align:right}
     const packs = parseInt($('sPacks').value, 10), price = parseFloat($('sPrice').value);
     if (!$('sDate').value || !(packs >= 1 && packs <= 1000) || !(price >= 0 && price <= 10000)) { msg.className = 'msg bad'; msg.textContent = 'Semak tarikh, bilangan pek dan harga.'; return; }
     const btn = e.submitter; if (btn) btn.disabled = true;
-    const { error } = await sb.from('sales').insert({ sold_on: $('sDate').value, product: $('sProd').value, packs, price_per_pack: price, method: document.querySelector('input[name=sHow]:checked').value, note: $('sNote').value.trim() || null });
+    const row = ({ sold_on: $('sDate').value, product: $('sProd').value, packs, price_per_pack: price, method: document.querySelector('input[name=sHow]:checked').value, note: $('sNote').value.trim() || null });
+    const { error } = await run(() => sb.from('sales').insert(row));
     if (btn) btn.disabled = false;
-    if (error) { msg.className = 'msg bad'; msg.textContent = 'Tak berjaya simpan. Cuba lagi.'; return; }
+    if (error && error.expired) return;
+    if (error) { msg.className = 'msg bad'; msg.textContent = errText(error, 'simpan'); return; }
     msg.textContent = ''; $('sPacks').value = ''; $('sNote').value = ''; toast('Jualan disimpan.'); load();
   });
 
@@ -306,17 +336,20 @@ td.r,th.r{text-align:right}
     const amt = parseFloat($('eAmt').value);
     if (!$('eDate').value || !(amt > 0 && amt <= 100000)) { msg.className = 'msg bad'; msg.textContent = 'Semak tarikh dan jumlah.'; return; }
     const btn = e.submitter; if (btn) btn.disabled = true;
-    const { error } = await sb.from('expenses').insert({ spent_on: $('eDate').value, category: $('eCat').value, amount: amt, note: $('eNote').value.trim() || null });
+    const row = ({ spent_on: $('eDate').value, category: $('eCat').value, amount: amt, note: $('eNote').value.trim() || null });
+    const { error } = await run(() => sb.from('expenses').insert(row));
     if (btn) btn.disabled = false;
-    if (error) { msg.className = 'msg bad'; msg.textContent = 'Tak berjaya simpan. Cuba lagi.'; return; }
+    if (error && error.expired) return;
+    if (error) { msg.className = 'msg bad'; msg.textContent = errText(error, 'simpan'); return; }
     msg.textContent = ''; $('eAmt').value = ''; $('eNote').value = ''; toast('Belanja disimpan.'); load();
   });
 
   document.addEventListener('click', async e => {
     const b = e.target.closest('.del'); if (!b) return;
     if (!confirm('Padam rekod ini? Tindakan ini tak boleh dibatalkan.')) return;
-    const { error } = await sb.from(b.dataset.t).delete().eq('id', b.dataset.id);
-    if (error) { toast('Tak berjaya padam.'); return; }
+    const { error } = await run(() => sb.from(b.dataset.t).delete().eq('id', b.dataset.id));
+    if (error && error.expired) return;
+    if (error) { toast(errText(error, 'padam')); return; }
     toast('Rekod dipadam.'); load();
   });
 
