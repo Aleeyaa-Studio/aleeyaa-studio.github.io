@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-EXqXjNUZfkTXc+MHzFGy64xbZvrSSQWokfqVoywKU2o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-fwzJITTrauOcxVFLKLnmL68vUQAhjWgJHm5/9sguOVs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -59,6 +59,7 @@ html[data-theme=malam] .btn{color:#22121A}
 .in:focus{border-color:var(--accent-2);outline:none;box-shadow:0 0 0 4px var(--soft)}
 .msg{font-size:14px;margin:12px 0 0;min-height:1.2em}
 .msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+#codeInfo{margin:0 0 14px}
 .code-in{font-size:24px;letter-spacing:.3em;text-align:center;font-weight:700}
 .linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
 
@@ -375,11 +376,12 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     <form id="loginForm" novalidate>
       <label class="f" for="email">Emel</label>
       <input class="in" id="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@emel.com">
-      <button class="btn full" id="sendBtn">Hantar pautan log masuk</button>
+      <button class="btn full" id="sendBtn">Hantar kod log masuk</button>
       <p class="msg" id="loginMsg" role="status"></p>
-      <button type="button" class="linkbtn" id="haveCode">Dapat kod 6 digit? Taip di sini</button>
+      <button type="button" class="linkbtn" id="haveCode">Dah ada kod? Taip di sini</button>
     </form>
     <form id="codeForm" novalidate hidden>
+      <p class="msg ok" id="codeInfo"></p>
       <label class="f" for="code">Kod dari emel</label>
       <input class="in code-in" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" required placeholder="123456">
       <button class="btn full" id="codeBtn">Masuk</button>
@@ -660,16 +662,23 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     // shouldCreateUser:false → hanya emel yang telah dijemput boleh log masuk.
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
     $('sendBtn').disabled = false;
-    // Mesej sama untuk semua emel supaya orang luar tak boleh teka emel owner.
     if (error && error.status === 429) { msg.className = 'msg bad'; msg.textContent = 'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.'; return; }
-    loginEmail = email;
-    msg.className = 'msg ok'; msg.textContent = 'Pautan dihantar. Buka emel dan tekan pautan (tekan biasa, bukan tekan lama).';
+    // Ralat pelayan/emel (5xx) atau tiada internet: beritahu emel tak keluar.
+    if (error && (!error.status || error.status >= 500)) { msg.className = 'msg bad'; msg.textContent = 'Emel gagal dihantar. Semak internet dan cuba lagi sebentar.'; return; }
+    // Ralat 4xx lain (contoh emel bukan owner) dapat mesej sama seperti berjaya, supaya orang luar tak boleh teka emel owner.
+    msg.textContent = '';
+    showCode(email, 'Kod dihantar ke ' + email + '. Semak Inbox atau Spam.');
   });
+  const showCode = (email, info) => {
+    loginEmail = email;
+    $('codeInfo').textContent = info; $('codeInfo').hidden = !info;
+    $('loginForm').hidden = true; $('codeForm').hidden = false; $('codeMsg').textContent = ''; $('code').value = ''; $('code').focus();
+  };
   $('haveCode').addEventListener('click', () => {
     const email = $('email').value.trim(), msg = $('loginMsg');
     if (!/^\S+@\S+\.\S+$/.test(email)) { msg.className = 'msg bad'; msg.textContent = 'Isi emel dulu.'; return; }
-    loginEmail = email; msg.textContent = '';
-    $('loginForm').hidden = true; $('codeForm').hidden = false; $('codeMsg').textContent = ''; $('code').value = ''; $('code').focus();
+    msg.textContent = '';
+    showCode(email, '');
   });
   let loginEmail = '';
   $('codeForm').addEventListener('submit', async e => {
