@@ -178,6 +178,8 @@
   .work-img { position: relative; border-radius: 18px; padding: 30px 40px 34px 26px; margin-bottom: 26px; }
   .work:nth-child(1) .work-img { background: var(--pink); }
   .work:nth-child(2) .work-img { background: var(--sage); }
+  .work:nth-child(3) { grid-column: 1 / -1; width: min(100%, 620px); justify-self: center; margin-top: 40px; transform: rotate(-1deg); }
+  .work:nth-child(3) .work-img { background: var(--sky); }
   .work-img > img { border-radius: 10px; aspect-ratio: 800 / 506; object-fit: cover; object-position: top; background: #fff; box-shadow: 0 10px 24px rgba(43,31,35,.16); transition: transform .6s var(--ease); }
   .work .phone { position: absolute; width: 24%; right: 10px; bottom: -22px; padding: 4px; background: var(--ink); border-radius: 18px; transform: rotate(8deg); box-shadow: 0 10px 20px rgba(43,31,35,.25); transition: transform .5s var(--pop); }
   .work .phone img { border-radius: 14px; aspect-ratio: 9 / 17; object-fit: cover; object-position: top; }
@@ -317,6 +319,8 @@
   .js .work.reveal { transition: opacity .7s var(--ease), transform .8s var(--pop), box-shadow .45s var(--pop); }
   .js .work.reveal.in:nth-child(1) { transform: rotate(-1.5deg); }
   .js .work.reveal.in:nth-child(2) { transform: rotate(1.5deg) translateY(40px); }
+  .js .work.reveal.in:nth-child(3) { transform: rotate(-1deg); }
+  .js .work.reveal.in:nth-child(3):hover { transform: rotate(0) translateY(-8px); transition-delay: 0s; }
   .js .work.reveal.in:nth-child(1):hover { transform: rotate(0) translateY(-8px); transition-delay: 0s; }
   .js .work.reveal.in:nth-child(2):hover { transform: rotate(0) translateY(32px); transition-delay: 0s; }
   .js .work.reveal .work-img > img { clip-path: inset(0 0 100% 0 round 10px); transition: clip-path 1s var(--ease) .3s, transform .6s var(--ease); }
@@ -518,6 +522,14 @@
           <h3>Atiq Resources</h3>
           <p>Katalog perfume dengan pilihan produk, carian mengikut jenama dan tempahan terus melalui WhatsApp.</p>
           <span class="more">Lihat website →</span>
+        </div>
+      </a>
+      <a class="work reveal" href="demo/sistem-pengurusan/owner/?demo=1" target="_blank" rel="noopener">
+        <div class="work-img"><img src="img/kerja-izzati.jpg" alt="Sistem bisnes Frozen Food Izzati: dashboard order dan jualan"><span class="phone" aria-hidden="true"><img src="img/m-izzati.jpg" alt=""></span></div>
+        <div class="work-body">
+          <h3>Frozen Food Izzati</h3>
+          <p>Sistem bisnes peribadi yang boleh dipasang di skrin telefon: order, kalendar, stok, kira kos, pelanggan dan laporan untung rugi, dengan log masuk dan PIN.</p>
+          <span class="more">Cuba demo →</span>
         </div>
       </a>
     </div>

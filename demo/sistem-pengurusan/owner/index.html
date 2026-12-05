@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-H3tnlhe0n1i2UU2fyS7JPlQmOiXtZHeRTIjkgO+etzM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-NBtNWMNVxGNAaDbgpohi3Fcuitw2GaSMe+RPv6/WYrU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -338,6 +338,7 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
 form .btn.sm,.btn.sm{padding:9px 14px;font-size:14px;margin-top:10px}
 .items{display:grid;gap:8px}
 /* dashboard: order hari ini */
+.demo-note{background:var(--soft);border-color:var(--accent-2);color:var(--title)}
 .today-card{margin-bottom:16px}
 .today-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .today-head h3{margin:0}
@@ -550,6 +551,7 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
       <div><h1 id="pTitle">Dashboard</h1><p class="muted" id="pSub"></p></div>
       <div class="monthbox" id="monthBox"><label for="month">Bulan</label><input class="in" id="month" type="month"></div>
     </div>
+    <p class="notice demo-note" id="demoBar" hidden>Mod demo: semua nama dan nombor ialah data contoh. Tiada apa yang disimpan.</p>
     <p class="notice" id="setupNote" hidden>Tab ni perlukan jadual baru dalam Supabase. Jalankan fail SQL bahagian 2 dulu, kemudian muat semula halaman.</p>
 
     <!-- Dashboard -->
@@ -821,6 +823,8 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' } });
 
   const $ = id => document.getElementById(id);
+  // Mod demo awam (?demo=1): data contoh sahaja, tiada sambungan atau simpanan ke Supabase.
+  const DEMO = /[?&]demo=1(&|$)/.test(location.search);
   const rm = n => (n < 0 ? '−RM' : 'RM') + Math.abs(n).toFixed(2);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = n => String(n).padStart(2, '0');
@@ -957,6 +961,7 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
     return { error: { expired: true } };
   }
   async function run(q) {
+    if (DEMO) { toast('Ini demo sahaja. Data tak disimpan.'); return { error: { expired: true } }; }
     if (!(await ensureSession())) return expired();
     let res = await q();
     if (authErr(res.error)) { const r = await sb.auth.refreshSession(); if (r.data && r.data.session) res = await q(); }
@@ -1077,6 +1082,7 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
 
   // ---------- data ----------
   async function load() {
+    if (DEMO) return;
     const m = $('month').value;
     const [y, mo] = m.split('-').map(Number);
     const from = `${monthStr(new Date(y, mo - 6, 1))}-01`;
@@ -1514,7 +1520,7 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
   resetOrder();
 
   // Untuk pratonton reka bentuk sahaja (tiada sambungan data): ?pratonton=1, hanya di localhost
-  if (/[?&]pratonton=1\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  if (DEMO || (/[?&]pratonton=1\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
     window.__pratonton = () => {
       show('vApp'); greet(); $('who').textContent = 'contoh@emel';
       const t = todayStr(); $('month').value = t.slice(0, 7); $('sDate').value = t; $('eDate').value = t;
@@ -1539,6 +1545,13 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
     };
     window.__pratontonLogin = () => show('vLogin');
     window.__pratontonPin = mode => { demoMode = true; pinUser = 'contoh'; openPin(mode || 'unlock'); };
+    if (DEMO) {
+      window.__pratonton();
+      $('demoBar').hidden = false;
+      document.querySelector('.side-foot').hidden = true;
+      $('month').disabled = true;
+      $('calPrev').hidden = true; $('calNext').hidden = true;
+    }
     return;
   }
 
