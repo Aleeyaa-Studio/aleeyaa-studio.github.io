@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-aWAQ2kpiq8klVJferiHtKVKeZ4IPeWQ9aMoAQZuKGzk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-H3tnlhe0n1i2UU2fyS7JPlQmOiXtZHeRTIjkgO+etzM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -337,6 +337,18 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
 .notice{background:#FFF6E0;border:1.5px solid #F2D9A0;color:#7A5200;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin:0 0 16px}
 form .btn.sm,.btn.sm{padding:9px 14px;font-size:14px;margin-top:10px}
 .items{display:grid;gap:8px}
+/* dashboard: order hari ini */
+.today-card{margin-bottom:16px}
+.today-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.today-head h3{margin:0}
+.stchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.stchips span{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--in-bg);border:1.5px solid var(--line);color:var(--mute)}
+.stchips span b{color:var(--ink);margin-left:3px}
+.stchips span[data-st=Baru]{border-color:var(--accent-2)}
+.stchips span[data-st="Dalam proses"]{border-color:#7048E8}
+.stchips span[data-st=Siap]{border-color:#E0A100}
+.stchips span[data-st=Selesai]{border-color:var(--green)}
+#todayOrders{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 /* iPhone: kotak tarikh/bulan jangan melebihi petak */
 .row2>div{min-width:0}
 input.in[type=date],input.in[type=month]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;min-height:50px}
@@ -546,6 +558,12 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
         <span class="chip" id="hDate"></span>
         <h2 id="hGreet">Hai bos ✨</h2>
         <p id="hLine">Jom tengok jualan hari ni.</p>
+      </div>
+      <div class="card today-card">
+        <div class="today-head"><h3>Order hari ini</h3><button class="mini" data-go="order">Semua order →</button></div>
+        <div class="stchips" id="todayChips"></div>
+        <div class="olist" id="todayOrders"></div>
+        <p class="empty" id="todayEmpty" hidden>Tiada order untuk hari ini.</p>
       </div>
       <div class="kpis">
         <div class="kpi"><span class="ico"><svg class="i"><use href="#ic-sun"/></svg></span><span>Jualan hari ini</span><b class="num" id="kToday">RM0.00</b><small id="kTodayN"></small></div>
@@ -1480,8 +1498,16 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
   }
   $('sProd').addEventListener('change', () => { const pr = priceOf($('sProd').value); if (pr != null) $('sPrice').value = pr; });
 
+  function renderToday() {
+    const t = todayStr(), rank = s => STATUS.indexOf(s);
+    const list = O.filter(o => o.due_on === t && o.status !== 'Batal').sort((a, b) => rank(a.status) - rank(b.status));
+    $('todayChips').innerHTML = STATUS.slice(0, 4).map(s => `<span data-st="${s}">${s}<b>${list.filter(o => o.status === s).length}</b></span>`).join('');
+    $('todayChips').hidden = !list.length;
+    $('todayOrders').innerHTML = list.map(ordCard).join('');
+    $('todayEmpty').hidden = list.length > 0;
+  }
   function renderExtra(m) {
-    fillSaleProd(); refreshItemSelects();
+    fillSaleProd(); refreshItemSelects(); renderToday();
     renderOrders(m); renderCal(m); renderMenu(); renderStock(m); renderKos(); renderCust();
     $('setupNote').hidden = !(needSetup && NEW_TABS.includes(curTab));
   }
