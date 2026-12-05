@@ -337,6 +337,10 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
 .notice{background:#FFF6E0;border:1.5px solid #F2D9A0;color:#7A5200;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin:0 0 16px}
 form .btn.sm,.btn.sm{padding:9px 14px;font-size:14px;margin-top:10px}
 .items{display:grid;gap:8px}
+/* iPhone: kotak tarikh/bulan jangan melebihi petak */
+.row2>div{min-width:0}
+input.in[type=date],input.in[type=month]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;min-height:50px}
+input.in[type=date]::-webkit-date-and-time-value,input.in[type=month]::-webkit-date-and-time-value{text-align:left}
 .irow{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px 36px;gap:6px;align-items:center}
 .irow.cost{grid-template-columns:minmax(0,1fr) 110px 36px}
 .irow .in{padding:10px;font-size:14px}
