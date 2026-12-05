@@ -334,6 +334,45 @@
   .js .hero-art.reveal { transform: translateY(40px) scale(.95) rotate(-2deg); }
   .js .hero-art.reveal.in { transform: none; }
 
+
+  /* ---------- borang tempahan (WhatsApp) ---------- */
+  .bx { width: min(560px, 100% - 24px); max-height: min(92vh, 860px); max-height: min(92dvh, 860px); padding: 0; border: var(--bd); border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--cherry); overflow: hidden; }
+  .bx[open] { display: flex; flex-direction: column; animation: bxIn .35s var(--pop); }
+  .bx::backdrop { background: rgba(43,31,35,.45); }
+  @keyframes bxIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+  .bx-head { position: relative; padding: 20px 64px 16px 24px; background: var(--pink); border-bottom: var(--bd); }
+  .bx-head h2 { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--cherry); }
+  .bx-head p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-80); }
+  .bx-x { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border: var(--bd); border-radius: 50%; background: var(--paper); color: var(--cherry); font: 600 20px/1 var(--sans); cursor: pointer; display: grid; place-items: center; }
+  .bx form { overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 22px; display: grid; gap: 18px; }
+  .bx .f { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .bx .f > label, .bx .f > legend { padding: 0; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+  .bx .f > legend { margin-bottom: 8px; }
+  .bx input[type=text], .bx input[type=url], .bx textarea { width: 100%; min-width: 0; font: 400 16px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1.5px solid rgba(142,27,58,.3); border-radius: 12px; padding: 10px 14px; appearance: none; -webkit-appearance: none; transition: border-color .15s; }
+  .bx input::placeholder, .bx textarea::placeholder { color: rgba(43,31,35,.4); }
+  .bx textarea { min-height: 76px; resize: vertical; }
+  .bx input:focus, .bx textarea:focus { outline: none; border-color: var(--cherry); box-shadow: 0 0 0 3px var(--pink-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1.5px solid rgba(142,27,58,.3); border-radius: 999px; background: #fff; font-weight: 500; font-size: 14px; color: var(--ink); transition: background-color .15s, border-color .15s; }
+  .chip input:checked + span { background: var(--pink); border-color: var(--cherry); color: var(--cherry); font-weight: 600; }
+  .chip input:focus-visible + span { outline: 3px solid var(--pink-d); outline-offset: 2px; }
+  .bx .bx-more { border-top: 1.5px dashed rgba(142,27,58,.3); padding-top: 14px; }
+  .bx .bx-more summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--cherry); display: flex; align-items: center; gap: 8px; }
+  .bx .bx-more summary::-webkit-details-marker { display: none; }
+  .bx .bx-more summary::before { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--pink-2); font-size: 16px; line-height: 1; }
+  .bx .bx-more[open] summary::before { content: "–"; }
+  .bx .bx-more summary small { font-weight: 400; color: rgba(43,31,35,.55); }
+  .bx .bx-more-in { display: grid; gap: 18px; padding-top: 16px; }
+  .bx .err { display: none; margin: 0; font-size: 13px; font-weight: 500; color: var(--red); }
+  .bx .f.bad .err { display: block; }
+  .bx .f.bad input[type=text] { border-color: var(--red); }
+  .bx-go { display: grid; gap: 10px; justify-items: center; }
+  .bx-go .btn { width: 100%; cursor: pointer; font-size: 16px; min-height: 52px; }
+  .bx-go a { font-size: 13.5px; font-weight: 500; color: var(--ink-80); }
+  html.bx-lock { overflow: hidden; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
@@ -411,6 +450,9 @@
     #cara .say { font-size: 24px; transform: translateX(10px) rotate(-5deg); bottom: -44px; }
     .cta { padding: 90px 0 90px; }
     .cta-box { padding: 64px 20px 66px; }
+    .bx-head { padding: 18px 60px 14px 20px; }
+    .bx-head h2 { font-size: 28px; }
+    .bx form { padding: 18px 20px 20px; }
     .cta-box h2 { font-size: clamp(40px, 12vw, 58px); }
     .cta-box p { font-size: 16px; }
     .cta-box .btn-main { font-size: 16px; padding: 14px 22px; }
@@ -433,7 +475,7 @@
       <a href="#cara">Cara Tempahan</a>
       <a href="#playground">Playground</a>
     </nav>
-    <a class="btn btn-main btn-sm" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-main btn-sm" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." data-borang target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 
@@ -454,7 +496,7 @@
         <p>Sesuai untuk bisnes kecil, jenama sendiri, sekolah, madrasah, persatuan dan macam-macam lagi.</p>
       </div>
       <div class="btns reveal" style="--d:.45s">
-        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Jom buat website!</a>
+        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." data-borang target="_blank" rel="noopener">Jom buat website!</a>
         <a class="btn btn-line" href="#pakej">Tengok pakej</a>
       </div>
       <p class="from reveal" style="--d:.55s">Bermula serendah <b>RM99</b> sahaja.</p>
@@ -552,14 +594,14 @@
         <p class="price"><b>RM99</b><span class="was">Asal <s>RM149</s></span></p>
         <p class="for">Untuk bisnes kecil yang nak perkenalkan produk atau servis.</p>
         <ul><li>Katalog produk bergambar</li><li>Pilihan tapis ikut jenama atau kategori</li><li>Borang tempahan melalui WhatsApp</li><li>Ruangan Tentang Kami &amp; Cara Order</li><li>Mesra telefon</li></ul>
-        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Kedai%20%28RM99%29." target="_blank" rel="noopener">Saya nak pakej Kedai</a>
+        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Kedai%20%28RM99%29." data-borang="Kedai (RM99)" target="_blank" rel="noopener">Saya nak pakej Kedai</a>
       </article>
       <article class="plan">
         <h3>INSTITUSI</h3>
         <p class="price"><b>RM149</b><span class="was">Asal <s>RM199</s></span></p>
         <p class="for">Untuk sekolah, madrasah dan persatuan.</p>
         <ul><li>Profil, cawangan dan galeri</li><li>Peta lokasi dan WhatsApp setiap cawangan</li><li>Maklumat pendaftaran</li><li>Maklumat sumbangan dan butang salin nombor akaun</li><li>Mesra telefon</li></ul>
-        <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Institusi%20%28RM149%29." target="_blank" rel="noopener">Saya nak pakej Institusi</a>
+        <a class="btn btn-line" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20berminat%20dengan%20Pakej%20Institusi%20%28RM149%29." data-borang="Institusi (RM149)" target="_blank" rel="noopener">Saya nak pakej Institusi</a>
       </article>
     </div>
     <p class="note reveal">Harga di atas ialah harga promosi pelancaran. Domain sendiri seperti namabisnes.com tidak termasuk.</p>
@@ -647,7 +689,7 @@
     <span class="eyebrow">Ada idea website dalam kepala?</span>
     <h2>Jom realisasikan <em>sama-sama!</em></h2>
     <p>Tak pasti pakej mana yang sesuai? Tak mengapa. Tanya dulu pun boleh. Saya bantu cadangkan ikut apa yang awak perlukan.</p>
-    <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Jom borak di WhatsApp</a>
+    <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." data-borang target="_blank" rel="noopener">Jom borak di WhatsApp</a>
   </div>
 </section>
 </main>
@@ -660,9 +702,38 @@
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener" aria-label="WhatsApp Aleeyaa Studio">
+<a class="fab" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." data-borang target="_blank" rel="noopener" aria-label="WhatsApp Aleeyaa Studio">
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
 </a>
+
+<dialog class="bx" id="borang" aria-labelledby="bx-t">
+  <div class="bx-head">
+    <h2 id="bx-t">Jom cerita sikit!</h2>
+    <p>Isi detail di bawah, dan hantar ke WhatsApp.</p>
+    <button type="button" class="bx-x" data-tutup aria-label="Tutup borang">×</button>
+  </div>
+  <form novalidate>
+    <div class="f" data-wajib="nama"><label for="bx-nama">Nama</label><input type="text" id="bx-nama" name="nama" autocomplete="name" maxlength="60"><p class="err">Tulis nama dulu ya.</p></div>
+    <div class="f" data-wajib="bisnes"><label for="bx-bisnes">Nama bisnes / jenama</label><input type="text" id="bx-bisnes" name="bisnes" autocomplete="organization" maxlength="80"><p class="err">Tulis nama bisnes dulu ya.</p></div>
+    <fieldset class="f" data-wajib="jenis"><legend>Jenis bisnes</legend><div class="chips"><label class="chip"><input type="radio" name="jenis" value="Makanan"><span>Makanan</span></label><label class="chip"><input type="radio" name="jenis" value="Pakaian"><span>Pakaian</span></label><label class="chip"><input type="radio" name="jenis" value="Kecantikan"><span>Kecantikan</span></label><label class="chip"><input type="radio" name="jenis" value="Servis"><span>Servis</span></label><label class="chip"><input type="radio" name="jenis" value="Sekolah / madrasah"><span>Sekolah / madrasah</span></label><label class="chip"><input type="radio" name="jenis" value="Lain-lain"><span>Lain-lain</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
+    <fieldset class="f" data-wajib="buat"><legend>Nak buat apa?</legend><div class="chips"><label class="chip"><input type="radio" name="buat" value="Website katalog + order WhatsApp"><span>Website katalog + order WhatsApp</span></label><label class="chip"><input type="radio" name="buat" value="Sistem pengurusan"><span>Sistem pengurusan</span></label><label class="chip"><input type="radio" name="buat" value="Landing page"><span>Landing page</span></label><label class="chip"><input type="radio" name="buat" value="Belum pasti"><span>Belum pasti</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
+    <fieldset class="f" data-wajib="pakej"><legend>Pakej</legend><div class="chips"><label class="chip"><input type="radio" name="pakej" value="Kedai (RM99)"><span>Kedai (RM99)</span></label><label class="chip"><input type="radio" name="pakej" value="Institusi (RM149)"><span>Institusi (RM149)</span></label><label class="chip"><input type="radio" name="pakej" value="Belum pasti"><span>Belum pasti</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
+    <details class="bx-more">
+      <summary>Tambah maklumat lain <small>(pilihan)</small></summary>
+      <div class="bx-more-in">
+        <fieldset class="f"><legend>Dah ada apa?</legend><div class="chips"><label class="chip"><input type="checkbox" name="ada" value="Logo"><span>Logo</span></label><label class="chip"><input type="checkbox" name="ada" value="Gambar produk"><span>Gambar produk</span></label><label class="chip"><input type="checkbox" name="ada" value="Senarai harga"><span>Senarai harga</span></label><label class="chip"><input type="checkbox" name="ada" value="Belum ada apa-apa"><span>Belum ada apa-apa</span></label></div></fieldset>
+        <fieldset class="f"><legend>Bila nak siap?</legend><div class="chips"><label class="chip"><input type="radio" name="bila" value="Secepat mungkin"><span>Secepat mungkin</span></label><label class="chip"><input type="radio" name="bila" value="Dalam 1 bulan"><span>Dalam 1 bulan</span></label><label class="chip"><input type="radio" name="bila" value="Tak kisah"><span>Tak kisah</span></label></div></fieldset>
+        <div class="f"><label for="bx-bajet">Bajet</label><input type="text" id="bx-bajet" name="bajet" maxlength="40" placeholder="cth: RM100 – RM200"></div>
+        <div class="f"><label for="bx-contoh">Contoh website yang awak suka</label><input type="url" id="bx-contoh" name="contoh" maxlength="200" inputmode="url" placeholder="https://"></div>
+        <div class="f"><label for="bx-nota">Nota</label><textarea id="bx-nota" name="nota" maxlength="500" placeholder="cth: nak tema pastel"></textarea></div>
+      </div>
+    </details>
+    <div class="bx-go">
+      <button type="submit" class="btn btn-main">Hantar ke WhatsApp</button>
+      <a href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Nak borak terus je?</a>
+    </div>
+  </form>
+</dialog>
 
 <script>
 (function () {
@@ -681,6 +752,65 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  var bx = document.getElementById('borang');
+  if (!bx || typeof bx.showModal !== 'function') return; /* browser lama: link WhatsApp biasa */
+  var f = bx.querySelector('form'), root = document.documentElement;
+  function buka(pakej) {
+    if (pakej) { var r = f.querySelector('input[name=pakej][value="' + pakej + '"]'); if (r) r.checked = true; }
+    bx.showModal(); root.classList.add('bx-lock');
+  }
+  function tutup() { bx.close(); }
+  bx.addEventListener('close', function () { root.classList.remove('bx-lock'); });
+  document.querySelectorAll('a[data-borang]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); buka(a.getAttribute('data-borang')); });
+  });
+  bx.querySelectorAll('[data-tutup]').forEach(function (b) { b.addEventListener('click', tutup); });
+  bx.addEventListener('click', function (e) { if (e.target === bx) tutup(); }); /* klik luar kotak */
+  function nilai(n) {
+    var el = f.elements[n]; if (!el) return '';
+    if (el.length !== undefined && el.tagName === undefined) {
+      var out = []; Array.prototype.forEach.call(el, function (i) { if (i.checked) out.push(i.value); }); return out.join(', ');
+    }
+    return (el.value || '').trim();
+  }
+  f.addEventListener('input', function (e) { var g = e.target.closest('.f'); if (g) g.classList.remove('bad'); });
+  f.addEventListener('change', function (e) {
+    var g = e.target.closest('.f'); if (g) g.classList.remove('bad');
+    /* "Belum ada apa-apa" tak boleh bersama pilihan lain */
+    if (e.target.name === 'ada' && e.target.checked) {
+      f.querySelectorAll('input[name=ada]').forEach(function (i) {
+        if (i !== e.target && (e.target.value === 'Belum ada apa-apa' || i.value === 'Belum ada apa-apa')) i.checked = false;
+      });
+    }
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = null;
+    f.querySelectorAll('[data-wajib]').forEach(function (g) {
+      var kosong = !nilai(g.getAttribute('data-wajib'));
+      g.classList.toggle('bad', kosong);
+      if (kosong && !first) first = g;
+    });
+    if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = first.querySelector('input'); if (i) i.focus({ preventScroll: true }); return; }
+    var baris = [
+      'Hai Aleeyaa Studio! ✨ Saya nak buat website.', '',
+      '*Nama:* ' + nilai('nama'),
+      '*Bisnes:* ' + nilai('bisnes') + ' (' + nilai('jenis') + ')',
+      '*Nak buat:* ' + nilai('buat'),
+      '*Pakej:* ' + nilai('pakej')
+    ];
+    [['ada', 'Dah ada'], ['bila', 'Bila nak siap'], ['bajet', 'Bajet'], ['contoh', 'Contoh website'], ['nota', 'Nota']].forEach(function (k) {
+      var v = nilai(k[0]); if (v) baris.push('*' + k[1] + ':* ' + v);
+    });
+    var url = 'https://wa.me/60139307238?text=' + encodeURIComponent(baris.join('\n'));
+    var w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url;
+    tutup();
+  });
 })();
 </script>
 </body>
