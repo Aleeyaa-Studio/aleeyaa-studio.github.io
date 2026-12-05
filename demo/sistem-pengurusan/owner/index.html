@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-fwzJITTrauOcxVFLKLnmL68vUQAhjWgJHm5/9sguOVs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-aWAQ2kpiq8klVJferiHtKVKeZ4IPeWQ9aMoAQZuKGzk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -333,6 +333,76 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
   .content{padding:20px 16px 56px}
   .content-head h1{font-size:32px}
 }
+/* tab baru: order, kalendar, kos, menu, stok, pelanggan */
+.notice{background:#FFF6E0;border:1.5px solid #F2D9A0;color:#7A5200;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin:0 0 16px}
+form .btn.sm,.btn.sm{padding:9px 14px;font-size:14px;margin-top:10px}
+.items{display:grid;gap:8px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px 36px;gap:6px;align-items:center}
+.irow.cost{grid-template-columns:minmax(0,1fr) 110px 36px}
+.irow .in{padding:10px;font-size:14px}
+.ix{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--red);font-size:18px;font-weight:700;line-height:1}
+.sumline{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:700}
+.sumline b{font-size:20px;font-weight:800}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.olist{display:grid;gap:10px}
+.ocard{border:1.5px solid var(--line);border-left:5px solid var(--accent-2);border-radius:16px;padding:12px 14px;background:var(--paper)}
+.ocard[data-st="Dalam proses"]{border-left-color:#7048E8}
+.ocard[data-st=Siap]{border-left-color:#E0A100}
+.ocard[data-st=Selesai]{border-left-color:var(--green)}
+.ocard[data-st=Batal]{border-left-color:var(--mute);opacity:.6}
+.otop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.otop b{font-size:15px}
+.osub{color:var(--mute);font-size:13px;margin-top:2px}
+.osub b{color:var(--ink)}
+.oitems{font-size:13.5px;margin-top:6px;font-weight:600}
+.oact{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.oact .in{width:auto;padding:7px 10px;font-size:13px;border-radius:10px}
+.paybtn,.mini,.wa{border:0;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;text-decoration:none;display:inline-block}
+.paybtn{background:#FDECEC;color:var(--red)}
+.paybtn.on{background:#DDF5EC;color:#23855A}
+.wa{background:#DDF5EC;color:#23855A}
+.mini{background:var(--soft);color:var(--accent)}
+td.wrap{white-space:normal;min-width:120px}
+td.acts{white-space:normal;width:1%}
+td.acts>*{display:block;width:100%;margin:3px 0;text-align:center}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-head h3{margin:0}
+.cal-head .btn.sm{margin:0 0 0 6px;width:42px;padding:8px 0;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:center;padding:4px 0}
+.cday{min-height:84px;border:1.5px solid var(--line);border-radius:12px;background:var(--in-bg);padding:6px;text-align:left;display:flex;flex-direction:column;gap:3px;color:var(--ink);min-width:0}
+.cday.blank{visibility:hidden}
+.cday .dn{font-size:13px;font-weight:800;width:24px;height:24px;display:grid;place-items:center;border-radius:999px}
+.cday.today .dn{color:#fff;background:var(--accent)}
+.cday[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);background:var(--paper)}
+.cday .ev{font-size:11px;font-weight:700;background:var(--soft);color:var(--accent);border-radius:6px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cday .more{font-size:10.5px;color:var(--mute);font-weight:700}
+.cday .cnt{display:none}
+.stocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.scard{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:16px}
+.scard span{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.scard b{display:block;font-size:28px;font-weight:800;margin-top:4px}
+.scard small{color:var(--mute);font-size:12px}
+.scard.low{border-color:#F3B7B7;background:#FFF5F5}
+.scard.low b,.scard.low small{color:var(--red)}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.res{display:grid;gap:8px}
+.res div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--in-bg);border:1.5px solid var(--line)}
+.res span{font-size:14px;color:var(--mute);font-weight:700}
+.res b{font-size:18px;font-weight:800}
+.res div.hi{background:var(--soft);border-color:var(--accent-2)}
+.hint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(--soft);color:var(--ink)}
+@media (max-width:600px){
+  .irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
+  .irow .iprod{grid-column:1/-1}
+  .irow.cost{grid-template-columns:minmax(0,1fr) 96px 36px}
+  .cal{gap:4px}
+  .cday{min-height:52px;padding:4px;align-items:center;border-radius:10px}
+  .cday .ev,.cday .more{display:none}
+  .cday .cnt{display:inline-block;font-size:10.5px;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:0 6px;line-height:16px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -442,17 +512,17 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     <div class="side-head"><img class="side-logo" src="logo.jpg" alt="" width="92" height="92"><b>Frozen Food Izzati</b><small>BUSINESS SYSTEM</small></div>
     <div class="grp">Utama</div>
     <button class="nav" data-tab="dashboard"><svg class="i"><use href="#ic-home"/></svg>Dashboard</button>
-    <button class="nav soon" disabled><svg class="i"><use href="#ic-order"/></svg>Order<span class="pill">akan datang</span></button>
-    <button class="nav soon" disabled><svg class="i"><use href="#ic-cal"/></svg>Kalendar<span class="pill">akan datang</span></button>
+    <button class="nav" data-tab="order"><svg class="i"><use href="#ic-order"/></svg>Order</button>
+    <button class="nav" data-tab="kalendar"><svg class="i"><use href="#ic-cal"/></svg>Kalendar</button>
     <div class="grp">Kewangan</div>
     <button class="nav" data-tab="jualan"><svg class="i"><use href="#ic-sale"/></svg>Jualan</button>
     <button class="nav" data-tab="belanja"><svg class="i"><use href="#ic-exp"/></svg>Belanja</button>
-    <button class="nav soon" disabled><svg class="i"><use href="#ic-calc"/></svg>Kira Kos<span class="pill">akan datang</span></button>
+    <button class="nav" data-tab="kos"><svg class="i"><use href="#ic-calc"/></svg>Kira Kos</button>
     <div class="grp">Produk</div>
-    <button class="nav soon" disabled><svg class="i"><use href="#ic-menu"/></svg>Menu<span class="pill">akan datang</span></button>
-    <button class="nav soon" disabled><svg class="i"><use href="#ic-box"/></svg>Stok<span class="pill">akan datang</span></button>
+    <button class="nav" data-tab="menu"><svg class="i"><use href="#ic-menu"/></svg>Menu</button>
+    <button class="nav" data-tab="stok"><svg class="i"><use href="#ic-box"/></svg>Stok</button>
     <div class="grp">Analisis</div>
-    <button class="nav soon" disabled><svg class="i"><use href="#ic-users"/></svg>Pelanggan<span class="pill">akan datang</span></button>
+    <button class="nav" data-tab="pelanggan"><svg class="i"><use href="#ic-users"/></svg>Pelanggan</button>
     <button class="nav" data-tab="laporan"><svg class="i"><use href="#ic-chart"/></svg>Laporan</button>
     <div class="grp">Tetapan</div>
     <button class="nav" data-tab="tema"><svg class="i"><use href="#ic-palette"/></svg>Tema</button>
@@ -464,6 +534,7 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
       <div><h1 id="pTitle">Dashboard</h1><p class="muted" id="pSub"></p></div>
       <div class="monthbox" id="monthBox"><label for="month">Bulan</label><input class="in" id="month" type="month"></div>
     </div>
+    <p class="notice" id="setupNote" hidden>Tab ni perlukan jadual baru dalam Supabase. Jalankan fail SQL bahagian 2 dulu, kemudian muat semula halaman.</p>
 
     <!-- Dashboard -->
     <section data-panel="dashboard">
@@ -551,6 +622,144 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
       </div>
     </section>
 
+    <!-- Order -->
+    <section data-panel="order" hidden>
+      <div class="grid2">
+        <form class="card" id="ordForm" novalidate>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-order"/></svg></span><h3>Order baru</h3></div>
+          <div class="row2">
+            <div><label class="f" for="oName">Nama pelanggan</label><input class="in" id="oName" list="custList" maxlength="60" autocomplete="off" required></div>
+            <div><label class="f" for="oPhone">No. telefon</label><input class="in" id="oPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx"></div>
+          </div>
+          <datalist id="custList"></datalist>
+          <div class="row2">
+            <div><label class="f" for="oDue">Tarikh hantar / ambil</label><input class="in" id="oDue" type="date" required></div>
+            <div><span class="f">Cara terima</span><div class="seg"><label><input type="radio" name="oHow" value="COD" checked><span>COD</span></label><label><input type="radio" name="oHow" value="Ambil sendiri"><span>Ambil</span></label></div></div>
+          </div>
+          <span class="f">Item (produk · pek · harga sepek)</span>
+          <div class="items" id="oItems"></div>
+          <button type="button" class="btn ghost sm" id="oAdd">+ Tambah item</button>
+          <div class="sumline"><span>Jumlah</span><b class="num" id="oTotal">RM0.00</b></div>
+          <label class="chk"><input type="checkbox" id="oPaid"> Dah bayar</label>
+          <label class="f" for="oNote">Nota (pilihan)</label><input class="in" id="oNote" maxlength="160" placeholder="cth. alamat, masa ambil">
+          <button class="btn full">Simpan order</button>
+          <p class="msg" id="ordMsg" role="status"></p>
+        </form>
+        <div class="card"><h3>Order bulan ini</h3>
+          <div class="olist" id="ordList"></div>
+          <p class="empty" id="ordEmpty" hidden>Belum ada order bulan ni.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kalendar -->
+    <section data-panel="kalendar" hidden>
+      <div class="card">
+        <div class="cal-head"><h3 id="calTitle">Kalendar</h3><div><button class="btn ghost sm" id="calPrev" aria-label="Bulan sebelum">‹</button><button class="btn ghost sm" id="calNext" aria-label="Bulan depan">›</button></div></div>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3 id="calDayTitle">Order</h3>
+        <div class="olist" id="calDay"></div>
+        <p class="empty" id="calDayEmpty">Tiada order pada hari ini.</p>
+      </div>
+    </section>
+
+    <!-- Kira Kos -->
+    <section data-panel="kos" hidden>
+      <div class="grid2">
+        <form class="card" id="kosForm" novalidate>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-calc"/></svg></span><h3>Kira kos sepek</h3></div>
+          <label class="f" for="cProd">Produk</label><select class="in" id="cProd"></select>
+          <label class="f" for="cBatch">1 adunan dapat berapa pek?</label><input class="in num" id="cBatch" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="cth. 20">
+          <span class="f">Bahan &amp; kos untuk 1 adunan</span>
+          <div class="items" id="cItems"></div>
+          <button type="button" class="btn ghost sm" id="cAdd">+ Tambah bahan</button>
+          <button class="btn full">Simpan kos ke Menu</button>
+          <p class="msg" id="kosMsg" role="status"></p>
+        </form>
+        <div class="card"><h3>Keputusan</h3>
+          <div class="res">
+            <div><span>Jumlah kos adunan</span><b class="num" id="cTotal">RM0.00</b></div>
+            <div><span>Kos sepek</span><b class="num" id="cPer">RM0.00</b></div>
+            <div><span>Harga jual sepek</span><b class="num" id="cSell">RM0.00</b></div>
+            <div class="hi"><span>Untung sepek</span><b class="num" id="cGain">RM0.00</b></div>
+            <div><span>Margin untung</span><b class="num" id="cMargin">0%</b></div>
+          </div>
+          <p class="hint">Harga jual diambil dari tab Menu. Tukar harga di sana.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section data-panel="menu" hidden>
+      <div class="grid2">
+        <form class="card" id="prodForm" novalidate>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-menu"/></svg></span><h3 id="prodTitle">Tambah produk</h3></div>
+          <label class="f" for="pName">Nama produk</label><input class="in" id="pName" maxlength="60" required placeholder="cth. Karipap Frozen">
+          <div class="row2">
+            <div><label class="f" for="pUnit">Saiz (pilihan)</label><input class="in" id="pUnit" maxlength="40" placeholder="cth. 10 biji sepek"></div>
+            <div><label class="f" for="pPrice">Harga sepek (RM)</label><input class="in num" id="pPrice" type="number" min="0" max="10000" step="0.01" inputmode="decimal" required></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="pActive" checked> Dijual sekarang</label>
+          <button class="btn full">Simpan produk</button>
+          <button type="button" class="linkbtn" id="prodCancel" hidden>Batal ubah</button>
+          <p class="msg" id="prodMsg" role="status"></p>
+        </form>
+        <div class="card"><h3>Senarai menu</h3>
+          <div class="tw"><table><thead><tr><th>Produk</th><th class="r">Harga sepek</th><th></th></tr></thead><tbody id="prodList"></tbody></table></div>
+          <p class="empty" id="prodEmpty" hidden>Belum ada produk. Tambah produk pertama awak.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stok -->
+    <section data-panel="stok" hidden>
+      <div class="stocks" id="stockCards"></div>
+      <div class="grid2">
+        <form class="card" id="stkForm" novalidate>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-box"/></svg></span><h3>Kemas kini stok</h3></div>
+          <div class="row2">
+            <div><label class="f" for="stProd">Produk</label><select class="in" id="stProd"></select></div>
+            <div><label class="f" for="stDate">Tarikh</label><input class="in" id="stDate" type="date" required></div>
+          </div>
+          <span class="f">Jenis</span>
+          <div class="seg three"><label><input type="radio" name="stWhy" value="Buat" checked><span>Buat +</span></label><label><input type="radio" name="stWhy" value="Rosak"><span>Rosak −</span></label><label><input type="radio" name="stWhy" value="Pelarasan"><span>Laras</span></label></div>
+          <label class="f" for="stQty">Bilangan pek</label><input class="in num" id="stQty" type="number" min="-10000" max="10000" step="1" inputmode="numeric" required>
+          <p class="hint">Order yang ditanda <b>Selesai</b> akan tolak stok sendiri. Untuk <b>Laras</b>, guna nombor negatif untuk tolak.</p>
+          <label class="f" for="stNote">Nota (pilihan)</label><input class="in" id="stNote" maxlength="120" placeholder="cth. adunan pagi">
+          <button class="btn full">Simpan stok</button>
+          <p class="msg" id="stkMsg" role="status"></p>
+        </form>
+        <div class="card"><h3>Keluar masuk bulan ini</h3>
+          <div class="tw"><table><thead><tr><th>Tarikh</th><th>Produk</th><th>Jenis</th><th class="r">Pek</th><th></th></tr></thead><tbody id="stkList"></tbody></table></div>
+          <p class="empty" id="stkEmpty" hidden>Belum ada rekod stok bulan ni.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pelanggan -->
+    <section data-panel="pelanggan" hidden>
+      <div class="grid2">
+        <form class="card" id="custForm" novalidate>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-users"/></svg></span><h3 id="custTitle">Tambah pelanggan</h3></div>
+          <div class="row2">
+            <div><label class="f" for="cuName">Nama</label><input class="in" id="cuName" maxlength="60" required></div>
+            <div><label class="f" for="cuPhone">No. telefon</label><input class="in" id="cuPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx"></div>
+          </div>
+          <label class="f" for="cuAddr">Alamat (pilihan)</label><input class="in" id="cuAddr" maxlength="160">
+          <label class="f" for="cuNote">Nota (pilihan)</label><input class="in" id="cuNote" maxlength="120" placeholder="cth. suka karipap pedas">
+          <button class="btn full">Simpan pelanggan</button>
+          <button type="button" class="linkbtn" id="custCancel" hidden>Batal ubah</button>
+          <p class="msg" id="custMsg" role="status"></p>
+        </form>
+        <div class="card"><h3>Senarai pelanggan</h3>
+          <input class="in" id="cuSearch" type="search" placeholder="Cari nama atau telefon" aria-label="Cari pelanggan" style="margin-bottom:10px">
+          <div class="tw"><table><thead><tr><th>Pelanggan</th><th class="r">Order</th><th class="r">Belian</th><th></th></tr></thead><tbody id="cuList"></tbody></table></div>
+          <p class="empty" id="cuEmpty" hidden>Belum ada pelanggan. Pelanggan baru dari Order akan masuk sendiri.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Tema -->
     <section data-panel="tema" hidden>
       <div class="card">
@@ -616,8 +825,16 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     jualan: ['Jualan', 'Rekod setiap jualan.'],
     belanja: ['Belanja', 'Rekod kos bahan dan lain-lain.'],
     laporan: ['Laporan', 'Untung = jualan − belanja.'],
-    tema: ['Tema', 'Tukar warna sistem.']
+    tema: ['Tema', 'Tukar warna sistem.'],
+    order: ['Order', 'Rekod dan jejak order pelanggan.'],
+    kalendar: ['Kalendar', 'Order ikut tarikh hantar / ambil.'],
+    kos: ['Kira Kos', 'Kira kos dan untung sepek.'],
+    menu: ['Menu', 'Senarai produk dan harga.'],
+    stok: ['Stok', 'Baki pek dalam stok.'],
+    pelanggan: ['Pelanggan', 'Senarai pelanggan dan jumlah belian.']
   };
+  const NEW_TABS = ['order', 'kalendar', 'kos', 'menu', 'stok', 'pelanggan'];
+  let curTab = 'dashboard', needSetup = false;
   const app = $('vApp');
   function setMenu(open) {
     app.classList.toggle('open', open);
@@ -631,7 +848,9 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
       if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1];
-    $('monthBox').hidden = tab === 'tema';
+    curTab = tab;
+    $('monthBox').hidden = ['tema', 'menu', 'kos', 'pelanggan'].includes(tab);
+    $('setupNote').hidden = !(needSetup && NEW_TABS.includes(tab));
     $('pTitle').parentElement.parentElement.classList.toggle('dash', tab === 'dashboard');
     setMenu(false);
     if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
@@ -779,6 +998,8 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     if (!$('month').value) $('month').value = monthStr(new Date());
     $('sDate').value = $('sDate').value || todayStr();
     $('eDate').value = $('eDate').value || todayStr();
+    $('oDue').value = $('oDue').value || todayStr();
+    $('stDate').value = $('stDate').value || todayStr();
     go(location.hash.slice(1));
     load();
   }
@@ -839,13 +1060,23 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     const from = `${monthStr(new Date(y, mo - 6, 1))}-01`;
     const to = `${monthStr(new Date(y, mo, 1))}-01`;
     if (!(await ensureSession())) { expired(); return; }
-    const [s, e] = await Promise.all([
+    const [s, e, p, c, o, mv] = await Promise.all([
       sb.from('sales').select('id,sold_on,product,packs,price_per_pack,method,note').gte('sold_on', from).lt('sold_on', to).order('sold_on', { ascending: false }).order('created_at', { ascending: false }),
-      sb.from('expenses').select('id,spent_on,category,amount,note').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }).order('created_at', { ascending: false })
+      sb.from('expenses').select('id,spent_on,category,amount,note').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }).order('created_at', { ascending: false }),
+      sb.from('products').select('id,name,unit,price,active,batch_packs,cost_items,cost_per_pack').order('name'),
+      sb.from('customers').select('id,name,phone,address,note').order('name'),
+      sb.from('orders').select('id,customer_id,customer_name,phone,order_on,due_on,method,status,paid,items,total,note,sales_done').order('due_on', { ascending: false }).order('created_at', { ascending: false }).limit(3000),
+      sb.from('stock_moves').select('id,product_id,moved_on,qty,reason,note').order('moved_on', { ascending: false }).order('created_at', { ascending: false }).limit(5000)
     ]);
-    if (authErr(s.error) || authErr(e.error)) { expired(); return; }
+    const extra = [p, c, o, mv];
+    if ([s, e, ...extra].some(r => authErr(r.error))) { expired(); return; }
     if (s.error || e.error) { toast('Tak dapat muat data. Cuba muat semula halaman.'); return; }
+    // Jadual tab baru belum wujud → SQL bahagian 2 belum dijalankan.
+    needSetup = extra.some(r => r.error && (r.error.code === 'PGRST205' || r.error.code === '42P01'));
+    if (!needSetup && extra.some(r => r.error)) toast('Sebahagian data tak dapat dimuat. Cuba muat semula.');
+    P = p.data || []; C = c.data || []; O = o.data || []; M = mv.data || [];
     render(s.data, e.data, m, y, mo);
+    renderExtra(m);
   }
 
   function render(salesRaw, expsRaw, m, y, mo) {
@@ -924,6 +1155,334 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
     toast('Rekod dipadam.'); load();
   });
 
+  // ---------- tab baru: Order, Kalendar, Kira Kos, Menu, Stok, Pelanggan ----------
+  let P = [], C = [], O = [], M = [], editProd = null, editCust = null, calSel = '', kosFor = null;
+  const DEF_PROD = ['Karipap Frozen', 'Sardin Roll Frozen'];
+  const STATUS = ['Baru', 'Dalam proses', 'Siap', 'Selesai', 'Batal'];
+  const prodNames = () => P.length ? P.filter(p => p.active).map(p => p.name) : DEF_PROD;
+  const priceOf = n => { const p = P.find(x => x.name === n); return p ? Number(p.price) : null; };
+  const opts = (list, sel) => list.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const r2 = n => Math.round(n * 100) / 100;
+  const waLink = ph => { let d = String(ph || '').replace(/\D/g, ''); if (d.length < 8) return ''; if (d[0] === '0') d = '6' + d; return 'https://wa.me/' + d; };
+  const setupBad = msg => { msg.className = 'msg bad'; msg.textContent = 'Jalankan SQL bahagian 2 dalam Supabase dulu.'; };
+  const saveErr = (msg, err, what) => { if (err && err.expired) return; msg.className = 'msg bad'; msg.textContent = err && err.code === '23505' ? 'Nama ni dah ada dalam senarai.' : errText(err, what); };
+
+  // --- order: baris item ---
+  function itemRow(prod, packs, price) {
+    const d = document.createElement('div'); d.className = 'irow';
+    const names = prodNames(), p = prod || names[0] || '', pr = price ?? priceOf(p);
+    d.innerHTML = `<select class="in iprod" aria-label="Produk">${opts(!p || names.includes(p) ? names : [p, ...names], p)}</select><input class="in num iqty" type="number" min="1" max="1000" step="1" inputmode="numeric" value="${packs || 1}" aria-label="Bilangan pek"><input class="in num iprice" type="number" min="0" max="10000" step="0.01" inputmode="decimal" value="${pr ?? ''}" placeholder="RM" aria-label="Harga sepek (RM)"><button type="button" class="ix" aria-label="Buang item">×</button>`;
+    return d;
+  }
+  function ordTotal() {
+    let t = 0;
+    $('oItems').querySelectorAll('.irow').forEach(r => { t += (parseInt(r.querySelector('.iqty').value, 10) || 0) * (parseFloat(r.querySelector('.iprice').value) || 0); });
+    $('oTotal').textContent = rm(t); return t;
+  }
+  function resetOrder() { $('oItems').innerHTML = ''; $('oItems').append(itemRow()); ordTotal(); }
+  function refreshItemSelects() {
+    const names = prodNames();
+    $('oItems').querySelectorAll('.iprod').forEach(s => {
+      const cur = s.value, list = !cur || names.includes(cur) ? names : [cur, ...names];
+      s.innerHTML = opts(list, cur || list[0]);
+      const pi = s.parentElement.querySelector('.iprice'); if (pi.value === '' && priceOf(s.value) != null) pi.value = priceOf(s.value);
+    });
+    ordTotal();
+  }
+  $('oAdd').addEventListener('click', () => { if ($('oItems').children.length < 20) { $('oItems').append(itemRow()); ordTotal(); } });
+  $('oItems').addEventListener('input', ordTotal);
+  $('oItems').addEventListener('change', e => {
+    if (!e.target.classList.contains('iprod')) return;
+    const pr = priceOf(e.target.value); if (pr != null) e.target.parentElement.querySelector('.iprice').value = pr;
+    ordTotal();
+  });
+  $('oItems').addEventListener('click', e => { if (e.target.closest('.ix') && $('oItems').children.length > 1) { e.target.closest('.irow').remove(); ordTotal(); } });
+  $('oName').addEventListener('change', () => { const c = C.find(x => x.name.toLowerCase() === $('oName').value.trim().toLowerCase()); if (c && c.phone && !$('oPhone').value) $('oPhone').value = c.phone; });
+
+  $('ordForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('ordMsg'); msg.className = 'msg';
+    const bad = t => { msg.className = 'msg bad'; msg.textContent = t; };
+    if (needSetup) return setupBad(msg);
+    const name = $('oName').value.trim(), phone = $('oPhone').value.trim();
+    if (!name) return bad('Isi nama pelanggan.');
+    if (!$('oDue').value) return bad('Pilih tarikh hantar / ambil.');
+    const items = [];
+    for (const r of $('oItems').querySelectorAll('.irow')) {
+      const product = r.querySelector('.iprod').value, packs = parseInt(r.querySelector('.iqty').value, 10), price = parseFloat(r.querySelector('.iprice').value);
+      if (!product) return bad('Tambah produk dalam tab Menu dulu.');
+      if (!(packs >= 1 && packs <= 1000) || !(price >= 0 && price <= 10000)) return bad('Semak bilangan pek dan harga setiap item.');
+      items.push({ product, packs, price });
+    }
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    try {
+      let cust = C.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (!cust) {
+        const r = await run(() => sb.from('customers').insert({ name, phone: phone || null }).select('id,name,phone,address,note').single());
+        if (r.error) return saveErr(msg, r.error, 'simpan pelanggan');
+        cust = r.data; C.push(cust);
+      }
+      const row = { customer_id: cust.id, customer_name: name, phone: phone || cust.phone || null, due_on: $('oDue').value, method: document.querySelector('input[name=oHow]:checked').value, paid: $('oPaid').checked, items, total: r2(items.reduce((a, i) => a + i.packs * i.price, 0)), note: $('oNote').value.trim() || null };
+      const { error } = await run(() => sb.from('orders').insert(row));
+      if (error) return saveErr(msg, error, 'simpan order');
+      msg.textContent = ''; $('oName').value = ''; $('oPhone').value = ''; $('oNote').value = ''; $('oPaid').checked = false; resetOrder();
+      toast('Order disimpan 📦'); load();
+    } finally { if (btn) btn.disabled = false; }
+  });
+
+  function ordCard(o) {
+    const items = (Array.isArray(o.items) ? o.items : []).map(i => `${esc(i.product)} ×${Number(i.packs) || 0}`).join(', ');
+    const wa = waLink(o.phone);
+    return `<div class="ocard" data-st="${esc(o.status)}"><div class="otop"><b>${esc(o.customer_name)}</b><span class="tag">${esc(o.status)}</span></div>`
+      + `<div class="osub">${fmtD(o.due_on)} · ${esc(o.method)} · <b class="num">${rm(Number(o.total))}</b></div>`
+      + `<div class="oitems">${items}</div>${o.note ? `<div class="osub">${esc(o.note)}</div>` : ''}`
+      + `<div class="oact"><select class="in ostat" data-id="${esc(o.id)}" aria-label="Status order">${opts(STATUS, o.status)}</select>`
+      + `<button class="paybtn${o.paid ? ' on' : ''}" data-id="${esc(o.id)}">${o.paid ? 'Dah bayar' : 'Belum bayar'}</button>`
+      + `${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="del" data-t="orders" data-id="${esc(o.id)}">Padam</button></div></div>`;
+  }
+  function renderOrders(m) {
+    const list = O.filter(o => o.due_on.startsWith(m)).sort((a, b) => a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : 0);
+    $('ordList').innerHTML = list.map(ordCard).join('');
+    $('ordEmpty').hidden = list.length > 0;
+  }
+  document.addEventListener('change', async e => {
+    const s = e.target.closest('.ostat'); if (!s) return;
+    const o = O.find(x => x.id === s.dataset.id); if (!o) return;
+    const v = s.value;
+    if (v === 'Selesai' && !o.sales_done) {
+      if (!confirm('Tandakan order ini selesai? Ia akan masuk ke Jualan dan stok akan ditolak.')) { s.value = o.status; return; }
+      const { error } = await run(() => sb.rpc('complete_order', { p_id: o.id }));
+      if (error) { if (!error.expired) toast(errText(error, 'kemas kini')); s.value = o.status; return; }
+      toast('Order selesai. Jualan direkod ✅'); load(); return;
+    }
+    const { error } = await run(() => sb.from('orders').update({ status: v }).eq('id', o.id));
+    if (error) { if (!error.expired) toast(errText(error, 'kemas kini')); s.value = o.status; return; }
+    toast(o.sales_done && v !== 'Selesai' ? 'Status ditukar. Jualan order ni dah direkod; padam di tab Jualan kalau perlu.' : 'Status ditukar.');
+    load();
+  });
+
+  // --- kalendar ---
+  function renderCal(m) {
+    const [y, mo] = m.split('-').map(Number);
+    $('calTitle').textContent = fmtM(m);
+    const days = new Date(y, mo, 0).getDate(), off = (new Date(y, mo - 1, 1).getDay() + 6) % 7, today = todayStr();
+    const live = O.filter(o => o.due_on.startsWith(m) && o.status !== 'Batal');
+    if (!calSel.startsWith(m)) calSel = today.startsWith(m) ? today : `${m}-01`;
+    let h = ['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Ahd'].map(d => `<div class="dow">${d}</div>`).join('');
+    for (let i = 0; i < off; i++) h += '<div class="cday blank" aria-hidden="true"></div>';
+    for (let d = 1; d <= days; d++) {
+      const k = `${m}-${pad(d)}`, list = live.filter(o => o.due_on === k);
+      h += `<button class="cday${k === today ? ' today' : ''}" data-day="${k}" aria-pressed="${k === calSel}" aria-label="${d} ${BULAN[mo - 1]}, ${list.length} order"><span class="dn">${d}</span>`
+        + (list.length ? `<span class="cnt">${list.length}</span>` : '')
+        + list.slice(0, 2).map(o => `<span class="ev">${esc(o.customer_name)}</span>`).join('')
+        + (list.length > 2 ? `<span class="more">+${list.length - 2} lagi</span>` : '') + '</button>';
+    }
+    $('cal').innerHTML = h;
+    renderCalDay();
+  }
+  function renderCalDay() {
+    const list = O.filter(o => o.due_on === calSel);
+    $('calDayTitle').textContent = 'Order ' + fmtD(calSel);
+    $('calDay').innerHTML = list.map(ordCard).join('');
+    $('calDayEmpty').hidden = list.length > 0;
+  }
+  $('cal').addEventListener('click', e => {
+    const b = e.target.closest('.cday[data-day]'); if (!b) return;
+    calSel = b.dataset.day;
+    $('cal').querySelectorAll('.cday[data-day]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderCalDay();
+  });
+  const shiftMonth = n => { const [y, mo] = $('month').value.split('-').map(Number); $('month').value = monthStr(new Date(y, mo - 1 + n, 1)); load(); };
+  $('calPrev').addEventListener('click', () => shiftMonth(-1));
+  $('calNext').addEventListener('click', () => shiftMonth(1));
+
+  // --- menu ---
+  function renderMenu() {
+    $('prodList').innerHTML = P.map(p => {
+      const c = p.cost_per_pack == null ? null : Number(p.cost_per_pack), pr = Number(p.price);
+      return `<tr><td class="wrap"><b>${esc(p.name)}</b>${p.unit ? `<br><small class="muted">${esc(p.unit)}</small>` : ''}`
+        + `<br><small class="muted">${c == null ? 'Kos belum dikira' : `Kos ${rm(c)} · Untung <b class="${pr - c >= 0 ? 'pos' : 'neg'}">${rm(pr - c)}</b>`}</small>${p.active ? '' : '<br><span class="tag">Tak dijual</span>'}</td>`
+        + `<td class="r num">${rm(pr)}</td>`
+        + `<td class="acts"><button class="mini pedit" data-id="${esc(p.id)}">Ubah</button> <button class="del" data-t="products" data-id="${esc(p.id)}">Padam</button></td></tr>`;
+    }).join('');
+    $('prodEmpty').hidden = P.length > 0;
+  }
+  function resetProd() { editProd = null; $('prodForm').reset(); $('pActive').checked = true; $('prodTitle').textContent = 'Tambah produk'; $('prodCancel').hidden = true; $('prodMsg').textContent = ''; }
+  $('prodCancel').addEventListener('click', resetProd);
+  $('prodForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('prodMsg'); msg.className = 'msg';
+    if (needSetup) return setupBad(msg);
+    const name = $('pName').value.trim(), price = parseFloat($('pPrice').value);
+    if (!name || !(price >= 0 && price <= 10000)) { msg.className = 'msg bad'; msg.textContent = 'Isi nama dan harga sepek.'; return; }
+    const row = { name, unit: $('pUnit').value.trim() || null, price, active: $('pActive').checked };
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const { error } = await run(() => editProd ? sb.from('products').update(row).eq('id', editProd) : sb.from('products').insert(row));
+    if (btn) btn.disabled = false;
+    if (error) return saveErr(msg, error, 'simpan');
+    toast(editProd ? 'Produk dikemas kini ✅' : 'Produk ditambah 🥟'); resetProd(); load();
+  });
+
+  // --- stok ---
+  function renderStock(m) {
+    const act = P.filter(p => p.active);
+    $('stockCards').innerHTML = act.map(p => {
+      const n = M.filter(x => x.product_id === p.id).reduce((a, x) => a + x.qty, 0);
+      return `<div class="scard${n <= 5 ? ' low' : ''}"><span>${esc(p.name)}</span><b class="num">${n}</b><small>${n <= 5 ? 'Stok rendah' : 'pek dalam stok'}</small></div>`;
+    }).join('');
+    $('stockCards').hidden = !act.length;
+    const cur = $('stProd').value;
+    $('stProd').innerHTML = act.map(p => `<option value="${esc(p.id)}"${p.id === cur ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+    const nm = id => (P.find(p => p.id === id) || {}).name || '–';
+    const mm = M.filter(x => x.moved_on.startsWith(m));
+    $('stkList').innerHTML = mm.map(x => `<tr><td>${fmtD(x.moved_on)}</td><td class="wrap">${esc(nm(x.product_id))}${x.note ? `<br><small class="muted">${esc(x.note)}</small>` : ''}</td><td><span class="tag">${esc(x.reason)}</span></td><td class="r num ${x.qty >= 0 ? 'pos' : 'neg'}">${x.qty > 0 ? '+' : ''}${x.qty}</td><td><button class="del" data-t="stock_moves" data-id="${esc(x.id)}">Padam</button></td></tr>`).join('');
+    $('stkEmpty').hidden = mm.length > 0;
+  }
+  $('stkForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('stkMsg'); msg.className = 'msg';
+    const bad = t => { msg.className = 'msg bad'; msg.textContent = t; };
+    if (needSetup) return setupBad(msg);
+    if (!$('stProd').value) return bad('Tambah produk dalam tab Menu dulu.');
+    const why = document.querySelector('input[name=stWhy]:checked').value, n = parseInt($('stQty').value, 10);
+    if (!$('stDate').value) return bad('Pilih tarikh.');
+    if (why === 'Pelarasan' ? !(n && n >= -10000 && n <= 10000) : !(n >= 1 && n <= 10000)) return bad(why === 'Pelarasan' ? 'Isi nombor selain 0.' : 'Isi bilangan pek (1 ke atas).');
+    const row = { product_id: $('stProd').value, moved_on: $('stDate').value, qty: why === 'Rosak' ? -n : n, reason: why, note: $('stNote').value.trim() || null };
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const { error } = await run(() => sb.from('stock_moves').insert(row));
+    if (btn) btn.disabled = false;
+    if (error) return saveErr(msg, error, 'simpan');
+    msg.textContent = ''; $('stQty').value = ''; $('stNote').value = ''; toast('Stok dikemas kini 📦'); load();
+  });
+
+  // --- kira kos ---
+  function costRow(name, cost) {
+    const d = document.createElement('div'); d.className = 'irow cost';
+    d.innerHTML = `<input class="in iname" maxlength="40" placeholder="cth. tepung" value="${esc(name || '')}" aria-label="Bahan"><input class="in num icost" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="RM" value="${cost ?? ''}" aria-label="Kos (RM)"><button type="button" class="ix" aria-label="Buang bahan">×</button>`;
+    return d;
+  }
+  function loadKos() {
+    const p = P.find(x => x.id === $('cProd').value); kosFor = p ? p.id : null;
+    $('cItems').innerHTML = '';
+    const items = p && Array.isArray(p.cost_items) && p.cost_items.length ? p.cost_items : [{}, {}, {}];
+    items.forEach(i => $('cItems').append(costRow(i.name, i.cost)));
+    $('cBatch').value = (p && p.batch_packs) || ''; $('kosMsg').textContent = '';
+    calcKos();
+  }
+  function calcKos() {
+    const p = P.find(x => x.id === $('cProd').value);
+    let t = 0; $('cItems').querySelectorAll('.icost').forEach(i => { t += parseFloat(i.value) || 0; });
+    const b = parseInt($('cBatch').value, 10) || 0, per = b ? t / b : 0, sell = p ? Number(p.price) : 0, gain = sell - per;
+    $('cTotal').textContent = rm(t); $('cPer').textContent = rm(per); $('cSell').textContent = rm(sell);
+    $('cGain').textContent = rm(gain); $('cGain').className = 'num ' + (gain >= 0 ? 'pos' : 'neg');
+    $('cMargin').textContent = sell ? Math.round(gain / sell * 100) + '%' : '–';
+    return { t, b, per };
+  }
+  function renderKos() {
+    const cur = $('cProd').value;
+    $('cProd').innerHTML = P.map(p => `<option value="${esc(p.id)}"${p.id === cur ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+    if ($('cProd').value !== kosFor) loadKos(); else calcKos();
+  }
+  $('cProd').addEventListener('change', loadKos);
+  $('cBatch').addEventListener('input', calcKos);
+  $('cItems').addEventListener('input', calcKos);
+  $('cItems').addEventListener('click', e => { if (e.target.closest('.ix') && $('cItems').children.length > 1) { e.target.closest('.irow').remove(); calcKos(); } });
+  $('cAdd').addEventListener('click', () => { if ($('cItems').children.length < 40) $('cItems').append(costRow()); });
+  $('kosForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('kosMsg'); msg.className = 'msg';
+    const bad = t => { msg.className = 'msg bad'; msg.textContent = t; };
+    if (needSetup) return setupBad(msg);
+    if (!$('cProd').value) return bad('Tambah produk dalam tab Menu dulu.');
+    const items = [];
+    for (const r of $('cItems').querySelectorAll('.irow')) {
+      const name = r.querySelector('.iname').value.trim(), raw = r.querySelector('.icost').value;
+      if (!name && raw === '') continue;
+      const cost = parseFloat(raw);
+      if (!name || !(cost >= 0 && cost <= 100000)) return bad('Setiap bahan perlu nama dan kos.');
+      items.push({ name, cost: r2(cost) });
+    }
+    const { b, per } = calcKos();
+    if (!items.length) return bad('Isi sekurang-kurangnya satu bahan.');
+    if (!(b >= 1 && b <= 10000)) return bad('Isi berapa pek untuk 1 adunan.');
+    if (per > 10000) return bad('Kos sepek terlalu tinggi. Semak nombor.');
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const { error } = await run(() => sb.from('products').update({ cost_items: items, batch_packs: b, cost_per_pack: r2(per) }).eq('id', $('cProd').value));
+    if (btn) btn.disabled = false;
+    if (error) return saveErr(msg, error, 'simpan');
+    msg.textContent = ''; toast('Kos disimpan ke Menu ✅'); load();
+  });
+
+  // --- pelanggan ---
+  function renderCust() {
+    const q = $('cuSearch').value.trim().toLowerCase(), stat = {};
+    O.forEach(o => { if (o.status === 'Batal' || !o.customer_id) return; const s = stat[o.customer_id] || (stat[o.customer_id] = { n: 0, t: 0 }); s.n++; s.t += Number(o.total); });
+    const st = c => stat[c.id] || { n: 0, t: 0 };
+    const list = C.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone || '').includes(q)).sort((a, b) => st(b).t - st(a).t || a.name.localeCompare(b.name));
+    $('cuList').innerHTML = list.map(c => {
+      const s = st(c), wa = waLink(c.phone);
+      return `<tr><td class="wrap"><b>${esc(c.name)}</b>${c.phone ? `<br><small class="muted">${esc(c.phone)}</small>` : ''}${c.address ? `<br><small class="muted">${esc(c.address)}</small>` : ''}${c.note ? `<br><small class="muted">${esc(c.note)}</small>` : ''}</td>`
+        + `<td class="r num">${s.n}</td><td class="r num">${rm(s.t)}</td><td class="acts">${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WA</a> ` : ''}<button class="mini cedit" data-id="${esc(c.id)}">Ubah</button> <button class="del" data-t="customers" data-id="${esc(c.id)}">Padam</button></td></tr>`;
+    }).join('');
+    $('cuEmpty').hidden = list.length > 0;
+    $('custList').innerHTML = C.map(c => `<option value="${esc(c.name)}"></option>`).join('');
+  }
+  $('cuSearch').addEventListener('input', renderCust);
+  function resetCust() { editCust = null; $('custForm').reset(); $('custTitle').textContent = 'Tambah pelanggan'; $('custCancel').hidden = true; $('custMsg').textContent = ''; }
+  $('custCancel').addEventListener('click', resetCust);
+  $('custForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('custMsg'); msg.className = 'msg';
+    if (needSetup) return setupBad(msg);
+    const name = $('cuName').value.trim();
+    if (!name) { msg.className = 'msg bad'; msg.textContent = 'Isi nama pelanggan.'; return; }
+    const row = { name, phone: $('cuPhone').value.trim() || null, address: $('cuAddr').value.trim() || null, note: $('cuNote').value.trim() || null };
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    const { error } = await run(() => editCust ? sb.from('customers').update(row).eq('id', editCust) : sb.from('customers').insert(row));
+    if (btn) btn.disabled = false;
+    if (error) return saveErr(msg, error, 'simpan');
+    toast(editCust ? 'Pelanggan dikemas kini ✅' : 'Pelanggan ditambah 🙌'); resetCust(); load();
+  });
+
+  // --- klik: bayar, ubah produk, ubah pelanggan ---
+  document.addEventListener('click', async e => {
+    const pay = e.target.closest('.paybtn');
+    if (pay) {
+      const o = O.find(x => x.id === pay.dataset.id); if (!o) return;
+      pay.disabled = true;
+      const { error } = await run(() => sb.from('orders').update({ paid: !o.paid }).eq('id', o.id));
+      pay.disabled = false;
+      if (error) { if (!error.expired) toast(errText(error, 'kemas kini')); return; }
+      toast(o.paid ? 'Ditanda belum bayar.' : 'Ditanda dah bayar 💰'); load(); return;
+    }
+    const pe = e.target.closest('.pedit');
+    if (pe) {
+      const p = P.find(x => x.id === pe.dataset.id); if (!p) return;
+      editProd = p.id; $('pName').value = p.name; $('pUnit').value = p.unit || ''; $('pPrice').value = Number(p.price); $('pActive').checked = p.active;
+      $('prodTitle').textContent = 'Ubah produk'; $('prodCancel').hidden = false; $('pName').focus(); window.scrollTo(0, 0); return;
+    }
+    const ce = e.target.closest('.cedit');
+    if (ce) {
+      const c = C.find(x => x.id === ce.dataset.id); if (!c) return;
+      editCust = c.id; $('cuName').value = c.name; $('cuPhone').value = c.phone || ''; $('cuAddr').value = c.address || ''; $('cuNote').value = c.note || '';
+      $('custTitle').textContent = 'Ubah pelanggan'; $('custCancel').hidden = false; $('cuName').focus(); window.scrollTo(0, 0);
+    }
+  });
+
+  // Jualan: senarai produk ikut Menu, harga automatik
+  function fillSaleProd() {
+    const cur = $('sProd').value, names = prodNames(), list = names.length ? names : DEF_PROD;
+    $('sProd').innerHTML = opts(list, list.includes(cur) ? cur : list[0]);
+  }
+  $('sProd').addEventListener('change', () => { const pr = priceOf($('sProd').value); if (pr != null) $('sPrice').value = pr; });
+
+  function renderExtra(m) {
+    fillSaleProd(); refreshItemSelects();
+    renderOrders(m); renderCal(m); renderMenu(); renderStock(m); renderKos(); renderCust();
+    $('setupNote').hidden = !(needSetup && NEW_TABS.includes(curTab));
+  }
+  resetOrder();
+
   // Untuk pratonton reka bentuk sahaja (tiada sambungan data): ?pratonton=1, hanya di localhost
   if (/[?&]pratonton=1\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     window.__pratonton = () => {
@@ -936,6 +1495,16 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
         { id: 'b', sold_on: d(1), product: 'Sardin Roll Frozen', packs: 2, price_per_pack: 14, method: 'Ambil sendiri', note: 'contoh' },
         { id: 'c', sold_on: d(40), product: 'Karipap Frozen', packs: 10, price_per_pack: 12, method: 'COD', note: 'contoh' }
       ], [{ id: 'x', spent_on: d(2), category: 'Bahan mentah', amount: 35, note: 'contoh' }, { id: 'y', spent_on: d(45), category: 'Pembungkusan', amount: 20, note: 'contoh' }], $('month').value, y, mo);
+      $('oDue').value = t; $('stDate').value = t;
+      const f = n => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
+      P = [{ id: 'p1', name: 'Karipap Frozen', unit: '10 biji sepek (contoh)', price: 12, active: true, batch_packs: 20, cost_items: [{ name: 'Tepung', cost: 18 }, { name: 'Kentang & inti', cost: 40 }, { name: 'Plastik', cost: 6 }], cost_per_pack: 3.2 },
+           { id: 'p2', name: 'Sardin Roll Frozen', unit: '8 biji sepek (contoh)', price: 14, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
+      C = [{ id: 'c1', name: 'Kak Ros (contoh)', phone: '012-345 6789', address: 'Taman Contoh', note: null }, { id: 'c2', name: 'Abang Mat (contoh)', phone: '019-876 5432', address: null, note: 'suka pedas' }];
+      O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Kak Ros (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Karipap Frozen', packs: 3, price: 12 }], total: 36, note: null, sales_done: false },
+           { id: 'o2', customer_id: 'c2', customer_name: 'Abang Mat (contoh)', phone: '019-876 5432', due_on: f(2), method: 'Ambil sendiri', status: 'Baru', paid: false, items: [{ product: 'Karipap Frozen', packs: 2, price: 12 }, { product: 'Sardin Roll Frozen', packs: 1, price: 14 }], total: 38, note: 'ambil pukul 5 petang', sales_done: false },
+           { id: 'o3', customer_id: 'c1', customer_name: 'Kak Ros (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, items: [{ product: 'Sardin Roll Frozen', packs: 4, price: 14 }], total: 56, note: null, sales_done: false }];
+      M = [{ id: 'm1', product_id: 'p1', moved_on: t, qty: 20, reason: 'Buat', note: 'contoh' }, { id: 'm2', product_id: 'p2', moved_on: t, qty: 4, reason: 'Buat', note: 'contoh' }, { id: 'm3', product_id: 'p1', moved_on: t, qty: -1, reason: 'Rosak', note: null }];
+      renderExtra($('month').value);
       go(location.hash.slice(1));
     };
     window.__pratontonLogin = () => show('vLogin');
