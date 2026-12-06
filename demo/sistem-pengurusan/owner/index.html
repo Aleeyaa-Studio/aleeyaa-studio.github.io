@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-w8pOQ6CVSRZg312SqmDHIDNOKkwidr0G3ml64MKmn/s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-nYGREA0xwOlgS7kqoNSeRJpbaLUiS7Ep3a07KKNNCqE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -853,6 +853,19 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         <p class="muted" style="margin:-6px 0 14px;font-size:14px">PIN hanya berfungsi di peranti ini. Sistem akan terkunci sendiri selepas 5 minit tidak dibuka.</p>
         <button class="btn ghost" id="changePin">Tukar PIN</button>
       </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Backup data 💾</h3>
+        <p class="muted" style="margin:-6px 0 14px;font-size:14px">Simpan salinan semua data (jualan, belanja, produk, pelanggan, order, stok) dalam satu fail CSV. Buat seminggu sekali dan simpan di Google Drive atau Files.</p>
+        <button class="btn" id="bkMake">Sediakan backup</button>
+        <button class="btn" id="bkSave" hidden>Simpan fail backup</button>
+        <p class="msg" id="bkMsg" role="status"></p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <h3 style="font-size:17px">Pulihkan dari backup</h3>
+        <p class="muted" style="margin:-4px 0 14px;font-size:14px">Pilih fail backup CSV. Data yang dah ada tak akan diubah atau dipadam. Hanya data yang hilang akan dimasukkan semula.</p>
+        <label class="btn ghost" for="bkFile" style="cursor:pointer">Pilih fail backup</label>
+        <input id="bkFile" type="file" accept=".csv,text/csv" hidden>
+        <p class="msg" id="rsMsg" role="status"></p>
+      </div>
     </section>
   </main>
 </div>
@@ -1573,6 +1586,116 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   resetOrder();
 
   // Untuk pratonton reka bentuk sahaja (tiada sambungan data): ?pratonton=1, hanya di localhost
+  // ---------- backup & pulih (CSV) ----------
+  const BK_TABLES = ['products', 'customers', 'orders', 'sales', 'expenses', 'stock_moves'];
+  const BK_JSON = ['items', 'cost_items'];
+  const csvCell = v => {
+    if (v === null || v === undefined) return '';
+    const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.length > 1 || r[0] !== '');
+  }
+  let bkFile = null;
+  $('bkMake').addEventListener('click', async () => {
+    const msg = $('bkMsg');
+    if (DEMO) { toast('Ini demo sahaja. Data tak disimpan.'); return; }
+    msg.className = 'msg'; msg.textContent = 'Sedang kumpul data…'; $('bkMake').disabled = true;
+    try {
+      const all = {};
+      for (const tb of BK_TABLES) {
+        all[tb] = [];
+        for (let from = 0; ; from += 1000) {
+          const { data, error } = await run(() => sb.from(tb).select('*').order('id').range(from, from + 999));
+          if (error) throw error;
+          all[tb].push(...data);
+          if (data.length < 1000) break;
+        }
+      }
+      const cols = [];
+      for (const tb of BK_TABLES) for (const r of all[tb]) for (const k of Object.keys(r)) if (k !== 'created_by' && !cols.includes(k)) cols.push(k);
+      const lines = [['jadual', ...cols].join(',')];
+      let n = 0;
+      for (const tb of BK_TABLES) for (const r of all[tb]) { lines.push([tb, ...cols.map(k => csvCell(r[k]))].join(',')); n++; }
+      const name = `backup-aleeyaa-studio-${new Date().toLocaleDateString('en-CA')}.csv`;
+      bkFile = new File(['﻿' + lines.join('\r\n')], name, { type: 'text/csv' });
+      msg.className = 'msg ok';
+      msg.textContent = `Siap: ${n} baris data. Tekan "Simpan fail backup".`;
+      $('bkMake').hidden = true; $('bkSave').hidden = false;
+    } catch (err) {
+      if (!(err && err.expired)) { msg.className = 'msg bad'; msg.textContent = errText(err, 'sediakan backup'); }
+    } finally { $('bkMake').disabled = false; }
+  });
+  $('bkSave').addEventListener('click', async () => {
+    if (!bkFile) return;
+    const done = () => { $('bkSave').hidden = true; $('bkMake').hidden = false; $('bkMsg').className = 'msg ok'; $('bkMsg').textContent = `Fail ${bkFile.name} sedia. Simpan di Files atau Google Drive.`; };
+    if (navigator.canShare && navigator.canShare({ files: [bkFile] })) {
+      try { await navigator.share({ files: [bkFile], title: bkFile.name }); done(); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(bkFile); a.download = bkFile.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    done();
+  });
+  $('bkFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    const msg = $('rsMsg'); msg.className = 'msg';
+    if (!f) return;
+    if (DEMO) { toast('Ini demo sahaja. Data tak disimpan.'); return; }
+    if (f.size > 10 * 1024 * 1024) { msg.className = 'msg bad'; msg.textContent = 'Fail terlalu besar. Pastikan ini fail backup dari sistem ni.'; return; }
+    let rows;
+    try { rows = parseCsv((await f.text()).replace(/^﻿/, '')); } catch (err) { rows = []; }
+    const head = rows.shift() || [];
+    if (head[0] !== 'jadual' || !head.includes('id')) { msg.className = 'msg bad'; msg.textContent = 'Ini bukan fail backup dari sistem ni.'; return; }
+    const by = {}; BK_TABLES.forEach(tb => by[tb] = []);
+    let bad = 0;
+    for (const r of rows) {
+      const tb = r[0];
+      if (!BK_TABLES.includes(tb)) { bad++; continue; }
+      const o = {};
+      head.forEach((k, i) => {
+        if (i === 0 || k === 'created_by' || !/^[a-z_]+$/.test(k)) return;
+        const v = r[i] === undefined ? '' : r[i];
+        if (v === '') return;
+        if (BK_JSON.includes(k)) { try { o[k] = JSON.parse(v); } catch (x) { o[k] = v; } }
+        else if (v === 'true' || v === 'false') o[k] = v === 'true';
+        else o[k] = v;
+      });
+      if (o.id) by[tb].push(o); else bad++;
+    }
+    const total = BK_TABLES.reduce((s, tb) => s + by[tb].length, 0);
+    if (!total) { msg.className = 'msg bad'; msg.textContent = 'Tiada data dalam fail ni.'; return; }
+    if (!confirm(`Fail ni ada ${total} baris data.\n\nData yang dah ada tak akan diubah atau dipadam. Hanya data yang hilang akan dimasukkan semula.\n\nTeruskan?`)) return;
+    msg.textContent = 'Sedang pulihkan…';
+    let added = 0; const fail = [];
+    for (const tb of BK_TABLES) {
+      for (let i = 0; i < by[tb].length; i += 200) {
+        const part = by[tb].slice(i, i + 200);
+        const { data, error } = await run(() => sb.from(tb).upsert(part, { onConflict: 'id', ignoreDuplicates: true, defaultToNull: false }).select('id'));
+        if (error) { if (error.expired) return; fail.push(tb); break; }
+        added += data ? data.length : 0;
+      }
+    }
+    if (fail.length) { msg.className = 'msg bad'; msg.textContent = `${added} baris dipulihkan, tapi sebahagian gagal (${fail.join(', ')}). Cuba lagi atau hubungi Aleeyaa Studio.`; }
+    else { msg.className = 'msg ok'; msg.textContent = added ? `Siap! ${added} baris yang hilang dah dimasukkan semula.` : 'Semua data dalam fail ni memang dah ada. Tiada apa yang ditambah.'; }
+    if (bad) msg.textContent += ` (${bad} baris tak dikenali dilangkau.)`;
+    load();
+  });
+
   if (DEMO || (/[?&]pratonton=1\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
     window.__pratonton = () => {
       show('vApp'); greet(); $('who').textContent = 'contoh@emel';
