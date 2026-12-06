@@ -339,7 +339,9 @@
 
 
   /* ---------- tutup tempahan sementara: buang class="tutup" pada <html> untuk buka semula ---------- */
-  .tutup a[href*="wa.me"]{display:none!important}
+  .tutup a[href*="wa.me"]:not([data-borang]){display:none!important}
+  .pratonton{display:none;white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:rgba(0,0,0,.05);border-radius:10px;padding:12px;margin:0;width:100%;text-align:left}
+  .pratonton.on{display:block}
   .nota-tutup{display:none}
   .tutup .nota-tutup{display:inline-block;font-weight:600;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.7);border:1.5px dashed currentColor}
   /* ---------- borang tempahan (WhatsApp) ---------- */
@@ -740,6 +742,7 @@
     </details>
     <div class="bx-go">
       <button type="submit" class="btn btn-main">Hantar ke WhatsApp</button>
+      <pre class="pratonton" id="bx-pratonton" role="status"></pre>
       <a href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Nak borak terus je?</a>
     </div>
   </form>
@@ -816,6 +819,12 @@
     [['ada', 'Dah ada'], ['bila', 'Bila nak siap'], ['bajet', 'Bajet'], ['contoh', 'Contoh website'], ['nota', 'Nota']].forEach(function (k) {
       var v = nilai(k[0]); if (v) baris.push('*' + k[1] + ':* ' + v);
     });
+    if (document.documentElement.classList.contains('tutup')) {
+      var pv = document.getElementById('bx-pratonton');
+      pv.textContent = 'Tempahan ditutup sementara. Ini mesej yang akan dihantar ke WhatsApp:\n\n' + baris.join('\n');
+      pv.classList.add('on'); pv.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     var url = 'https://wa.me/60139307238?text=' + encodeURIComponent(baris.join('\n'));
     var w = window.open(url, '_blank');
     if (w) w.opener = null; else location.href = url;
