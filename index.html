@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" class="tutup">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -338,6 +338,10 @@
   .js .hero-art.reveal.in { transform: none; }
 
 
+  /* ---------- tutup tempahan sementara: buang class="tutup" pada <html> untuk buka semula ---------- */
+  .tutup a[href*="wa.me"]{display:none!important}
+  .nota-tutup{display:none}
+  .tutup .nota-tutup{display:inline-block;font-weight:600;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.7);border:1.5px dashed currentColor}
   /* ---------- borang tempahan (WhatsApp) ---------- */
   .bx { width: min(560px, 100% - 24px); max-height: min(92vh, 860px); max-height: min(92dvh, 860px); padding: 0; border: var(--bd); border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--cherry); overflow: hidden; }
   .bx[open] { display: flex; flex-direction: column; animation: bxIn .35s var(--pop); }
@@ -695,6 +699,7 @@
     <h2>Jom realisasikan <em>sama-sama!</em></h2>
     <p>Tak pasti pakej mana yang sesuai? Tak mengapa. Tanya dulu pun boleh. Saya bantu cadangkan ikut apa yang awak perlukan.</p>
     <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." data-borang target="_blank" rel="noopener">Jom borak di WhatsApp</a>
+    <p class="nota-tutup">Tempahan ditutup sementara. Buka semula tak lama lagi ✨</p>
   </div>
 </section>
 </main>
