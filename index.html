@@ -70,6 +70,9 @@
   .brand small { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); }
   .mark { width: 42px; height: 42px; display: grid; place-items: center; flex: none; font-family: var(--chunky); font-size: 20px; color: var(--cream); background: var(--cherry); border-radius: 50%; box-shadow: 0 0 0 3px var(--pink), 0 0 0 5px var(--cherry); transition: transform .5s var(--pop); }
   .brand:hover .mark { transform: rotate(-16deg) scale(1.08); }
+  .brand .logo { display: block; height: 62px; width: auto; transition: transform .5s var(--pop); }
+  .brand:hover .logo { transform: rotate(-3deg) scale(1.04); }
+  footer .brand .logo { height: 72px; }
   nav { display: flex; gap: 4px; margin-left: auto; }
   nav a { text-decoration: none; font-weight: 700; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; color: var(--cherry); transition: background-color .2s, transform .25s var(--pop); }
   nav a:hover { background: var(--cream); transform: rotate(-3deg); }
@@ -411,6 +414,8 @@
     .brand > span:last-child { font-size: 20px; gap: 4px; }
     .brand small { font-size: 18px; }
     .mark { width: 34px; height: 34px; font-size: 16px; }
+    .brand .logo { height: 44px; }
+    footer .brand .logo { height: 54px; }
     header .btn-sm { min-height: 40px; padding: 6px 14px; font-size: 14px; }
     .hero { padding: 48px 0 80px; background-size: 24px 24px; }
     .hero .tagline { font-size: 14px; margin-bottom: 26px; }
@@ -468,7 +473,7 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#utama" class="brand"><span class="mark">A</span><span>Aleeyaa<small>studio</small></span></a>
+    <a href="#utama" class="brand"><img class="logo" src="img/logo.png" alt="Aleeyaa Studio" width="640" height="282"></a>
     <nav>
       <a href="#kerja">Hasil Kerja</a>
       <a href="#pakej">Pakej</a>
@@ -697,7 +702,7 @@
 <footer>
   <span class="wordmark deco" aria-hidden="true">Aleeyaa</span>
   <div class="wrap foot">
-    <span class="brand"><span class="mark">A</span><span>Aleeyaa<small>studio</small></span></span>
+    <span class="brand"><img class="logo" src="img/logo-terang.png" alt="Aleeyaa Studio" width="640" height="282" loading="lazy"></span>
     <span>© 2026 Aleeyaa Studio. Dibuat dengan penuh rasa suka.</span>
   </div>
 </footer>
