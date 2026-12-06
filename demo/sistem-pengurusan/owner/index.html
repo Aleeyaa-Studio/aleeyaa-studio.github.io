@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="ms" data-theme="ceri">
+<html lang="ms" data-theme="gula">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Hh6vrM1wngyvRN9RuLL2VBaDXhYfcI+R2cRhqJ6tDUo=' 'sha256-w8pOQ6CVSRZg312SqmDHIDNOKkwidr0G3ml64MKmn/s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-w8pOQ6CVSRZg312SqmDHIDNOKkwidr0G3ml64MKmn/s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
-try { var t = localStorage.getItem('dfi-tema'); if (t && /^(pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <title>Owner · Aleeyaa Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#8E1B3A">
+<meta name="theme-color" content="#E0637A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Aleeyaa">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&family=Fredoka:wght@500;600;700&family=DM+Serif+Display&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&family=Fredoka:wght@500;600;700&family=DM+Serif+Display&family=Nunito:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap">
 <style>
 /* Halaman owner Aleeyaa Studio (kedai digital): menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
 :root{--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--disp:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--r:22px;--side-w:272px;--shadow:0 14px 34px -20px rgba(60,20,40,.35);--green:#23855A;--red:#C0362C;--amber:#B86E00}
@@ -422,6 +422,55 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
   .cday .cnt{display:inline-block;font-size:10.5px;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:0 6px;line-height:16px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* ================= Tema Gula-gula (lalai Aleeyaa Studio): krim, tepi beralun, jalur gula-gula ================= */
+html[data-theme=gula]{--bg:#FFF7EA;--paper:#FFFDF8;--line:#F2DDCF;--ink:#3B2A2C;--mute:#8A6E6A;--accent:#E0637A;--accent-h:#C94E66;--accent-2:#F3A8B4;--soft:#FFE6E9;--g1:#FFE6E9;--g2:#FCEBC0;--g3:#E9E3F5;--t1:#FFE6E9;--t2:#FCEBC0;--t3:#E9E3F5;--t4:#DDF1E6;--side:#FFFDF8;--side-2:#FFFDF8;--side-ink:#3B2A2C;--side-mute:#9C7F7A;--side-act:#FFFFFF;--side-hover:#FFF1EC;--bar:#E0637A;--title:#A50A16;--in-bg:#FFF7EF;--title-f:"Fraunces",Georgia,serif;--pink:#F6B5BE;--lilac:#D9D0EC;--mustard:#EDBE4F;color-scheme:light}
+html[data-theme=gula] body{background:var(--bg)}
+html[data-theme=gula] .content-head h1,html[data-theme=gula] .card h3,html[data-theme=gula] .form-head h3,html[data-theme=gula] .hello h2,html[data-theme=gula] .side-head b,html[data-theme=gula] .mtop b{font-weight:700;letter-spacing:-.01em}
+html[data-theme=gula] .card{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 26px -22px rgba(120,60,50,.45)}
+html[data-theme=gula] .f{color:var(--ink);opacity:.75}
+html[data-theme=gula] .btn{border-radius:12px;text-transform:uppercase;letter-spacing:.08em;font-size:13px;box-shadow:0 8px 18px -12px var(--accent)}
+html[data-theme=gula] .btn.ghost{text-transform:none;letter-spacing:0;font-size:14px}
+html[data-theme=gula] .notice{background:#FDF1D3;border-color:#F0D58E;color:#6E4E00}
+html[data-theme=gula] .demo-note{background:var(--soft);border-color:var(--pink);color:var(--title)}
+/* menu tepi: kepala merah jambu dengan tepi beralun */
+html[data-theme=gula] .side{background:var(--paper);border:1.5px solid var(--line)}
+html[data-theme=gula] .side-head{position:relative;margin-bottom:26px;border-radius:27px 27px 0 0}
+html[data-theme=gula] .side-head::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 12px 0,var(--bar) 11.5px,transparent 12px) 0 0/24px 14px repeat-x}
+html[data-theme=gula] .side-head small{color:#FFE9EC}
+html[data-theme=gula] .nav svg.i{background:var(--soft);color:var(--accent-h)}
+html[data-theme=gula] .nav:nth-of-type(5n+2) svg.i{background:#FCEBC0;color:#9A6A00}
+html[data-theme=gula] .nav:nth-of-type(5n+3) svg.i{background:#DDF1E6;color:#2F7D57}
+html[data-theme=gula] .nav:nth-of-type(5n+4) svg.i{background:#E9E3F5;color:#6A55A8}
+html[data-theme=gula] .nav:nth-of-type(5n+5) svg.i{background:#FFE6E9;color:#C94E66}
+html[data-theme=gula] .nav:hover{background:var(--side-hover)}
+html[data-theme=gula] .nav[aria-current=page]{background:var(--bar);color:#fff}
+html[data-theme=gula] .nav[aria-current=page] svg.i{background:#fff;color:var(--bar)}
+html[data-theme=gula] .grp{color:var(--side-mute)}
+/* kad salam: ungu lembut dengan tepi bawah beralun */
+html[data-theme=gula] .hello{background:var(--lilac);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:none;margin-bottom:30px;overflow:visible}
+html[data-theme=gula] .hello::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 12px 0,var(--lilac) 11.5px,transparent 12px) 0 0/24px 14px repeat-x}
+html[data-theme=gula] .hello h2{color:var(--title)}
+html[data-theme=gula] .hello .chip{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+/* KPI: kad pastel penuh, tanpa garis */
+html[data-theme=gula] .kpi,html[data-theme=gula] .kpi:nth-child(n){border:0;box-shadow:none}
+html[data-theme=gula] .kpi:nth-child(1){background:#FFE6E9}html[data-theme=gula] .kpi:nth-child(2){background:#FCEBC0}html[data-theme=gula] .kpi:nth-child(3){background:#E9E3F5}html[data-theme=gula] .kpi:nth-child(4){background:#DDF1E6}
+html[data-theme=gula] .kpi .ico,html[data-theme=gula] .kpi:nth-child(n) .ico{background:rgba(255,255,255,.75)}
+html[data-theme=gula] .qa,html[data-theme=gula] .qa:nth-child(n){background:var(--paper)}
+/* jalur gula-gula di bawah bar atas (telefon) */
+@media (max-width:860px){
+  html[data-theme=gula] .mtop{box-shadow:none}
+  html[data-theme=gula] .mtop::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:repeating-linear-gradient(-45deg,var(--bar) 0 8px,var(--bg) 8px 16px)}
+  html[data-theme=gula] .side-head{border-radius:0 23px 0 0}
+}
+/* skrin log masuk & PIN */
+html[data-theme=gula] .solo{--rose:#A50A16;--cherry:#E0637A;--blush:#FFF1EC;background:var(--bg)}
+html[data-theme=gula] .solo::before{content:"";position:absolute;inset:0;border:16px solid transparent;border-image:repeating-linear-gradient(-45deg,#F6B5BE 0 12px,#FFF7EA 12px 24px) 16;pointer-events:none}
+html[data-theme=gula] .brand-name{font-family:"Fraunces",Georgia,serif}
+html[data-theme=gula] .brand-tag{background:var(--lilac);border-color:var(--lilac);color:var(--ink)}
+html[data-theme=gula] .solo .pin-card,html[data-theme=gula] .solo .login-card,html[data-theme=gula] .forgot{background:var(--paper);border-color:var(--line)}
+html[data-theme=gula] .pin-card .key{background:#FFF1EC;border-color:#F6D9D2;color:var(--ink)}
+html[data-theme=gula] .pin-card .key:hover{background:var(--soft)}
+html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 </style>
 </head>
 <body>
@@ -791,6 +840,7 @@ html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(
         <h3>Pilih vibe warna 🎨</h3>
         <p class="muted" style="margin:-6px 0 16px;font-size:14px">Tema disimpan dalam peranti ini sahaja.</p>
         <div class="themes" id="themes">
+          <button class="th" data-t="gula"><span class="sw"><i style="background:#FFF7EA"></i><i style="background:#E0637A"></i><i style="background:#D9D0EC"></i><i style="background:#EDBE4F"></i></span><b>Gula-gula</b><small>Krim, pink &amp; ungu</small></button>
           <button class="th" data-t="pastel"><span class="sw"><i style="background:#DDEBFA"></i><i style="background:#3E78C4"></i><i style="background:#8DB8EC"></i><i style="background:#FFFFFF"></i></span><b>Biru Pastel</b><small>Jalur biru & hati putih</small></button>
           <button class="th" data-t="ceri"><span class="sw"><i style="background:#FFD3E4"></i><i style="background:#C92A63"></i><i style="background:#F06595"></i><i style="background:#FFE6D1"></i></span><b>Ceri</b><small>Merah jambu ceria</small></button>
           <button class="th" data-t="pandan"><span class="sw"><i style="background:#CFF3C4"></i><i style="background:#237A35"></i><i style="background:#51CF66"></i><i style="background:#FFF1BF"></i></span><b>Pandan</b><small>Hijau segar</small></button>
