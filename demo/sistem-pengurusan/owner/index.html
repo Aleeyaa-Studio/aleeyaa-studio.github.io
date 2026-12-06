@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-nYGREA0xwOlgS7kqoNSeRJpbaLUiS7Ep3a07KKNNCqE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-UOxeQ8WCf1YMI5L3YgXX0Ii4JrwQRx/1H5YaQ+u+1J4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -1187,11 +1187,11 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     $('kPacks').textContent = mSales.reduce((a, r) => a + r.packs, 0) + ' unit terjual';
     $('kExp').textContent = rm(tE);
     $('kProfit').textContent = rm(tP); $('kProfit').className = 'num ' + (tP >= 0 ? 'pos' : 'neg');
-    $('recent').innerHTML = mSales.slice(0, 5).map(r => `<tr><td>${fmtD(r.sold_on)}</td><td>${esc(r.product)}</td><td class="r num">${r.packs}</td><td class="r num">${rm(r.total)}</td></tr>`).join('');
+    $('recent').innerHTML = mSales.slice(0, 5).map(r => `<tr><td>${fmtD(r.sold_on)}</td><td>${esc(r.product)}</td><td class="r num">${Number(r.packs)}</td><td class="r num">${rm(r.total)}</td></tr>`).join('');
     $('recentEmpty').hidden = mSales.length > 0;
 
     // jualan & belanja
-    $('saleList').innerHTML = mSales.map(r => `<tr><td>${fmtD(r.sold_on)}</td><td>${esc(r.product)}${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ''}</td><td class="r num">${r.packs}</td><td class="r num">${rm(r.total)}</td><td><button class="del" data-t="sales" data-id="${esc(r.id)}">Padam</button></td></tr>`).join('');
+    $('saleList').innerHTML = mSales.map(r => `<tr><td>${fmtD(r.sold_on)}</td><td>${esc(r.product)}${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ''}</td><td class="r num">${Number(r.packs)}</td><td class="r num">${rm(r.total)}</td><td><button class="del" data-t="sales" data-id="${esc(r.id)}">Padam</button></td></tr>`).join('');
     $('saleEmpty').hidden = mSales.length > 0;
     $('expList').innerHTML = mExps.map(r => `<tr><td>${fmtD(r.spent_on)}</td><td><span class="tag">${esc(CATL[r.category] || r.category)}</span>${r.note ? `<br><small class="muted">${esc(r.note)}</small>` : ''}</td><td class="r num">${rm(r.amount)}</td><td><button class="del" data-t="expenses" data-id="${esc(r.id)}">Padam</button></td></tr>`).join('');
     $('expEmpty').hidden = mExps.length > 0;
@@ -1265,7 +1265,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   function itemRow(prod, packs, price) {
     const d = document.createElement('div'); d.className = 'irow';
     const names = prodNames(), p = prod || names[0] || '', pr = price ?? priceOf(p);
-    d.innerHTML = `<select class="in iprod" aria-label="Produk">${opts(!p || names.includes(p) ? names : [p, ...names], p)}</select><input class="in num iqty" type="number" min="1" max="1000" step="1" inputmode="numeric" value="${packs || 1}" aria-label="Bilangan unit"><input class="in num iprice" type="number" min="0" max="10000" step="0.01" inputmode="decimal" value="${pr ?? ''}" placeholder="RM" aria-label="Harga seunit (RM)"><button type="button" class="ix" aria-label="Buang item">×</button>`;
+    d.innerHTML = `<select class="in iprod" aria-label="Produk">${opts(!p || names.includes(p) ? names : [p, ...names], p)}</select><input class="in num iqty" type="number" min="1" max="1000" step="1" inputmode="numeric" value="${esc(packs || 1)}" aria-label="Bilangan unit"><input class="in num iprice" type="number" min="0" max="10000" step="0.01" inputmode="decimal" value="${esc(pr ?? '')}" placeholder="RM" aria-label="Harga seunit (RM)"><button type="button" class="ix" aria-label="Buang item">×</button>`;
     return d;
   }
   function ordTotal() {
@@ -1429,7 +1429,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     $('stProd').innerHTML = act.map(p => `<option value="${esc(p.id)}"${p.id === cur ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
     const nm = id => (P.find(p => p.id === id) || {}).name || '–';
     const mm = M.filter(x => x.moved_on.startsWith(m));
-    $('stkList').innerHTML = mm.map(x => `<tr><td>${fmtD(x.moved_on)}</td><td class="wrap">${esc(nm(x.product_id))}${x.note ? `<br><small class="muted">${esc(x.note)}</small>` : ''}</td><td><span class="tag">${esc(x.reason)}</span></td><td class="r num ${x.qty >= 0 ? 'pos' : 'neg'}">${x.qty > 0 ? '+' : ''}${x.qty}</td><td><button class="del" data-t="stock_moves" data-id="${esc(x.id)}">Padam</button></td></tr>`).join('');
+    $('stkList').innerHTML = mm.map(x => `<tr><td>${fmtD(x.moved_on)}</td><td class="wrap">${esc(nm(x.product_id))}${x.note ? `<br><small class="muted">${esc(x.note)}</small>` : ''}</td><td><span class="tag">${esc(x.reason)}</span></td><td class="r num ${x.qty >= 0 ? 'pos' : 'neg'}">${x.qty > 0 ? '+' : ''}${Number(x.qty)}</td><td><button class="del" data-t="stock_moves" data-id="${esc(x.id)}">Padam</button></td></tr>`).join('');
     $('stkEmpty').hidden = mm.length > 0;
   }
   $('stkForm').addEventListener('submit', async e => {
@@ -1452,7 +1452,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   // --- kira kos ---
   function costRow(name, cost) {
     const d = document.createElement('div'); d.className = 'irow cost';
-    d.innerHTML = `<input class="in iname" maxlength="40" placeholder="cth. lesen font" value="${esc(name || '')}" aria-label="Kos"><input class="in num icost" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="RM" value="${cost ?? ''}" aria-label="Kos (RM)"><button type="button" class="ix" aria-label="Buang bahan">×</button>`;
+    d.innerHTML = `<input class="in iname" maxlength="40" placeholder="cth. lesen font" value="${esc(name || '')}" aria-label="Kos"><input class="in num icost" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="RM" value="${esc(cost ?? '')}" aria-label="Kos (RM)"><button type="button" class="ix" aria-label="Buang bahan">×</button>`;
     return d;
   }
   function loadKos() {
