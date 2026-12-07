@@ -188,7 +188,7 @@ $('tf').addEventListener('submit',async e=>{
 });
 
 /* ---------- mula ---------- */
-function drawFoot(){const w=String(S.wa||'').replace(/\D/g,'');$('fWa').hidden=!w;if(w)$('fWa').href='https://wa.me/'+w}
+function drawFoot(){}
 async function boot(){
   await window.WS.init();
   const d=await api.load();P=d.P;S=d.S;drawShop();drawCart();drawFoot();
