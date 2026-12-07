@@ -179,6 +179,7 @@ function oCard(o){return `<div class="card od" data-id="${esc(o.id)}">
   ${o.proof?`<div><span class="tag ok">Ada resit bayaran</span> ${o.proof!=='demo'?`<button type="button" class="ghost sm" data-file="${esc(o.proof)}" data-bucket="bukti">Buka resit</button>`:''}</div>`:''}
   ${(o.items||[]).some(i=>i.f==='hard')?`<div class="trk"><label class="lb">No tracking pos<input data-trk maxlength="60" placeholder="Cth: J&amp;T 630123456789" value="${esc(o.tracking||'')}"></label><button type="button" class="sm" data-trks>Simpan tracking</button></div>`:''}
   <div class="row"><a class="btn sm wa" href="${esc(waMsg(o))}" target="_blank" rel="noopener">💬 WhatsApp pelanggan</a></div>
+  ${(o.items||[]).some(i=>i.f==='pdf')?`<div class="spdf"><b>📩 Hantar PDF kepada pelanggan</b><small>Pautan muat turun sah selama 7 hari.</small><div class="row" style="justify-content:flex-start"><button type="button" class="sm" data-spdf="wa">💬 Hantar melalui WhatsApp</button>${o.email?`<button type="button" class="sm ghost" data-spdf="mail">✉️ Hantar melalui e-mel</button>`:''}</div></div>`:''}
   <div class="row"><b class="num">Jumlah ${rm(o.total)}</b><span class="row"><select data-st aria-label="Status order" style="width:auto">${['Baru','Dibayar','Dihantar','Batal'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select><button class="ghost sm" data-del>Padam</button></span></div></div>`}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function waMsg(o){
@@ -189,6 +190,14 @@ function waMsg(o){
     Batal:`${hai}\nOrder anda telah dibatalkan. Hubungi kami jika ada sebarang pertanyaan.`};
   return waLink(o.tel)+'?text='+encodeURIComponent(m[o.status]||hai);
 }
+async function pdfLinks(o){
+  const l=(o.items||[]).filter(i=>i.f==='pdf');
+  return Promise.all(l.map(async i=>{let u='';
+    if(DEMO)u='https://contoh.link/'+encodeURIComponent(i.name)+'.pdf';
+    else if(i.file){const {data}=await window.WS.sb.storage.from('pdf').createSignedUrl(i.file,7*24*3600,{download:true});u=data?data.signedUrl:''}
+    return {n:`${i.name} (${i.vn})`,u}}));
+}
+function pdfMsg(o,l){return `Hai ${o.nama}, terima kasih atas pembelian anda (order ${o.code}, Worksheet Studio).\n\nBerikut pautan muat turun fail PDF anda:\n\n${l.map((x,k)=>`${k+1}. ${x.n}\n${x.u}`).join('\n\n')}\n\nPautan sah selama 7 hari. Sila muat turun dan simpan fail anda.\nTerima kasih!`}
 function drawOrders(){
   const q=oQ.toLowerCase(),l=O.filter(o=>(oFil==='Semua'||o.status===oFil)&&(!q||[o.code,o.nama,o.tel].join(' ').toLowerCase().includes(q)));
   $('oList').innerHTML=l.length?l.map(oCard).join(''):'<p class="empty">Tiada order yang sepadan.</p>';
@@ -242,6 +251,14 @@ document.addEventListener('click',async e=>{
   const od=e.target.closest('.od');
   if(od&&e.target.matches('[data-trks]')){const v=od.querySelector('[data-trk]').value.trim(),o=O.find(x=>x.id===od.dataset.id);e.target.disabled=true;
     try{await api.setTracking(od.dataset.id,v,v&&o&&o.status!=='Batal'?'Dihantar':o.status);toast(v?'Tracking disimpan, status ditukar ke Dihantar ✓':'Tracking dikosongkan')}catch(x){toast('Tak dapat simpan. Cuba lagi.')}await refresh();return}
+  const sp=e.target.closest('[data-spdf]');
+  if(od&&sp){const o=O.find(x=>x.id===od.dataset.id),wa=sp.dataset.spdf==='wa',w=wa?window.open('','_blank'):null;sp.disabled=true;
+    try{const l=await pdfLinks(o);if(l.some(x=>!x.u)){if(w)w.close();toast('Ada produk belum dimuat naik fail PDF. Semak di Produk.');sp.disabled=false;return}
+      const m=pdfMsg(o,l);
+      if(wa){w.location=waLink(o.tel)+'?text='+encodeURIComponent(m)}
+      else location.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('Fail PDF anda · order '+o.code)+'&body='+encodeURIComponent(m);
+      toast('Mesej siap ditaip. Tekan Hantar ✓')}catch(x){if(w)w.close();toast('Tak dapat jana pautan. Cuba lagi.')}
+    sp.disabled=false;return}
   if(od&&e.target.matches('[data-del]')&&sure(e.target)){try{await api.delOrder(od.dataset.id)}catch(x){}await refresh();return}
   if(e.target.matches('[data-edel]')&&sure(e.target)){try{await api.delExpense(e.target.closest('.li').dataset.id)}catch(x){}await refresh();return}
   const ai=e.target.closest('.ai'),p=ai&&P.find(x=>x.id===ai.dataset.id);
