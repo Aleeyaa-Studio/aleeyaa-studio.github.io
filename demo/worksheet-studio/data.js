@@ -65,7 +65,7 @@ const api=DEMO?{
 /* ----- log masuk pemilik ----- */
 const auth={
   session:async()=>{if(DEMO)return{email:'demo@contoh.my'};const{data}=await sb.auth.getSession();return data.session?{email:data.session.user.email}:null},
-  send:async email=>{const{error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error&&!(error.status>=400&&error.status<500))throw error},
+  send:async email=>{const{error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});if(error&&!(error.status>=400&&error.status<500))throw error},
   verify:async(email,token)=>{ok(await sb.auth.verifyOtp({email,token,type:'email'}))},
   out:async()=>{if(!DEMO)await sb.auth.signOut()},
   owner:async()=>{if(DEMO)return isOwner=true;const{data}=await sb.auth.getSession();return isOwner=!!data.session&&(await sb.rpc('is_owner')).data===true}
