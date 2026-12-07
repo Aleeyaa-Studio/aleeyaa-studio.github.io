@@ -6,6 +6,7 @@ const MON=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','Septem
 const CATS=['Cetakan & jilid','Kertas & alat tulis','Pos & bungkusan','Iklan','Lain-lain'];
 const SV=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC={
+bak:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/>',
 dash:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
 order:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h6"/>',
 kal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -15,20 +16,15 @@ kira:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M
 prod:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
 cust:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4 0 4 1.2 4.5 4"/>',
 lap:'<path d="M4 20V4M4 20h16"/><path d="M8 20v-6M13 20V9M18 20v-9"/>',
-tema:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
 tet:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'};
-const MENU=[['Utama',[['dash','Dashboard','t2'],['order','Order','t1'],['kal','Kalendar','t3']]],['Kewangan',[['jual','Jualan','t4'],['bel','Belanja','t2'],['kira','Kira Kos','t2']]],['Kedai',[['prod','Produk','t1']]],['Analisis',[['cust','Pelanggan','t4'],['lap','Laporan','t2']]],['Tetapan',[['tema','Tema','t2'],['tet','Bayaran & WhatsApp','t1']]]];
+const MENU=[['Utama',[['dash','Dashboard','t2'],['order','Order','t1'],['kal','Kalendar','t3']]],['Kewangan',[['jual','Jualan','t4'],['bel','Belanja','t2'],['kira','Kira Kos','t2']]],['Kedai',[['prod','Produk','t1']]],['Analisis',[['cust','Pelanggan','t4'],['lap','Laporan','t2']]],['Tetapan',[['tet','Bayaran & WhatsApp','t1'],['bak','Backup data','t3']]]];
 const TITLE={};MENU.forEach(g=>g[1].forEach(i=>TITLE[i[0]]=i[1]));
-const TH={
-pink:{n:'Pink & kuning pastel',sw:['#FFB6D2','#FCF9A0','#FFFFFF'],v:{'--pink':'#FFB6D2','--pinkD':'#C2457A','--soft':'#FFE1EC','--yel':'#FCF9A0','--yelS':'#FEFCD6','--onP':'#4A1F33','--bg':'#FFFEF6'}},
-kuning:{n:'Kuning ceria',sw:['#FFC72C','#F0407F','#FFFFFF'],v:{'--pink':'#FFC72C','--pinkD':'#A87200','--soft':'#FFF4CC','--yel':'#F0407F','--yelS':'#FFE3EE','--onP':'#3F2C00','--bg':'#FFFDF4'}},
-lembut:{n:'Pink lembut',sw:['#E57A9F','#F2D36B','#FFFFFF'],v:{'--pink':'#E57A9F','--pinkD':'#B8456E','--soft':'#FCE8EF','--yel':'#F2D36B','--yelS':'#FBF3D3','--onP':'#fff','--bg':'#FFFAFB'}}};
 
 /* ---------- keadaan & pembantu ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const ym=d=>ymd(d).slice(0,7);
-let P=[],S={},O=[],E=[],page='dash',M=ym(new Date()),ed=null,oFil='Semua',oQ='',cQ='',calSel=null,qrNew=null,theme='pink';
+let P=[],S={},O=[],E=[],page='dash',M=ym(new Date()),ed=null,oFil='Semua',oQ='',cQ='',calSel=null,qrNew=null;
 const paid=o=>o.status==='Dibayar'||o.status==='Dihantar';
 const sales=m=>O.filter(o=>paid(o)&&ym(o.created_at)===m);
 const exps=m=>E.filter(e=>(e.date||'').slice(0,7)===m);
@@ -118,7 +114,12 @@ lap(){
   <div class="card"><h2>Belanja 6 bulan</h2><div class="bars">${ms.map((m,i)=>bar(monthName(m).slice(0,3)+' '+m.slice(2,4),ev[i],mx,'y')).join('')}</div></div>
   <div class="card"><h2>Terlaris bulan ini</h2><div class="bars">${it.length?it.map(([n,q])=>bar(n,q,imx,'q')).join(''):'<p class="empty">Belum ada jualan dalam bulan ini.</p>'}</div></div>`},
 
-tema(){return `<div class="card"><h2>Pilih tema</h2><div class="themes">${Object.entries(TH).map(([k,t])=>`<button class="th ${k===theme?'on':''}" data-th="${k}"><b>${t.n}</b><span class="sw">${t.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`).join('')}</div><p class="ds" style="margin-top:12px">Tema ini hanya untuk halaman admin pada peranti ini.</p></div>`},
+
+bak(){const n=(a,l)=>`<span>${a.length} ${l}</span>`;return `<div class="card form" style="max-width:620px"><h2>Backup data (CSV)</h2>
+  <p class="ds" style="margin:0">Muat turun semua data kedai sebagai fail CSV. Boleh dibuka dalam Excel atau Google Sheets. Simpan di tempat selamat, contohnya sebulan sekali.</p>
+  <button type="button" data-csv="all">⬇ Muat turun semua (1 fail CSV)</button>
+  <h3 style="margin:10px 0 0;font-size:16px">Atau satu-satu</h3>
+  <div class="chips"><button type="button" data-csv="order">Order (${O.length})</button><button type="button" data-csv="prod">Produk (${P.length})</button><button type="button" data-csv="bel">Belanja (${E.length})</button><button type="button" data-csv="cust">Pelanggan (${custList('').length})</button></div></div>`},
 
 tet(){return `<form class="card form" id="sf" style="max-width:620px"><h2>Bayaran &amp; WhatsApp</h2>
   <div class="row" style="justify-content:flex-start"><div class="thumb" id="sQrV" style="aspect-ratio:1"></div><label class="lb">Gambar QR bayaran (DuitNow)<input type="file" id="sQr" accept="image/*"></label></div>
@@ -132,6 +133,25 @@ tet(){return `<form class="card form" id="sf" style="max-width:620px"><h2>Bayara
 function kmargin(v,f){const pr=num(v[f]),c=num(v['c'+f]);if(c==null)return 'Harga '+rm(pr);const u=pr-c;return `Untung ${rm(u)} seunit (${pr?Math.round(u/pr*100):0}%)`}
 
 /* ---------- kerja selepas paparan ---------- */
+/* ---------- backup CSV ---------- */
+const csvCell=v=>{v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d+(\.\d+)?$/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csvRows=r=>r.map(x=>x.map(csvCell).join(',')).join('\r\n');
+const itemTxt=o=>(o.items||[]).map(i=>`${i.name} / ${i.vn||''} / ${FMT[i.f]||''} x${+i.q||0}`).join(' | ');
+const CSV={
+  order:{n:'Order',r:()=>[['Kod','Tarikh','Nama','Telefon','Emel','Alamat','Item','Caj pos (RM)','Jumlah (RM)','Status','No tracking','Resit']].concat(O.map(o=>[o.code,ymd(o.created_at),o.nama,o.tel,o.email||'',o.alamat||'',itemTxt(o),o.pos||0,o.total,o.status,o.tracking||'',o.proof?'Ada':'Tiada']))},
+  prod:{n:'Produk',r:()=>[['Produk','Penerangan','Aktif','Caj pos (RM)','Variasi','Harga PDF (RM)','Harga hardcopy (RM)','Kos PDF (RM)','Kos hardcopy (RM)']].concat(P.flatMap(p=>(p.vars&&p.vars.length?p.vars:[{}]).map(v=>[p.name,p.desc||'',p.on?'Ya':'Tidak',p.pos||0,v.n||'',v.pdf??'',v.hard??'',v.cpdf??'',v.chard??'']))) },
+  bel:{n:'Belanja',r:()=>[['Tarikh','Butiran','Kategori','Jumlah (RM)']].concat(E.map(e=>[e.date,e.title,e.cat||'',e.amount]))},
+  cust:{n:'Pelanggan',r:()=>[['Nama','Telefon','Emel','Bilangan order','Jumlah dibayar (RM)','Order terakhir']].concat(custList('').map(c=>[c.nama,c.tel,c.email,c.n,c.sum,ymd(c.last)]))}
+};
+function dlCsv(k){
+  const keys=k==='all'?['order','prod','bel','cust']:[k];
+  const txt=keys.map(x=>(k==='all'?'## '+CSV[x].n.toUpperCase()+'\r\n':'')+csvRows(CSV[x].r())).join('\r\n\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));
+  a.download='worksheet-studio-'+(k==='all'?'backup':CSV[k].n.toLowerCase())+'-'+ymd(new Date())+'.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('Fail CSV dimuat turun ✓');
+}
+
 const HOOK={
 order(){drawOrders()},
 kal(){drawDay()},
@@ -177,9 +197,12 @@ function drawDay(){
   if(!calSel)return;const d=M+'-'+pad(calSel),l=O.filter(o=>ymd(o.created_at)===d);
   $('kTit').textContent=fmtD(d+'T12:00:00');$('kList').innerHTML=l.length?l.map(oLine).join(''):'<p class="empty">Tiada order pada hari ini.</p>';
 }
-function drawCust(){
+function custList(q){
   const m={};O.filter(o=>o.status!=='Batal').forEach(o=>{const k=normTel(o.tel),c=m[k]||(m[k]={nama:o.nama,tel:o.tel,email:'',n:0,sum:0,last:o.created_at});c.n++;if(paid(o))c.sum+=+o.total||0;if(o.created_at>=c.last){c.last=o.created_at;c.nama=o.nama}if(o.email)c.email=o.email});
-  const q=cQ.toLowerCase(),l=Object.values(m).filter(c=>!q||(c.nama+' '+c.tel).toLowerCase().includes(q)).sort((a,b)=>b.last.localeCompare(a.last));
+  q=(q||'').toLowerCase();return Object.values(m).filter(c=>!q||(c.nama+' '+c.tel).toLowerCase().includes(q)).sort((a,b)=>b.last.localeCompare(a.last))
+}
+function drawCust(){
+  const l=custList(cQ);
   $('cList').innerHTML=l.length?l.map(c=>`<div class="li"><div><b>${esc(c.nama)}</b><small><a href="${esc(waLink(c.tel))}" target="_blank" rel="noopener">${esc(c.tel)}</a>${c.email?' · '+esc(c.email):''}</small><small>${c.n} order · terakhir ${fmtD(c.last)}</small></div><b class="num">${rm(c.sum)}</b></div>`).join(''):'<p class="empty">Belum ada pelanggan.</p>';
 }
 
@@ -215,7 +238,7 @@ document.addEventListener('click',async e=>{
     if(data&&w)w.location=data.signedUrl;else if(w)w.close();return}
   const c=e.target.closest('#oChips button');if(c){oFil=c.dataset.f;document.querySelectorAll('#oChips button').forEach(b=>b.classList.toggle('on',b===c));drawOrders();return}
   const d=e.target.closest('.cal button');if(d){calSel=+d.dataset.d;document.querySelectorAll('.cal button').forEach(b=>b.classList.toggle('on',b===d));drawDay();return}
-  const th=e.target.closest('[data-th]');if(th){applyTheme(th.dataset.th);render();return}
+  const cv=e.target.closest('[data-csv]');if(cv){dlCsv(cv.dataset.csv);return}
   const od=e.target.closest('.od');
   if(od&&e.target.matches('[data-trks]')){const v=od.querySelector('[data-trk]').value.trim(),o=O.find(x=>x.id===od.dataset.id);e.target.disabled=true;
     try{await api.setTracking(od.dataset.id,v,v&&o&&o.status!=='Batal'?'Dihantar':o.status);toast(v?'Tracking disimpan, status ditukar ke Dihantar ✓':'Tracking dikosongkan')}catch(x){toast('Tak dapat simpan. Cuba lagi.')}await refresh();return}
@@ -262,9 +285,6 @@ document.addEventListener('submit',async e=>{
   }
 });
 
-/* ---------- tema ---------- */
-function applyTheme(k){if(!TH[k])k='pink';theme=k;const r=document.documentElement.style;Object.entries(TH[k].v).forEach(([a,b])=>r.setProperty(a,b));try{localStorage.setItem('ws-theme',k)}catch(e){}}
-try{applyTheme(localStorage.getItem('ws-theme')||'pink')}catch(e){applyTheme('pink')}
 
 /* ---------- log masuk & kunci ---------- */
 $('menu').innerHTML=MENU.map(([g,items])=>`<div class="gl">${g}</div>`+items.map(([id,l,c])=>`<button class="mi" data-p="${id}"><span class="ti ${c}">${SV(IC[id])}</span>${l}</button>`).join('')).join('');

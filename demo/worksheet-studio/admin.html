@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Worksheet Studio</title>
-<meta name="theme-color" content="#F0407F">
+<meta name="theme-color" content="#FFB6D2">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 /* VOICE: sistem bisnes kecil yang mesra, tenang dan senang dibaca di telefon
    IDEA: khemah kedai berkain belang; menu sisi seperti rak, kad dashboard berbucu lengkung
    PICTURE: awning pink berlekuk di atas menu sisi, kad ucapan kuning berlekuk di dashboard
-   COLOUR and TYPE: pink, kuning, putih krim; tema boleh tukar; Fredoka + Nunito
+   COLOUR and TYPE: pink, kuning, putih krim; Fredoka + Nunito
    LAYOUT: menu sisi (laci di telefon, tetap di skrin lebar), bar atas dengan pilihan bulan, kandungan satu lajur */
 :root{--pink:#FFB6D2;--pinkD:#C2457A;--soft:#FFE1EC;--yel:#FCF9A0;--yelS:#FEFCD6;--onP:#4A1F33;--bg:#FFFEF6;--card:#fff;--ink:#4A1F33;--mute:#8A6573;--line:#FFD3E3;--chkP:#FFB6D2;--chkY:#FCF9A0;--chk:conic-gradient(var(--chkP) 25%,var(--chkY) 0 50%,var(--chkP) 0 75%,var(--chkY) 0);--peach:#FFE8DC}
 *{box-sizing:border-box;min-width:0}
@@ -112,9 +112,6 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 .bars{display:grid;gap:10px}.br{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr) auto;gap:10px;align-items:center;font-size:14px}
 .br .tr{background:var(--soft);border-radius:999px;height:16px;overflow:hidden}.br .fl{background:var(--pink);height:100%;border-radius:999px}
 .br.y .fl{background:var(--yel)}
-.themes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.th{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:8px;justify-items:start;min-height:0;text-align:left}
-.th.on{border-color:var(--pink)}.th .sw{display:flex;gap:6px}.th .sw i{width:30px;height:30px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .kk{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:10px;align-items:end;padding:12px 0;border-bottom:2px dashed var(--line)}
 .kk .m{font-size:13px;color:var(--mute);margin-top:2px}
 
