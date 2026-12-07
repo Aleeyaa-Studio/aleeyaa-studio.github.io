@@ -27,7 +27,7 @@ let isOwner=false;
 
 const api=DEMO?{
   load:async()=>mem.get(),
-  order:async(i,s)=>{const code='WS-DEMO'+String(Date.now()).slice(-4);
+  order:async(i,s)=>{const code='SB-DEMO'+String(Date.now()).slice(-4);
     mem.edit(d=>d.O.unshift({id:code,code,nama:i.nama,tel:i.tel,email:i.email||'',alamat:i.alamat||'',items:s.L.map(x=>({name:x.name,vn:x.vn,f:x.f,q:x.q,file:x.file})),pos:s.pos,total:s.total,status:'Baru',created_at:new Date().toISOString()}));
     return{code,pos:s.pos,total:s.total}},
   track:async(code,tl)=>mem.get().O.find(o=>o.code===code&&normTel(o.tel)===normTel(tl))||null,

@@ -17,7 +17,7 @@ trackT:'Semak pesanan',trackD:'Masukkan kod order dan no telefon yang anda guna 
 stBaru:'Baru diterima',stDibayar:'Bayaran disahkan',stDihantar:'Sudah dihantar',stBatal:'Dibatalkan',
 cartT:'Troli & bayaran',posL:'Caj pos',totL:'Jumlah',fName:'Nama penuh',fPhoneW:'No telefon (WhatsApp)',fEmail:'Emel (untuk terima PDF)',fAddr:'Alamat pos',
 foot:'Lembaran kerja PDF dan hardcopy untuk kanak-kanak.',fShop:'Kedai',fHelp:'Bantuan',fOwner:'Pemilik kedai',
-add:'Tambah ke troli',added:'Dah masuk troli ✓',fPdf:'PDF (softcopy)',fHard:'Hardcopy (dipos)',vari:'Variasi',noPrice:'Harga belum ditetapkan',noProd:'Produk baru akan muncul di sini tak lama lagi.',noMatch:'Tiada worksheet yang sepadan.',loadErr:'Katalog tak dapat dimuatkan sekarang. Cuba muat semula.',loading:'Sedang memuatkan katalog…',
+add:'Tambah ke troli',pick:'Pilih varian',opts:'varian',fmtL:'Format',priceL:'Harga',added:'Dah masuk troli ✓',fPdf:'PDF',fHard:'Hardcopy',pdfNote:'📩 Akses melalui WhatsApp atau e-mel selepas bayaran',vari:'Varian',noPrice:'Harga belum ditetapkan',noProd:'Produk baru akan muncul di sini tak lama lagi.',noMatch:'Tiada worksheet yang sepadan.',loadErr:'Katalog tak dapat dimuatkan sekarang. Cuba muat semula.',loading:'Sedang memuatkan katalog…',
 cartEmpty:'Troli masih kosong. Pilih worksheet dari katalog.',cartW:'Troli',pay:'Bayar',less:'Kurang',more:'Tambah',
 send:'Hantar order',needNP:'Isi nama & no telefon dahulu',needNPA:'Isi nama, no telefon & alamat dahulu',needEm:'Isi emel yang sah untuk terima PDF',saving:'Sedang simpan order…',failOrder:'Order tak dapat disimpan. Cuba lagi sebentar.',
 qrNone:'QR bayaran belum dimuat naik',payT:'Bayaran DuitNow QR',pstBaru:'Menunggu semakan bayaran',payNote:'Selepas bayar, muat naik resit supaya kami boleh semak dengan cepat. Simpan kod pesanan untuk menyemak status.',proofT:'Muat naik resit bayaran',proofHint:'Gambar atau PDF, sehingga 4 MB.',proofBtn:'Muat naik resit',proofOk:'Resit dah dihantar ✓',proofBig:'Fail terlalu besar (maksimum 4 MB).',proofErr:'Gagal muat naik. Cuba lagi.',help:'Bantuan WhatsApp',check:'Semak pesanan',refL:'Pesanan'},
@@ -52,29 +52,38 @@ function drawShop(){
   if(!all.length){g.innerHTML=`<p class="empty">${esc(t('noProd'))}</p>`;return}
   const list=all.filter(p=>(fil==='all'||has(p,fil))&&(!q||(p.name+' '+(p.desc||'')).toLowerCase().includes(q)));
   if(!list.length){g.innerHTML=`<p class="empty">${esc(t('noMatch'))}</p>`;return}
-  g.innerHTML=list.map(p=>{const vs=p.vars||[],mp=minPrice(p);return `<article class="card" data-id="${esc(p.id)}">
-    <div class="ph">${blob(p.img)?`<img src="${esc(blob(p.img))}" alt="" loading="lazy">`:esc((p.name||'W').slice(0,1))}<div class="tags">${has(p,'pdf')?'<span>PDF</span>':''}${has(p,'hard')?'<span>Hardcopy</span>':''}</div></div>
-    <div class="cb"><h3>${esc(p.name)}</h3>${mp!=null?`<div class="from">${esc(t('from'))} ${rm(mp)}</div>`:''}${p.desc?`<p class="ds">${esc(p.desc)}</p>`:''}
-    ${vs.length>1?`<label class="lb">${esc(t('vari'))}<select class="sv">${vs.map((v,i)=>`<option value="${i}">${esc(v.n)}</option>`).join('')}</select></label>`:''}
-    <div class="fmt"></div><button class="add">${esc(t('add'))}</button></div></article>`}).join('');
-  g.querySelectorAll('.card').forEach(fillFmt);
+  g.innerHTML=list.map(p=>{const vs=p.vars||[],pf=has(p,'pdf'),hd=has(p,'hard');return `<article class="card" data-id="${esc(p.id)}">
+    <button type="button" class="ph pick" aria-label="${esc(t('pick'))}: ${esc(p.name)}">${blob(p.img)?`<img src="${esc(blob(p.img))}" alt="" loading="lazy">`:esc((p.name||'W').slice(0,1))}${pf||hd?`<span class="fbadge">${pf&&hd?'PDF + Hardcopy':pf?'📄 PDF':'📦 Hardcopy'}</span>`:''}</button>
+    <div class="cb"><h3>${esc(p.name)}</h3>
+    <p class="meta">${vs.length} ${esc(t('opts'))}</p>
+    <div class="pr num">${esc(priceRange(p))}</div><button type="button" class="pick">${esc(t('pick'))}</button></div></article>`}).join('');
 }
-function fillFmt(c){
-  const p=P.find(x=>x.id===c.dataset.id),sv=c.querySelector('.sv'),v=(p.vars||[])[sv?+sv.value:0]||{},o=[];
-  if(num(v.pdf)!=null)o.push(['pdf',t('fPdf'),v.pdf]);
-  if(num(v.hard)!=null)o.push(['hard',t('fHard'),v.hard]);
-  const pref=fil!=='all'?o.findIndex(x=>x[0]===fil):0;
-  c.querySelector('.fmt').innerHTML=o.map((x,i)=>`<label class="chip"><input type="radio" name="f-${esc(p.id)}" value="${x[0]}"${i===Math.max(pref,0)?' checked':''}><span>${esc(x[1])}<b>${rm(x[2])}</b></span></label>`).join('')||`<p class="ds">${esc(t('noPrice'))}</p>`;
-  c.querySelector('.add').disabled=!o.length;
+/* ---------- tetingkap pilih variasi & format ---------- */
+const priceRange=p=>{const a=(p.vars||[]).flatMap(v=>[num(v.pdf),num(v.hard)]).filter(x=>x!=null);if(!a.length)return t('noPrice');const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?rm(lo):rm(lo)+' – '+rm(hi)};
+let PK=null;
+function openPick(id){const p=P.find(x=>x.id===id);if(!p)return;
+  const vs=p.vars||[],vi=Math.max(0,vs.findIndex(v=>fil==='all'?minPrice({vars:[v]})!=null:num(v[fil])!=null));
+  PK={p,vi,f:null,from:document.activeElement};
+  $('pkT').textContent=p.name;$('pkD').textContent=p.desc||'';$('pkD').hidden=!p.desc;
+  $('pkImg').innerHTML=blob(p.img)?`<img src="${esc(blob(p.img))}" alt="">`:esc((p.name||'W').slice(0,1));
+  drawPick();$('pk').hidden=false;document.body.style.overflow='hidden';$('pkX').focus();
 }
-$('grid').addEventListener('change',e=>{if(e.target.classList.contains('sv'))fillFmt(e.target.closest('.card'))});
-$('grid').addEventListener('click',e=>{
-  const b=e.target.closest('.add');if(!b)return;
-  const c=b.closest('.card'),sv=c.querySelector('.sv'),vi=sv?+sv.value:0,f=c.querySelector('.fmt input:checked')?.value;if(!f)return;
-  const k=c.dataset.id+'|'+vi+'|'+f,ex=cart.find(i=>i.k===k);
-  ex?ex.q++:cart.push({k,pid:c.dataset.id,vi,f,q:1});keep();drawCart();
-  b.textContent=t('added');setTimeout(()=>b.textContent=t('add'),1300);
-});
+function drawPick(){const p=PK.p,vs=p.vars||[];
+  $('pkV').innerHTML=vs.length>1?`<b class="shl">${esc(t('vari'))}</b><div class="vcs">${vs.map((v,i)=>`<button type="button" class="vc${i===PK.vi?' on':''}" data-vi="${i}" aria-pressed="${i===PK.vi}">${esc(v.n)}</button>`).join('')}</div>`:'';
+  const v=vs[PK.vi]||{},o=[];if(num(v.pdf)!=null)o.push(['pdf',t('fPdf'),v.pdf]);if(num(v.hard)!=null)o.push(['hard',t('fHard'),v.hard]);
+  if(!o.some(x=>x[0]===PK.f))PK.f=((o.find(x=>x[0]===fil)||o[0])||[])[0]||null;
+  $('pkF').innerHTML=o.map(x=>`<label class="chip"><input type="radio" name="pkf" value="${x[0]}"${x[0]===PK.f?' checked':''}><span>${esc(x[1])}<b>${rm(x[2])}</b></span></label>`).join('')||`<p class="ds">${esc(t('noPrice'))}</p>`;
+  const pr=o.find(x=>x[0]===PK.f);$('pkN').hidden=PK.f!=='pdf';$('pkP').textContent=pr?rm(pr[2]):'–';$('pkAdd').disabled=!pr;$('pkAdd').textContent=t('add');
+}
+function closePick(){$('pk').hidden=true;document.body.style.overflow='';const f=PK&&PK.from;PK=null;if(f&&f.focus)try{f.focus()}catch(e){}}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)openPick(b.closest('.card').dataset.id)});
+$('pk').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closePick();return}
+  const v=e.target.closest('.vc');if(v){PK.vi=+v.dataset.vi;drawPick()}});
+$('pkF').addEventListener('change',e=>{PK.f=e.target.value;drawPick()});
+$('pkAdd').onclick=()=>{if(!PK||!PK.f)return;const k=PK.p.id+'|'+PK.vi+'|'+PK.f,ex=cart.find(i=>i.k===k);
+  ex?ex.q++:cart.push({k,pid:PK.p.id,vi:PK.vi,f:PK.f,q:1});keep();drawCart();
+  $('pkAdd').textContent=t('added');$('pkAdd').disabled=true;setTimeout(closePick,700)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pk').hidden)closePick()});
 function setFil(f){fil=f;document.querySelectorAll('#fm .fc').forEach(b=>b.classList.toggle('on',b.dataset.f===f));drawShop()}
 $('fm').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;setFil(b.dataset.f);$('koleksi').scrollIntoView({behavior:'smooth'})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go('cat');setFil(b.dataset.go);setTimeout(()=>$('koleksi').scrollIntoView({behavior:'smooth'}),30)}
@@ -104,7 +113,7 @@ const tel=()=>$('cTel').value.replace(/\D/g,'');
 const emOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('cEm').value.trim());
 function wa(){
   const b=$('send'),s=sums(),base=$('cNama').value.trim()&&tel().length>=9&&(!s.hard||$('cAl').value.trim()),em=!s.pdf||emOk();
-  b.disabled=!(base&&em);b.textContent=!base?(s.hard?t('needNPA'):t('needNP')):!em?t('needEm'):t('send');
+  $('cPdfN').hidden=!s.pdf;b.disabled=!(base&&em);b.textContent=!base?(s.hard?t('needNPA'):t('needNP')):!em?t('needEm'):t('send');
 }
 ['cNama','cTel','cAl','cEm'].forEach(i=>$(i).addEventListener('input',wa));
 $('co').addEventListener('submit',e=>e.preventDefault());

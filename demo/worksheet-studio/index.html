@@ -73,22 +73,43 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;font:700 64px Fredoka,sans-serif;color:var(--pinkD);position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-#grid .card{background:var(--pink);border:3px solid var(--yel);border-radius:24px}#grid .ph{margin:10px 10px 0;border-radius:16px}#grid .cb .ds{color:var(--ink);opacity:.8}#grid .add{background:var(--yel);color:var(--ink)}
+#grid .card{background:var(--pink);border:3px solid var(--yel);border-radius:24px}#grid .ph{margin:10px 10px 0;border-radius:16px;border:0;padding:0;min-height:0;width:auto;color:var(--pinkD);font:700 64px Fredoka,sans-serif;cursor:pointer}
+#grid .cb{gap:6px}.fbadge{position:absolute;left:8px;top:8px;background:var(--yel);color:var(--ink);font:800 11px/1.2 Nunito,sans-serif;border-radius:8px;padding:4px 8px;box-shadow:0 2px 6px rgba(80,20,50,.15)}
+.meta{margin:0;font-size:13px;color:var(--ink);opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{font:700 17px Fredoka,sans-serif;color:var(--ink);margin-top:auto;padding-top:4px}
+.cb .pick{width:100%;background:var(--yel);color:var(--ink);min-height:42px;padding:8px 10px;font-size:15px}
+.sheet{position:fixed;inset:0;z-index:55;display:flex;align-items:flex-end;justify-content:center}
+.shbg{position:absolute;inset:0;background:rgba(60,15,40,.45)}
+.shc{position:relative;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;background:#fff;border:3px solid var(--yel);border-bottom:0;border-radius:26px 26px 0 0;overflow:hidden;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.shh{display:flex;gap:12px;align-items:center;background:var(--pink);padding:14px}
+.shimg{width:64px;height:64px;flex:none;border-radius:14px;background:#fff;overflow:hidden;display:grid;place-items:center;font:700 30px Fredoka,sans-serif;color:var(--pinkD)}.shimg img{width:100%;height:100%;object-fit:cover}
+.sht{flex:1;min-width:0}.sht h2{font-size:19px;margin:0;line-height:1.2}.sht .ds{font-size:13px;color:var(--ink);opacity:.8;margin-top:2px}
+.shh .xb{width:42px;min-height:42px;font-size:24px;align-self:flex-start}
+.shb{padding:14px;display:grid;gap:8px;overflow-y:auto}.shl{font-size:13px}
+.vcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vc{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700}
+.vc.on{background:var(--yel);border-color:var(--pinkD)}
+.shf{display:flex;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
+.shf small{display:block;font-size:12px;color:var(--mute);font-weight:700}.shf b{font:700 20px Fredoka,sans-serif}
+.shf button{flex:1}
+@media(min-width:700px){.sheet{align-items:center}.shc{border-radius:26px;border-bottom:3px solid var(--yel)}}
 .tags{position:absolute;left:10px;top:10px;display:flex;gap:6px}
 .tags span{background:#fff;color:var(--pinkD);font:800 12px Nunito,sans-serif;border-radius:999px;padding:3px 10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
 .cb h3{font:800 17px/1.3 Nunito,sans-serif}.ds{color:var(--mute);margin:0;font-size:15px}
-.from{font:700 20px Fredoka,sans-serif;color:var(--ink);background:var(--yel);border-radius:999px;padding:2px 14px;align-self:flex-start}
-.fmt{display:grid;gap:6px}.chip{display:block;cursor:pointer;position:relative}.chip input{position:absolute;opacity:0}
-.chip span{display:flex;justify-content:space-between;gap:8px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;background:#fff}
-.chip input:checked+span{border-color:var(--pinkD);background:var(--yelS)}.chip input:focus-visible+span{outline:3px solid var(--yel)}
+.from{font:700 16px Fredoka,sans-serif;color:var(--ink);background:var(--yel);border-radius:999px;padding:2px 14px;align-self:flex-start}
+.fmt{display:flex;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.fmt>.ds{padding:8px 10px;font-size:13px}.fmt .chip{flex:1;min-width:0}.fmt .chip+.chip span{border-left:2px solid var(--line)}.chip{display:block;cursor:pointer;position:relative}.chip input{position:absolute;opacity:0}
+.chip span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:7px 6px;font-weight:800;font-size:14px;line-height:1.2;background:#fff;height:100%}.chip span b{font-size:12.5px;font-weight:700;color:var(--mute)}
+.chip input:checked+span{background:var(--yel);box-shadow:inset 0 -3px 0 var(--pinkD)}.chip input:checked+span b{color:var(--ink)}.chip input:focus-visible+span{outline:3px solid var(--yel)}
 .chip b,.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .add{margin-top:auto;width:100%}
+.pnote{margin:0;font-size:12.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.7);border-radius:10px;padding:6px 9px;line-height:1.35}#grid .sv{min-height:40px;padding:6px 10px;font-size:14px}#grid .lb{font-size:13px;gap:3px}
 .promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
 .pb{border-radius:28px;padding:clamp(20px,4vw,34px);display:grid;gap:10px;justify-items:start}
 .pb h3{font-size:clamp(24px,4vw,32px)}.pb p{margin:0;max-width:20em}
 .pb.y{background:var(--yel);color:#3F2C00}.pb.p{background:var(--pink);color:var(--onP)}
-.pb.y .btn{background:var(--plum)}.pb.p .btn{background:#fff;color:var(--pinkD)}
+.pb.y .btn{background:var(--plum);color:#fff}.pb.p .btn{background:#fff;color:var(--pinkD)}
 
 /* ===== cara beli & soalan lazim ===== */
 .how{background:var(--soft);margin:44px calc(50% - 50vw) 0;padding:8px max(4vw,16px) 44px}
@@ -153,9 +174,14 @@ footer small{display:block;margin:22px auto 0;max-width:1100px;border-top:1px so
 @media(max-width:600px){
   .brand b{max-width:none;font-size:clamp(16px,4.6vw,20px)}.mark{width:46px;height:46px}.lang button{padding:6px 8px;font-size:13px}.cartb{padding:0 8px}.tools{gap:6px}
   .hero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.hero::before{right:-30%;top:auto;bottom:-12%;width:90%}.hero img{width:210px;order:-1}.hero p{margin-inline:auto}
-  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .chip span{flex-direction:column;gap:0;font-size:13px}#grid .add{padding:10px 8px;font-size:14px}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .chip span{font-size:13px}#grid .cb .pick{font-size:14px}#grid .pr{font-size:15px}
   .promo{grid-template-columns:minmax(0,1fr)}.tbar input{max-width:none}
 }
+
+#grid .card{border-width:2px;border-radius:20px}#grid .ph{margin:8px 8px 0;border-radius:14px}
+#grid .cb{padding:10px 12px 12px;gap:4px}#grid .cb h3{font:800 15px/1.3 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#grid .meta{font-size:12px;-webkit-line-clamp:1}#grid .pr{font-size:15px;padding-top:6px}
+#grid .cb .pick{min-height:36px;padding:6px 10px;font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -212,7 +238,7 @@ footer small{display:block;margin:22px auto 0;max-width:1100px;border-top:1px so
   <form class="box narrow" id="tf">
     <h2 style="margin:0;font-size:30px" data-i="trackT">Semak pesanan</h2>
     <p class="ds" data-i="trackD">Masukkan kod order dan no telefon yang anda guna semasa membuat pesanan.</p>
-    <label class="lb"><span data-i="fCode">Kod order</span><input id="tCode" maxlength="30" autocapitalize="characters" placeholder="WS-XXXXXX" required></label>
+    <label class="lb"><span data-i="fCode">Kod order</span><input id="tCode" maxlength="30" autocapitalize="characters" placeholder="SB-XXXXXX" required></label>
     <label class="lb"><span data-i="fPhone">No telefon</span><input id="tTel" type="tel" maxlength="20" autocomplete="tel" required></label>
     <button id="tBtn" data-i="trackBtn">Semak</button>
     <div class="res" id="tRes" hidden aria-live="polite"></div>
@@ -228,6 +254,7 @@ footer small{display:block;margin:22px auto 0;max-width:1100px;border-top:1px so
       <label class="lb"><span data-i="fName">Nama penuh</span><input id="cNama" maxlength="60" autocomplete="name" required></label>
       <label class="lb"><span data-i="fPhoneW">No telefon (WhatsApp)</span><input id="cTel" type="tel" maxlength="20" autocomplete="tel" placeholder="012-345 6789" required></label>
       <label class="lb"><span data-i="fEmail">Emel (untuk terima PDF)</span><input id="cEm" type="email" maxlength="80" autocomplete="email" placeholder="nama@emel.com"></label>
+      <p class="pnote" id="cPdfN" hidden>📩 Akses melalui WhatsApp atau e-mel selepas bayaran</p>
       <label class="lb" id="cAlL"><span data-i="fAddr">Alamat pos</span><textarea id="cAl" rows="3" maxlength="240" autocomplete="street-address"></textarea></label>
       <button type="button" id="send" disabled></button><p class="msg" id="cMsg" aria-live="polite"></p>
     </form>
@@ -243,6 +270,16 @@ footer small{display:block;margin:22px auto 0;max-width:1100px;border-top:1px so
   </div>
   <small>© Worksheet Studio</small>
 </footer>
+
+<div class="sheet" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkT" hidden>
+  <div class="shbg" data-close></div>
+  <div class="shc">
+    <div class="shh"><div class="shimg" id="pkImg"></div><div class="sht"><h2 id="pkT"></h2><p class="ds" id="pkD"></p></div><button type="button" class="xb" id="pkX" data-close aria-label="Tutup">×</button></div>
+    <div class="shb"><div id="pkV"></div><b class="shl" data-i="fmtL">Format</b><div class="fmt" id="pkF"></div>
+      <p class="pnote" id="pkN" hidden>📩 Akses melalui WhatsApp atau e-mel selepas bayaran</p></div>
+    <div class="shf"><div><small data-i="priceL">Harga</small><b class="num" id="pkP"></b></div><button type="button" id="pkAdd">Tambah ke troli</button></div>
+  </div>
+</div>
 
 <div class="pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT" hidden>
   <div class="payh"><h2 id="payT" data-i="payT">Bayaran DuitNow QR</h2><button type="button" class="xb" id="payX" aria-label="Tutup">×</button></div>
