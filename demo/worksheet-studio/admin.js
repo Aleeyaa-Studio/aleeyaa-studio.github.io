@@ -295,22 +295,22 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const t=$('lKod')
 const logout=async()=>{try{localStorage.removeItem(PIN_KEY);localStorage.removeItem(FAIL_KEY)}catch(e){}await auth.out();location.reload()};
 $('bOut').onclick=logout;$('bOut2').onclick=logout;
 
-/* ---------- PIN peranti (6 digit, macam app bank) ----------
+/* ---------- PIN peranti (4 digit, macam app bank) ----------
    PIN hanya membuka kunci di peranti yang SUDAH log masuk. Ia bukan kata laluan akaun.
    Disimpan sebagai hash PBKDF2. Kunci sendiri selepas 5 minit. 5 kali salah = log keluar. */
-const PIN_KEY='ws-pin2',FAIL_KEY='ws-pin-fail',LOCK_AFTER=5*60*1000,MAX_FAIL=5;
+const PIN_KEY='ws-pin3',FAIL_KEY='ws-pin-fail',LOCK_AFTER=5*60*1000,MAX_FAIL=5;
 const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function pinHash(pin,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:210000},k,256))}
 const pinRec=()=>{try{return JSON.parse(st.get(PIN_KEY)||'null')}catch(e){return null}};
-const weakPin=p=>/^(\d)\1{5}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
+const weakPin=p=>/^(\d)\1{3}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p);
 let pinMode='unlock',pinBuf='',pinFirst='',pinBusy=false,unlocked=false,hiddenAt=0;
 const dots=()=>document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<pinBuf.length));
 const pinMsg=(t,bad)=>{const m=$('pinMsg');m.textContent=t||'';m.className='pin-msg'+(bad?' bad':'')};
 const shake=()=>{const d=$('dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')};
 function openPin(mode){pinMode=mode;pinBuf='';pinFirst='';dots();pinMsg('');
   if(mode==='unlock'){$('pinTitle').textContent='Hai bos! 👋';$('pinSub').textContent='Masukkan PIN untuk buka';$('pinHint').textContent=''}
-  else{$('pinTitle').textContent=mode==='change'?'Tukar PIN 🔒':'Set PIN 🔒';$('pinSub').textContent='Pilih PIN 6 digit';$('pinHint').textContent='Lepas ni, buka sistem cuma perlu PIN ni.'}
+  else{$('pinTitle').textContent=mode==='change'?'Tukar PIN 🔒':'Set PIN 🔒';$('pinSub').textContent='Pilih PIN 4 digit';$('pinHint').textContent='Lepas ni, buka sistem cuma perlu PIN ni.'}
   $('pinForgot').hidden=mode!=='unlock';unlocked=false;gate('lock')}
 async function afterLogin(email){who=email;if(DEMO||!window.crypto||!crypto.subtle){if(DEMO&&!pinRec()){openPin('set');return}if(DEMO){openPin('unlock');return}await enter(email);return}openPin(pinRec()?'unlock':'set')}
 async function enterApp(){unlocked=true;st.del(FAIL_KEY);$('lock').hidden=true;await enter(who)}
@@ -323,12 +323,12 @@ async function pinDone(){if(pinBusy)return;pinBusy=true;
       pinMsg(`PIN salah. Tinggal ${MAX_FAIL-n} cubaan.`,true)}
     else if(!pinFirst){if(weakPin(pinBuf)){pinBuf='';dots();shake();pinMsg('PIN terlalu mudah diteka. Cuba nombor lain.',true);return}
       pinFirst=pinBuf;pinBuf='';dots();$('pinSub').textContent='Masukkan sekali lagi untuk sahkan';pinMsg('')}
-    else if(pinBuf!==pinFirst){pinFirst='';pinBuf='';dots();shake();$('pinSub').textContent='Pilih PIN 6 digit';pinMsg('PIN tak sama. Cuba sekali lagi.',true)}
+    else if(pinBuf!==pinFirst){pinFirst='';pinBuf='';dots();shake();$('pinSub').textContent='Pilih PIN 4 digit';pinMsg('PIN tak sama. Cuba sekali lagi.',true)}
     else{const salt=crypto.getRandomValues(new Uint8Array(16));
       if(!st.set(PIN_KEY,JSON.stringify({v:1,s:b64(salt),h:await pinHash(pinBuf,salt)}))){pinMsg('Peranti ini tak benarkan simpan PIN. Sistem dibuka tanpa PIN.',true);setTimeout(enterApp,1200);return}
       if(window.toast)toast(pinMode==='change'?'PIN ditukar ✨':'PIN disimpan ✨');await enterApp()}
   }finally{pinBusy=false}}
-function pinKey(k){if(pinBusy)return;if(k==='back')pinBuf=pinBuf.slice(0,-1);else if(k==='clear')pinBuf='';else if(/^\d$/.test(k)&&pinBuf.length<6)pinBuf+=k;dots();if(pinBuf.length===6)setTimeout(pinDone,120)}
+function pinKey(k){if(pinBusy)return;if(k==='back')pinBuf=pinBuf.slice(0,-1);else if(k==='clear')pinBuf='';else if(/^\d$/.test(k)&&pinBuf.length<4)pinBuf+=k;dots();if(pinBuf.length===4)setTimeout(pinDone,120)}
 $('keypad').addEventListener('click',e=>{const b=e.target.closest('.key');if(b)pinKey(b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('lock').hidden)return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('back')});
 async function forget(msg){st.del(PIN_KEY);st.del(FAIL_KEY);unlocked=false;await auth.out();gate('login');$('cf').hidden=true;$('lf').hidden=false;$('lMsg').textContent=msg||''}
