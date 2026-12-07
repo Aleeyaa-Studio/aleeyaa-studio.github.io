@@ -494,7 +494,6 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   <symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
   <symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><circle cx="16.5" cy="13.5" r="1.3"/></symbol>
   <symbol id="ic-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
-  <symbol id="karipap" viewBox="0 0 120 80"><path d="M10 62 Q60 -14 110 62 Z" fill="#F2C27A" stroke="#8E5A1E" stroke-width="3" stroke-linejoin="round"/><path d="M14 62 h92" stroke="#8E5A1E" stroke-width="3" stroke-linecap="round"/><path d="M22 60 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8" fill="none" stroke="#8E5A1E" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46" cy="40" r="3" fill="#8E5A1E"/><circle cx="74" cy="40" r="3" fill="#8E5A1E"/><path d="M54 48 q6 5 12 0" fill="none" stroke="#8E5A1E" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="38" cy="47" rx="5" ry="3" fill="#F28C8C" opacity=".7"/><ellipse cx="82" cy="47" rx="5" ry="3" fill="#F28C8C" opacity=".7"/></symbol>
   <symbol id="sardin" viewBox="0 0 120 80"><rect x="12" y="22" width="96" height="36" rx="18" fill="#F2C27A" stroke="#8E5A1E" stroke-width="3"/><ellipse cx="94" cy="40" rx="9" ry="15" fill="#E0573F" stroke="#8E5A1E" stroke-width="3"/><circle cx="44" cy="37" r="3" fill="#8E5A1E"/><circle cx="66" cy="37" r="3" fill="#8E5A1E"/><path d="M50 45 q5 4 10 0" fill="none" stroke="#8E5A1E" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="36" cy="44" rx="5" ry="3" fill="#F28C8C" opacity=".7"/><ellipse cx="74" cy="44" rx="5" ry="3" fill="#F28C8C" opacity=".7"/></symbol>
 </svg>
 
@@ -634,7 +633,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         </div>
         <div class="card"><h3>Jualan terkini</h3>
           <div class="tw"><table><thead><tr><th>Tarikh</th><th>Produk</th><th class="r">Unit</th><th class="r">Jumlah</th></tr></thead><tbody id="recent"></tbody></table></div>
-          <p class="empty" id="recentEmpty" hidden>Belum ada jualan bulan ni. Jom rekod yang pertama! 🥟</p>
+          <p class="empty" id="recentEmpty" hidden>Belum ada jualan bulan ni. Jom rekod yang pertama! 🛍️</p>
         </div>
       </div>
     </section>
@@ -701,9 +700,10 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       <div class="grid2">
         <form class="card" id="ordForm" novalidate>
           <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-order"/></svg></span><h3>Order baru</h3></div>
+          <div><div><label class="f" for="oName">Nama pelanggan</label><input class="in" id="oName" list="custList" maxlength="60" autocomplete="off" required></div></div>
           <div class="row2">
-            <div><label class="f" for="oName">Nama pelanggan</label><input class="in" id="oName" list="custList" maxlength="60" autocomplete="off" required></div>
-            <div><label class="f" for="oPhone">No. telefon</label><input class="in" id="oPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx"></div>
+            <div><label class="f" for="oPhone">No. telefon (Pilihan)</label><input class="in" id="oPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx"></div>
+            <div><label class="f" for="oEmail">Emel (Pilihan)</label><input class="in" id="oEmail" type="email" inputmode="email" maxlength="120" autocomplete="off" placeholder="nama@emel.com"></div>
           </div>
           <datalist id="custList"></datalist>
           <div>
@@ -1157,7 +1157,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       sb.from('expenses').select('id,spent_on,category,amount,note').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }).order('created_at', { ascending: false }),
       sb.from('products').select('id,name,unit,price,active,batch_packs,cost_items,cost_per_pack').order('name'),
       sb.from('customers').select('id,name,phone,address,note').order('name'),
-      sb.from('orders').select('id,customer_id,customer_name,phone,order_on,due_on,method,status,paid,items,total,note,sales_done').order('due_on', { ascending: false }).order('created_at', { ascending: false }).limit(3000),
+      sb.from('orders').select('*').order('due_on', { ascending: false }).order('created_at', { ascending: false }).limit(3000),
       sb.from('stock_moves').select('id,product_id,moved_on,qty,reason,note').order('moved_on', { ascending: false }).order('created_at', { ascending: false }).limit(5000)
     ]);
     const extra = [p, c, o, mv];
@@ -1298,8 +1298,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const msg = $('ordMsg'); msg.className = 'msg';
     const bad = t => { msg.className = 'msg bad'; msg.textContent = t; };
     if (needSetup) return setupBad(msg);
-    const name = $('oName').value.trim(), phone = $('oPhone').value.trim();
+    const name = $('oName').value.trim(), phone = $('oPhone').value.trim(), email = $('oEmail').value.trim();
     if (!name) return bad('Isi nama pelanggan.');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('Semak emel tu, nampak tak lengkap.');
     if (!$('oDue').value) return bad('Pilih tarikh siap.');
     const items = [];
     for (const r of $('oItems').querySelectorAll('.irow')) {
@@ -1317,9 +1318,10 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         cust = r.data; C.push(cust);
       }
       const row = { customer_id: cust.id, customer_name: name, phone: phone || cust.phone || null, due_on: $('oDue').value, method: document.querySelector('input[name=oHow]:checked').value, paid: $('oPaid').checked, items, total: r2(items.reduce((a, i) => a + i.packs * i.price, 0)), note: $('oNote').value.trim() || null };
+      if (email) row.email = email;
       const { error } = await run(() => sb.from('orders').insert(row));
       if (error) return saveErr(msg, error, 'simpan order');
-      msg.textContent = ''; $('oName').value = ''; $('oPhone').value = ''; $('oNote').value = ''; $('oPaid').checked = false; resetOrder();
+      msg.textContent = ''; $('oName').value = ''; $('oPhone').value = ''; $('oEmail').value = ''; $('oNote').value = ''; $('oPaid').checked = false; resetOrder();
       toast('Order disimpan 📦'); load();
     } finally { if (btn) btn.disabled = false; }
   });
@@ -1329,6 +1331,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const wa = waLink(o.phone);
     return `<div class="ocard" data-st="${esc(o.status)}"><div class="otop"><b>${esc(o.customer_name)}</b><span class="tag">${esc(o.status)}</span></div>`
       + `<div class="osub">${fmtD(o.due_on)} · <b class="num">${rm(Number(o.total))}</b></div>`
+      + (o.phone || o.email ? `<div class="osub" style="overflow-wrap:anywhere">${[o.phone ? esc(o.phone) : '', o.email ? `<a style="color:inherit" href="mailto:${esc(encodeURIComponent(o.email).replace('%40', '@'))}">${esc(o.email)}</a>` : ''].filter(Boolean).join(' · ')}</div>` : '')
       + `<div class="oitems">${items}</div>${o.note ? `<div class="osub">${esc(o.note)}</div>` : ''}`
       + `<div class="oact"><select class="in ostat" data-id="${esc(o.id)}" aria-label="Status order">${opts(STATUS, o.status)}</select>`
       + `<button class="paybtn${o.paid ? ' on' : ''}" data-id="${esc(o.id)}">${o.paid ? 'Dah bayar' : 'Belum bayar'}</button>`
@@ -1414,7 +1417,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const { error } = await run(() => editProd ? sb.from('products').update(row).eq('id', editProd) : sb.from('products').insert(row));
     if (btn) btn.disabled = false;
     if (error) return saveErr(msg, error, 'simpan');
-    toast(editProd ? 'Produk dikemas kini ✅' : 'Produk ditambah 🥟'); resetProd(); load();
+    toast(editProd ? 'Produk dikemas kini ✅' : 'Produk ditambah 🛍️'); resetProd(); load();
   });
 
   // --- stok ---
@@ -1714,7 +1717,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
            { id: 'p3', name: 'Planner Digital 2027', unit: 'PDF (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
       C = [{ id: 'c1', name: 'Nurul (contoh)', phone: '012-345 6789', address: null, note: 'kedai kek' }, { id: 'c2', name: 'Hafiz (contoh)', phone: '019-876 5432', address: null, note: 'suka warna pastel' }];
       O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Template Canva Feed IG', packs: 1, price: 25 }], total: 25, note: 'tukar warna ikut logo', sales_done: false },
-           { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, note: 'hantar ke emel', sales_done: false },
+           { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, email: 'hafiz@contoh.com', note: 'hantar ke emel', sales_done: false },
            { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
       M = [];
       renderExtra($('month').value);
