@@ -71,11 +71,9 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 .tbar h2{margin:0}.tbar input{max-width:280px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.ph{--hd:var(--pink);aspect-ratio:1;background:var(--hd);display:grid;place-items:center;font:700 64px Fredoka,sans-serif;color:var(--pinkD);position:relative}
+.ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;font:700 64px Fredoka,sans-serif;color:var(--pinkD);position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-#grid .card:nth-child(even) .ph{--hd:var(--yel)}
-#grid .ph::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:14px;z-index:1;background:radial-gradient(circle at 12px 0,var(--hd) 11.5px,transparent 12px) 0 0/24px 14px repeat-x}
-#grid .card{overflow:visible}#grid .cb{padding-top:24px}#grid .ph{border-radius:20px 20px 0 0}
+#grid .card{background:var(--pink);border:3px solid var(--yel);border-radius:24px}#grid .ph{margin:10px 10px 0;border-radius:16px}#grid .cb .ds{color:var(--ink);opacity:.8}#grid .add{background:var(--yel);color:var(--ink)}
 .tags{position:absolute;left:10px;top:10px;display:flex;gap:6px}
 .tags span{background:#fff;color:var(--pinkD);font:800 12px Nunito,sans-serif;border-radius:999px;padding:3px 10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
@@ -83,7 +81,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 .from{font:700 20px Fredoka,sans-serif;color:var(--ink);background:var(--yel);border-radius:999px;padding:2px 14px;align-self:flex-start}
 .fmt{display:grid;gap:6px}.chip{display:block;cursor:pointer;position:relative}.chip input{position:absolute;opacity:0}
 .chip span{display:flex;justify-content:space-between;gap:8px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;background:#fff}
-.chip input:checked+span{border-color:var(--pink);background:var(--yelS)}.chip input:focus-visible+span{outline:3px solid var(--yel)}
+.chip input:checked+span{border-color:var(--pinkD);background:var(--yelS)}.chip input:focus-visible+span{outline:3px solid var(--yel)}
 .chip b,.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .add{margin-top:auto;width:100%}
 .promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
