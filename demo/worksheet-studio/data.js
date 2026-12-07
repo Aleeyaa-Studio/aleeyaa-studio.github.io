@@ -72,7 +72,7 @@ const auth={
 };
 async function init(){
   if(DEMO)return;
-  if(!window.supabase)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  if(!window.supabase)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.integrity='sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
   sb=window.supabase.createClient(CFG.url,CFG.key);
 }
 window.WS={$,esc,rm,num,normTel,blob,api,auth,init,DEMO,get sb(){return sb}};
