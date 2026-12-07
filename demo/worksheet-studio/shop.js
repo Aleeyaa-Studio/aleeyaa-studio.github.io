@@ -1,0 +1,189 @@
+'use strict';
+{
+const {$,esc,rm,num,blob,api,DEMO}=window.WS;
+const FMT={pdf:'PDF',hard:'Hardcopy'};
+let P=[],S={},cart=[],fil='all',q='',PAY=null,payFrom=null;
+try{cart=JSON.parse(localStorage.getItem('ws-cart')||'[]')}catch(e){}
+const keep=()=>{try{localStorage.setItem('ws-cart',JSON.stringify(cart))}catch(e){}};
+
+/* ---------- bahasa BM / ENG ---------- */
+const TX={
+bm:{ann:'PDF & hardcopy · Bayar guna DuitNow QR',tHow:'Cara beli',tCat:'Katalog',tTrack:'Semak pesanan',heroT:'Lembaran kerja untuk si kecil',heroP:'Cetak sendiri guna PDF, atau kami poskan hardcopy ke rumah.',heroBtn:'Lihat koleksi',
+p1:'PDF boleh cetak sendiri',p2:'Hardcopy dipos ke rumah',p3:'Bayar guna DuitNow QR',p4:'Semak status pesanan',byFmt:'Beli ikut format',fAll:'Semua',fAllL:'Semua worksheet',fPdfL:'Cetak sendiri',fHardS:'Buku',fHardL:'Hardcopy dipos',
+collT:'Koleksi kami',search:'Cari worksheet…',from:'Dari',b1t:'Cetak sendiri di rumah',b1d:'Beli PDF, terima selepas bayaran disahkan, cetak seberapa kali yang perlu.',b1b:'Lihat PDF',b2t:'Hardcopy ke rumah',b2d:'Dicetak dan dipos ke alamat anda. Caj pos dipaparkan di troli.',b2b:'Lihat hardcopy',
+howT:'Cara beli',s1t:'Pilih bahan',s1d:'Pilih variasi dan format PDF atau hardcopy, kemudian tambah ke troli.',s2t:'Bayar melalui QR',s2d:'Isi nama, no telefon, emel dan alamat pos. Kemudian imbas DuitNow QR dan muat naik resit.',s3t:'Terima pesanan',s3d:'PDF dihantar selepas bayaran disahkan. Hardcopy dipos ke alamat anda.',
+faqT:'Soalan lazim',q1:'Bila saya dapat PDF?',a1:'Selepas kami sahkan bayaran daripada resit yang anda muat naik, PDF dihantar kepada anda.',q2:'Boleh beli PDF dan hardcopy dalam satu pesanan?',a2:'Boleh. Tambah kedua-duanya ke troli. Caj pos dikira sekali sahaja untuk satu pesanan.',q3:'Berapa caj pos?',a3:'Setiap produk hardcopy ada caj pos sendiri. Jumlah penuh dipaparkan di troli sebelum anda bayar. PDF tiada caj pos.',
+trackT:'Semak pesanan',trackD:'Masukkan kod order dan no telefon yang anda guna semasa membuat pesanan.',fCode:'Kod order',fPhone:'No telefon',trackBtn:'Semak',notFound:'Order tak dijumpai. Semak kod dan no telefon.',trackErr:'Tak dapat semak sekarang. Cuba lagi sebentar.',
+stBaru:'Baru diterima',stDibayar:'Bayaran disahkan',stDihantar:'Sudah dihantar',stBatal:'Dibatalkan',
+cartT:'Troli & bayaran',posL:'Caj pos',totL:'Jumlah',fName:'Nama penuh',fPhoneW:'No telefon (WhatsApp)',fEmail:'Emel (untuk terima PDF)',fAddr:'Alamat pos',
+foot:'Lembaran kerja PDF dan hardcopy untuk kanak-kanak.',fShop:'Kedai',fHelp:'Bantuan',fOwner:'Pemilik kedai',
+add:'Tambah ke troli',added:'Dah masuk troli ✓',fPdf:'PDF (softcopy)',fHard:'Hardcopy (dipos)',vari:'Variasi',noPrice:'Harga belum ditetapkan',noProd:'Produk baru akan muncul di sini tak lama lagi.',noMatch:'Tiada worksheet yang sepadan.',loadErr:'Katalog tak dapat dimuatkan sekarang. Cuba muat semula.',loading:'Sedang memuatkan katalog…',
+cartEmpty:'Troli masih kosong. Pilih worksheet dari katalog.',cartW:'Troli',pay:'Bayar',less:'Kurang',more:'Tambah',
+send:'Hantar order',needNP:'Isi nama & no telefon dahulu',needNPA:'Isi nama, no telefon & alamat dahulu',needEm:'Isi emel yang sah untuk terima PDF',saving:'Sedang simpan order…',failOrder:'Order tak dapat disimpan. Cuba lagi sebentar.',
+qrNone:'QR bayaran belum dimuat naik',payT:'Bayaran DuitNow QR',pstBaru:'Menunggu semakan bayaran',payNote:'Selepas bayar, muat naik resit supaya kami boleh semak dengan cepat. Simpan kod pesanan untuk menyemak status.',proofT:'Muat naik resit bayaran',proofHint:'Gambar atau PDF, sehingga 4 MB.',proofBtn:'Muat naik resit',proofOk:'Resit dah dihantar ✓',proofBig:'Fail terlalu besar (maksimum 4 MB).',proofErr:'Gagal muat naik. Cuba lagi.',help:'Bantuan WhatsApp',check:'Semak pesanan',refL:'Pesanan'},
+en:{ann:'PDF & hardcopy · Pay with DuitNow QR',tHow:'How to buy',tCat:'Catalogue',tTrack:'Track order',heroT:'Worksheets for little learners',heroP:'Print the PDF yourself, or we post a hardcopy to your home.',heroBtn:'Browse collection',
+p1:'Print PDFs yourself',p2:'Hardcopy posted home',p3:'Pay with DuitNow QR',p4:'Track your order',byFmt:'Shop by format',fAll:'All',fAllL:'All worksheets',fPdfL:'Print it yourself',fHardS:'Book',fHardL:'Hardcopy posted',
+collT:'Our collection',search:'Search worksheets…',from:'From',b1t:'Print at home',b1d:'Buy a PDF, receive it once payment is confirmed, print as often as you need.',b1b:'See PDFs',b2t:'Hardcopy to your door',b2d:'Printed and posted to your address. Postage is shown in your cart.',b2b:'See hardcopies',
+howT:'How to buy',s1t:'Choose a worksheet',s1d:'Pick a variation and PDF or hardcopy, then add it to your cart.',s2t:'Pay with QR',s2d:'Enter your name, phone, email and postal address. Then scan the DuitNow QR and upload your receipt.',s3t:'Receive your order',s3d:'PDFs are sent once payment is confirmed. Hardcopies are posted to your address.',
+faqT:'FAQ',q1:'When do I get my PDF?',a1:'Once we confirm your payment from the receipt you upload, we send the PDF to you.',q2:'Can I buy a PDF and a hardcopy in one order?',a2:'Yes. Add both to your cart. Postage is charged once per order.',q3:'How much is postage?',a3:'Each hardcopy product has its own postage. The full total is shown in your cart before you pay. PDFs have no postage.',
+trackT:'Track order',trackD:'Enter the order code and the phone number you used when ordering.',fCode:'Order code',fPhone:'Phone number',trackBtn:'Check',notFound:'Order not found. Check the code and phone number.',trackErr:'Cannot check right now. Please try again shortly.',
+stBaru:'Received',stDibayar:'Payment confirmed',stDihantar:'Sent',stBatal:'Cancelled',
+cartT:'Cart & payment',posL:'Postage',totL:'Total',fName:'Full name',fPhoneW:'Phone number (WhatsApp)',fEmail:'Email (to receive the PDF)',fAddr:'Postal address',
+foot:'PDF and hardcopy worksheets for children.',fShop:'Shop',fHelp:'Help',fOwner:'Shop owner',
+add:'Add to cart',added:'Added ✓',fPdf:'PDF (softcopy)',fHard:'Hardcopy (posted)',vari:'Variation',noPrice:'Price not set yet',noProd:'New products will appear here soon.',noMatch:'No matching worksheets.',loadErr:'Cannot load the catalogue right now. Please reload.',loading:'Loading catalogue…',
+cartEmpty:'Your cart is empty. Pick a worksheet from the catalogue.',cartW:'Cart',pay:'Pay',less:'Less',more:'More',
+send:'Place order',needNP:'Enter your name and phone number first',needNPA:'Enter your name, phone number and address first',needEm:'Enter a valid email to receive the PDF',saving:'Saving your order…',failOrder:'Could not save your order. Please try again shortly.',
+qrNone:'Payment QR not uploaded yet',payT:'DuitNow QR payment',pstBaru:'Waiting for payment check',payNote:'After paying, upload your receipt so we can check quickly. Keep your order code to track the status.',proofT:'Upload your payment receipt',proofHint:'Image or PDF, up to 4 MB.',proofBtn:'Upload receipt',proofOk:'Receipt sent ✓',proofBig:'File too large (maximum 4 MB).',proofErr:'Upload failed. Please try again.',help:'WhatsApp help',check:'Track order',refL:'Order'}};
+let L='bm';
+const t=k=>(TX[L][k]??TX.bm[k]??k);
+function lang(l,redraw){
+  L=l;
+  document.documentElement.lang=l==='en'?'en':'ms';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  if(redraw){drawShop();drawCart();if(!$('pay').hidden)drawPay()}
+}
+
+/* ---------- katalog ---------- */
+const has=(p,f)=>(p.vars||[]).some(v=>num(v[f])!=null);
+const minPrice=p=>{const a=(p.vars||[]).flatMap(v=>[num(v.pdf),num(v.hard)]).filter(x=>x!=null);return a.length?Math.min(...a):null};
+function drawShop(){
+  const g=$('grid'),all=P.filter(p=>p.on!==false);
+  if(!all.length){g.innerHTML=`<p class="empty">${esc(t('noProd'))}</p>`;return}
+  const list=all.filter(p=>(fil==='all'||has(p,fil))&&(!q||(p.name+' '+(p.desc||'')).toLowerCase().includes(q)));
+  if(!list.length){g.innerHTML=`<p class="empty">${esc(t('noMatch'))}</p>`;return}
+  g.innerHTML=list.map(p=>{const vs=p.vars||[],mp=minPrice(p);return `<article class="card" data-id="${esc(p.id)}">
+    <div class="ph">${blob(p.img)?`<img src="${esc(blob(p.img))}" alt="" loading="lazy">`:esc((p.name||'W').slice(0,1))}<div class="tags">${has(p,'pdf')?'<span>PDF</span>':''}${has(p,'hard')?'<span>Hardcopy</span>':''}</div></div>
+    <div class="cb"><h3>${esc(p.name)}</h3>${mp!=null?`<div class="from">${esc(t('from'))} ${rm(mp)}</div>`:''}${p.desc?`<p class="ds">${esc(p.desc)}</p>`:''}
+    ${vs.length>1?`<label class="lb">${esc(t('vari'))}<select class="sv">${vs.map((v,i)=>`<option value="${i}">${esc(v.n)}</option>`).join('')}</select></label>`:''}
+    <div class="fmt"></div><button class="add">${esc(t('add'))}</button></div></article>`}).join('');
+  g.querySelectorAll('.card').forEach(fillFmt);
+}
+function fillFmt(c){
+  const p=P.find(x=>x.id===c.dataset.id),sv=c.querySelector('.sv'),v=(p.vars||[])[sv?+sv.value:0]||{},o=[];
+  if(num(v.pdf)!=null)o.push(['pdf',t('fPdf'),v.pdf]);
+  if(num(v.hard)!=null)o.push(['hard',t('fHard'),v.hard]);
+  const pref=fil!=='all'?o.findIndex(x=>x[0]===fil):0;
+  c.querySelector('.fmt').innerHTML=o.map((x,i)=>`<label class="chip"><input type="radio" name="f-${esc(p.id)}" value="${x[0]}"${i===Math.max(pref,0)?' checked':''}><span>${esc(x[1])}<b>${rm(x[2])}</b></span></label>`).join('')||`<p class="ds">${esc(t('noPrice'))}</p>`;
+  c.querySelector('.add').disabled=!o.length;
+}
+$('grid').addEventListener('change',e=>{if(e.target.classList.contains('sv'))fillFmt(e.target.closest('.card'))});
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.add');if(!b)return;
+  const c=b.closest('.card'),sv=c.querySelector('.sv'),vi=sv?+sv.value:0,f=c.querySelector('.fmt input:checked')?.value;if(!f)return;
+  const k=c.dataset.id+'|'+vi+'|'+f,ex=cart.find(i=>i.k===k);
+  ex?ex.q++:cart.push({k,pid:c.dataset.id,vi,f,q:1});keep();drawCart();
+  b.textContent=t('added');setTimeout(()=>b.textContent=t('add'),1300);
+});
+function setFil(f){fil=f;document.querySelectorAll('#fm .fc').forEach(b=>b.classList.toggle('on',b.dataset.f===f));drawShop()}
+$('fm').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;setFil(b.dataset.f);$('koleksi').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go('cat');setFil(b.dataset.go);setTimeout(()=>$('koleksi').scrollIntoView({behavior:'smooth'}),30)}
+  const n=e.target.closest('[data-nav]');if(n)go(n.dataset.nav)});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawShop()});
+
+/* ---------- troli ---------- */
+function lines(){
+  return cart.map(i=>{const p=P.find(x=>x.id===i.pid),v=p&&(p.vars||[])[i.vi],pr=v&&num(v[i.f]);
+    return pr==null?null:{...i,name:p.name,vn:v.n,price:pr,file:i.f==='pdf'?v.file||'':'',pos:i.f==='hard'?num(p.pos)||0:0}}).filter(Boolean);
+}
+function sums(){const l=lines(),pos=l.reduce((m,i)=>Math.max(m,i.pos),0);return{L:l,pos,hard:l.some(i=>i.f==='hard'),pdf:l.some(i=>i.f==='pdf'),total:l.reduce((a,i)=>a+i.price*i.q,pos)}}
+function drawCart(){
+  const s=sums(),n=s.L.reduce((a,i)=>a+i.q,0);
+  if(P.length&&s.L.length!==cart.length){cart=cart.filter(i=>s.L.some(l=>l.k===i.k));keep()}
+  $('cart').innerHTML=s.L.length?s.L.map(i=>`<div class="it" data-k="${esc(i.k)}"><span><b>${esc(i.name)}</b><small>${esc(i.vn)} · ${FMT[i.f]} · ${rm(i.price)}</small></span>
+    <b class="num">${rm(i.price*i.q)}</b><div class="qty"><button type="button" data-d="-1" aria-label="${esc(t('less'))}">−</button><span class="num">${i.q}</span><button type="button" data-d="1" aria-label="${esc(t('more'))}">+</button></div></div>`).join(''):`<p class="empty">${esc(t('cartEmpty'))}</p>`;
+  $('posRow').hidden=!s.hard;$('pos').textContent=rm(s.pos);$('total').textContent=rm(s.total);
+  $('co').hidden=$('bar').hidden=!s.L.length;$('cAlL').hidden=!s.hard;
+  $('cBadge').textContent=n;$('nCart').setAttribute('aria-label',t('cartW')+' ('+n+')');
+  $('barA').textContent=`${t('cartW')} (${n}) · ${rm(s.total)} · ${t('pay')}`;
+  wa();
+}
+$('cart').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;
+  const it=cart.find(i=>i.k===b.closest('.it').dataset.k);it.q+=+b.dataset.d;if(it.q<1)cart.splice(cart.indexOf(it),1);keep();drawCart()});
+const tel=()=>$('cTel').value.replace(/\D/g,'');
+const emOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('cEm').value.trim());
+function wa(){
+  const b=$('send'),s=sums(),base=$('cNama').value.trim()&&tel().length>=9&&(!s.hard||$('cAl').value.trim()),em=!s.pdf||emOk();
+  b.disabled=!(base&&em);b.textContent=!base?(s.hard?t('needNPA'):t('needNP')):!em?t('needEm'):t('send');
+}
+['cNama','cTel','cAl','cEm'].forEach(i=>$(i).addEventListener('input',wa));
+$('co').addEventListener('submit',e=>e.preventDefault());
+$('send').addEventListener('click',async()=>{
+  const s=sums(),info={nama:$('cNama').value.trim(),tel:tel(),email:$('cEm').value.trim(),alamat:s.hard?$('cAl').value.trim():''};
+  $('send').disabled=true;$('cMsg').textContent=t('saving');
+  let r;
+  try{r=await api.order(info,s)}catch(e){$('cMsg').textContent=t('failOrder');wa();return}
+  const m=['Order '+r.code,'Nama: '+info.nama,'Tel: '+info.tel];if(info.email)m.push('Emel: '+info.email);if(info.alamat)m.push('Alamat: '+info.alamat.replace(/\s*\n\s*/g,', '));
+  m.push('',...s.L.map(i=>`- ${i.name} / ${i.vn} / ${FMT[i.f]} x${i.q} = ${rm(i.price*i.q)}`));
+  if(s.hard)m.push('Pos: '+rm(r.pos));m.push('Jumlah: '+rm(r.total),'','Saya perlukan bantuan untuk pesanan ini.');
+  PAY={code:r.code,tel:info.tel,total:r.total,pos:s.hard?r.pos:0,status:'Baru',msg:m.join('\n'),
+    lines:s.L.map(i=>({n:`${i.name} (${i.vn}) · ${FMT[i.f]} x${i.q}`,p:i.price*i.q}))};
+  $('cMsg').textContent='';cart=[];keep();drawCart();openPay();
+});
+
+/* ---------- skrin bayaran ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('#pCopy');if(!b||!PAY)return;
+  try{await navigator.clipboard.writeText(PAY.code)}catch(x){const r=document.createRange();r.selectNodeContents($('pRef'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(y){}}
+  b.textContent='✓ Disalin!';setTimeout(()=>b.textContent='📋 Salin kod',2000)});
+function drawPay(){
+  if(!PAY)return;
+  $('qr').innerHTML=blob(S.qr)?`<img src="${esc(blob(S.qr))}" alt="QR DuitNow Worksheet Studio">`:esc(t('qrNone'));
+  $('pAcct').textContent=S.acct||'';$('pAcct').hidden=!S.acct;
+  $('pRef').textContent=PAY.code;$('pAmt').textContent=rm(PAY.total);
+  $('pSt').textContent=PAY.status==='Baru'?t('pstBaru'):t('st'+PAY.status);
+  $('pSum').innerHTML=PAY.lines.map(l=>`<div><span>${esc(l.n)}</span><span>${rm(l.p)}</span></div>`).join('')+(PAY.pos?`<div><span>${esc(t('posL'))}</span><span>${rm(PAY.pos)}</span></div>`:'');
+  $('pNote').innerHTML=esc(t('payNote'))+(S.bank?'<br>'+esc(S.bank).replace(/\n/g,'<br>'):'')+(S.note?'<br>'+esc(S.note).replace(/\n/g,'<br>'):'');
+  const w=String(S.wa||'').replace(/\D/g,'');$('wa').hidden=!w;$('wa').href='https://wa.me/'+w+'?text='+encodeURIComponent(PAY.msg);
+}
+function openPay(){
+  payFrom=document.activeElement;$('pFile').value='';$('pUp').disabled=true;$('pUpM').textContent='';
+  document.querySelectorAll('#pay [data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  drawPay();$('pay').hidden=false;document.body.style.overflow='hidden';$('payX').focus();
+}
+function closePay(){$('pay').hidden=true;document.body.style.overflow='';if(payFrom&&payFrom.focus)try{payFrom.focus()}catch(e){}}
+$('payX').onclick=closePay;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pay').hidden)closePay()});
+$('pCheck').onclick=()=>{const c=PAY&&PAY.code,tl=PAY&&PAY.tel;closePay();go('track');if(c){$('tCode').value=c;$('tTel').value=tl}};
+$('pFile').onchange=()=>{const f=$('pFile').files[0];$('pUpM').textContent='';$('pUp').disabled=!f;if(f&&f.size>4*1024*1024){$('pUpM').textContent=t('proofBig');$('pUp').disabled=true}};
+$('pUp').onclick=async()=>{const f=$('pFile').files[0];if(!f||!PAY)return;$('pUp').disabled=true;
+  try{await api.proof(PAY.code,PAY.tel,f);$('pUpM').textContent=t('proofOk');$('pFile').value=''}catch(e){$('pUpM').textContent=t('proofErr');$('pUp').disabled=false}};
+
+/* ---------- navigasi ---------- */
+const VIEWS=['vShop','vTrack','vCart'];
+function show(v,mark){
+  cur=v;VIEWS.forEach(i=>$(i).hidden=i!==v);
+  document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===mark));
+  $('nCart').classList.toggle('on',v==='vCart');
+  $('bar').style.display=(v==='vShop'||v==='vTrack')?'':'none';
+}
+let cur='vShop';
+function go(k){
+  if(k==='track'){show('vTrack','track');window.scrollTo(0,0);return}
+  show('vShop',k==='how'?'how':'cat');
+  if(k==='how')$('how').scrollIntoView({behavior:'smooth',block:'start'});else if(k==='cat')window.scrollTo({top:0,behavior:'smooth'});
+}
+$('mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+$('brand').onclick=()=>{setFil('all');go('cat')};
+$('nCart').onclick=()=>{show('vCart','');window.scrollTo(0,0)};
+$('barA').addEventListener('click',e=>{e.preventDefault();$('nCart').click()});
+
+/* ---------- semak pesanan ---------- */
+$('tf').addEventListener('submit',async e=>{
+  e.preventDefault();const code=$('tCode').value.trim().toUpperCase(),tl=$('tTel').value.replace(/\D/g,''),box=$('tRes');
+  $('tBtn').disabled=true;let r=null,err=false;
+  try{r=await api.track(code,tl)}catch(x){err=true}
+  $('tBtn').disabled=false;box.hidden=false;
+  if(err)box.innerHTML=`<b>${esc(t('trackErr'))}</b>`;
+  else if(!r)box.innerHTML=`<b>${esc(t('notFound'))}</b>`;
+  else box.innerHTML=`<b>${esc(r.code)}</b><span>${esc(t('st'+r.status))}</span><span class="num">${esc(t('totL'))}: ${rm(r.total)}</span>${r.tracking?`<span>No tracking: <b>${esc(r.tracking)}</b></span>`:''}`;
+});
+
+/* ---------- mula ---------- */
+function drawFoot(){const w=String(S.wa||'').replace(/\D/g,'');$('fWa').hidden=!w;if(w)$('fWa').href='https://wa.me/'+w}
+async function boot(){
+  await window.WS.init();
+  const d=await api.load();P=d.P;S=d.S;drawShop();drawCart();drawFoot();
+}
+lang(L,false);$('grid').innerHTML=`<p class="empty">${esc(t('loading'))}</p>`;drawCart();
+boot().catch(()=>{$('grid').innerHTML=`<p class="empty">${esc(t('loadErr'))}</p>`});
+}
