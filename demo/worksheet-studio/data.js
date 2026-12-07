@@ -22,6 +22,8 @@ const mem={
   put(d){MEM=d;try{localStorage.setItem('ws-demo',JSON.stringify(d))}catch(e){}},
   edit(fn){const d=this.get();fn(d);this.put(d)}
 };
+const chkBak=(b,mode)=>{if(!b||b.app!=='worksheet-studio'||b.v!==1||!b.tables)throw new Error('Fail ini bukan backup Worksheet Studio.');
+  if(b.mode!==mode)throw new Error(mode==='live'?'Ini backup dari mod demo. Tak boleh dipulihkan ke kedai sebenar.':'Ini backup kedai sebenar. Tak boleh dipulihkan dalam mod demo.')};
 const row=p=>({id:p.id,name:p.name,desc:p.description,img:p.img,pos:+p.pos,on:p.active,vars:p.vars});
 let isOwner=false;
 
@@ -40,7 +42,11 @@ const api=DEMO?{
   delOrder:async id=>mem.edit(d=>d.O=d.O.filter(x=>x.id!==id)),
   saveSettings:async s=>mem.edit(d=>d.S=s),
   saveExpense:async e=>mem.edit(d=>d.E.unshift({...e,id:'e'+Date.now()})),
-  delExpense:async id=>mem.edit(d=>d.E=d.E.filter(x=>x.id!==id))
+  delExpense:async id=>mem.edit(d=>d.E=d.E.filter(x=>x.id!==id)),
+  backupAll:async()=>{const d=mem.get();return{app:'worksheet-studio',v:1,mode:'demo',at:new Date().toISOString(),tables:{P:d.P,S:d.S,O:d.O,E:d.E}}},
+  restoreAll:async b=>{chkBak(b,'demo');const t=b.tables;mem.edit(d=>{
+    const mg=(cur,inc)=>{const m=new Map(cur.map(x=>[x.id,x]));(inc||[]).forEach(x=>{if(x&&x.id!=null)m.set(x.id,x)});return[...m.values()]};
+    d.P=mg(d.P,t.P);d.O=mg(d.O,t.O).sort((x,y)=>String(y.created_at).localeCompare(String(x.created_at)));d.E=mg(d.E,t.E);if(t.S&&typeof t.S==='object')d.S={...d.S,...t.S}})}
 }:{
   load:async()=>{
     const d={P:ok(await sb.from('products').select('*').order('created_at',{ascending:false})).map(row),S:ok(await sb.from('settings').select('*').maybeSingle())||{},O:[],E:[]};
@@ -59,7 +65,17 @@ const api=DEMO?{
   delOrder:async id=>ok(await sb.from('orders').delete().eq('id',id)),
   saveSettings:async s=>ok(await sb.from('settings').update(s).eq('id',1)),
   saveExpense:async e=>ok(await sb.from('expenses').insert({date:e.date,title:e.title,cat:e.cat,amount:e.amount})),
-  delExpense:async id=>ok(await sb.from('expenses').delete().eq('id',id))
+  delExpense:async id=>ok(await sb.from('expenses').delete().eq('id',id)),
+  backupAll:async()=>{const all=async t=>{let out=[];for(let i=0;;i+=1000){const r=ok(await sb.from(t).select('*').order('created_at',{ascending:true}).range(i,i+999));out=out.concat(r);if(r.length<1000)break}return out};
+    return{app:'worksheet-studio',v:1,mode:'live',at:new Date().toISOString(),tables:{products:await all('products'),settings:ok(await sb.from('settings').select('*').eq('id',1)),orders:await all('orders'),expenses:await all('expenses')}}},
+  restoreAll:async b=>{chkBak(b,'live');const t=b.tables;
+    const pick=(rows,cols)=>(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r==='object'&&r.id).map(r=>Object.fromEntries(cols.filter(c=>r[c]!==undefined).map(c=>[c,r[c]])));
+    const up=async(tb,rows)=>{for(let i=0;i<rows.length;i+=200)ok(await sb.from(tb).upsert(rows.slice(i,i+200),{onConflict:'id'}))};
+    await up('products',pick(t.products,['id','name','description','img','pos','active','vars','created_at']));
+    await up('expenses',pick(t.expenses,['id','date','title','cat','amount','created_at']));
+    await up('orders',pick(t.orders,['id','code','nama','tel','email','alamat','items','pos','total','status','proof','tracking','created_at']));
+    const st=(Array.isArray(t.settings)?t.settings[0]:t.settings)||null;
+    if(st){const r=pick([{...st,id:1}],['wa','qr','acct','bank','note'])[0];if(r&&Object.keys(r).length)ok(await sb.from('settings').update(r).eq('id',1))}}
 };
 
 /* ----- log masuk pemilik ----- */

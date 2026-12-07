@@ -119,7 +119,16 @@ bak(){const n=(a,l)=>`<span>${a.length} ${l}</span>`;return `<div class="card fo
   <p class="ds" style="margin:0">Muat turun semua data kedai sebagai fail CSV. Boleh dibuka dalam Excel atau Google Sheets. Simpan di tempat selamat, contohnya sebulan sekali.</p>
   <button type="button" data-csv="all">⬇ Muat turun semua (1 fail CSV)</button>
   <h3 style="margin:10px 0 0;font-size:16px">Atau satu-satu</h3>
-  <div class="chips"><button type="button" data-csv="order">Order (${O.length})</button><button type="button" data-csv="prod">Produk (${P.length})</button><button type="button" data-csv="bel">Belanja (${E.length})</button><button type="button" data-csv="cust">Pelanggan (${custList('').length})</button></div></div>`},
+  <div class="chips"><button type="button" data-csv="order">Order (${O.length})</button><button type="button" data-csv="prod">Produk (${P.length})</button><button type="button" data-csv="bel">Belanja (${E.length})</button><button type="button" data-csv="cust">Pelanggan (${custList('').length})</button></div></div>
+<div class="card form" style="max-width:620px"><h2>Backup penuh &amp; pulihkan</h2>
+  <p class="ds" style="margin:0">Fail backup penuh (.json) boleh dipulihkan semula ke sistem jika data hilang atau terpadam. CSV di atas untuk dibaca dalam Excel sahaja.</p>
+  <button type="button" id="bakJson">⬇ Muat turun backup penuh (.json)</button>
+  <h3 style="margin:10px 0 0;font-size:16px">Pulihkan dari backup</h3>
+  <label class="lb">Pilih fail backup (.json)<input type="file" id="rsFile" accept=".json,application/json"></label>
+  <div id="rsInfo" class="rsi" hidden></div>
+  <button type="button" class="yb" id="rsBtn" hidden>♻ Pulihkan data ini</button>
+  <p class="msg" id="rsMsg" aria-live="polite"></p>
+  <p class="ds" style="margin:0;font-size:13px">Nota: data dalam fail akan dimasukkan semula atau menggantikan rekod yang sama. Data sedia ada yang tiada dalam fail <b>tidak dipadam</b>. Gambar, fail PDF dan resit tidak termasuk dalam backup (ia kekal dalam storan).</p></div>`},
 
 tet(){return `<form class="card form" id="sf" style="max-width:620px"><h2>Bayaran &amp; WhatsApp</h2>
   <div class="row" style="justify-content:flex-start"><div class="thumb" id="sQrV" style="aspect-ratio:1"></div><label class="lb">Gambar QR bayaran (DuitNow)<input type="file" id="sQr" accept="image/*"></label></div>
@@ -143,6 +152,10 @@ const CSV={
   bel:{n:'Belanja',r:()=>[['Tarikh','Butiran','Kategori','Jumlah (RM)']].concat(E.map(e=>[e.date,e.title,e.cat||'',e.amount]))},
   cust:{n:'Pelanggan',r:()=>[['Nama','Telefon','Emel','Bilangan order','Jumlah dibayar (RM)','Order terakhir']].concat(custList('').map(c=>[c.nama,c.tel,c.email,c.n,c.sum,ymd(c.last)]))}
 };
+let RS=null;
+async function dlJson(){try{const b=await api.backupAll();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,1)],{type:'application/json'}));
+  a.download='worksheet-studio-backup-penuh-'+ymd(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup penuh dimuat turun ✓')}catch(x){toast('Backup gagal. Cuba lagi.')}}
+function rsCount(b){const t=b.tables||{},n=k=>Array.isArray(t[k])?t[k].length:0;return b.mode==='demo'?{p:n('P'),o:n('O'),e:n('E')}:{p:n('products'),o:n('orders'),e:n('expenses')}}
 function dlCsv(k){
   const keys=k==='all'?['order','prod','bel','cust']:[k];
   const txt=keys.map(x=>(k==='all'?'## '+CSV[x].n.toUpperCase()+'\r\n':'')+csvRows(CSV[x].r())).join('\r\n\r\n');
@@ -248,6 +261,10 @@ document.addEventListener('click',async e=>{
   const c=e.target.closest('#oChips button');if(c){oFil=c.dataset.f;document.querySelectorAll('#oChips button').forEach(b=>b.classList.toggle('on',b===c));drawOrders();return}
   const d=e.target.closest('.cal button');if(d){calSel=+d.dataset.d;document.querySelectorAll('.cal button').forEach(b=>b.classList.toggle('on',b===d));drawDay();return}
   const cv=e.target.closest('[data-csv]');if(cv){dlCsv(cv.dataset.csv);return}
+  if(e.target.id==='bakJson'){e.target.disabled=true;await dlJson();e.target.disabled=false;return}
+  if(e.target.id==='rsBtn'&&RS){if(!sure(e.target))return;const m=$('rsMsg'),b=e.target;b.disabled=true;m.classList.remove('ok');m.textContent='Memulihkan… jangan tutup halaman.';
+    try{await api.restoreAll(RS);await refresh();toast('Data dipulihkan ✓')}catch(x){b.disabled=false;m.textContent=(x&&x.message&&x.message.length<140?x.message:'Gagal memulihkan.')+' Tiada data dipadam.';return}
+    RS=null;return}
   const od=e.target.closest('.od');
   if(od&&e.target.matches('[data-trks]')){const v=od.querySelector('[data-trk]').value.trim(),o=O.find(x=>x.id===od.dataset.id);e.target.disabled=true;
     try{await api.setTracking(od.dataset.id,v,v&&o&&o.status!=='Batal'?'Dihantar':o.status);toast(v?'Tracking disimpan, status ditukar ke Dihantar ✓':'Tracking dikosongkan')}catch(x){toast('Tak dapat simpan. Cuba lagi.')}await refresh();return}
@@ -279,6 +296,10 @@ document.addEventListener('input',e=>{
     v['c'+f]=t.value===''?null:+t.value;t.parentElement.querySelector('.m').textContent=kmargin(v,f)}
 });
 document.addEventListener('change',async e=>{
+  if(e.target.id==='rsFile'){const f=e.target.files[0],m=$('rsMsg');RS=null;$('rsBtn').hidden=true;$('rsInfo').hidden=true;m.classList.remove('ok');m.textContent='';if(!f)return;
+    try{if(f.size>20*1024*1024)throw new Error('Fail terlalu besar.');const b=JSON.parse(await f.text());if(!b||b.app!=='worksheet-studio'||!b.tables)throw new Error('Fail ini bukan backup Worksheet Studio.');
+      const c=rsCount(b);RS=b;$('rsInfo').innerHTML=`<b>Backup bertarikh ${esc(new Date(b.at).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'}))}</b><span>${c.p} produk · ${c.o} order · ${c.e} belanja</span>`;$('rsInfo').hidden=false;$('rsBtn').hidden=false}
+    catch(x){m.textContent=x&&x.message&&!/JSON/.test(x.message)?x.message:'Fail tidak dapat dibaca. Pastikan ia fail backup .json.'}return}
   const t=e.target;
   if(t.matches('[data-st]')){try{await api.setStatus(t.closest('.od').dataset.id,t.value)}catch(x){}await refresh()}
   else if(t.id==='pImg'){const r=await up(t.files[0],'pMsg','gambar');if(r){ed.img=r.id;drawForm()}t.value=''}
