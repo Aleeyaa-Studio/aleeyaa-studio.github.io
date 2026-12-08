@@ -1,28 +1,15 @@
 {
- "name": "Bestie Bakes",
- "short_name": "Bestie Bakes",
- "description": "Demo sistem owner kedai kek Bestie Bakes",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#FFF7E6",
- "theme_color": "#7FB0EA",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ]
+  "name": "Aleeyaa Studio",
+  "short_name": "Aleeyaa",
+  "description": "Business System Aleeyaa Studio",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7EA",
+  "theme_color": "#E0637A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
