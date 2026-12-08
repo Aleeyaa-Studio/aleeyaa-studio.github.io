@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-CNymVpPXOBVQ81lXYtfZV2p3JZ+RpE3UwDHtv4Qu/A8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-ZL1Djhq9g9mLgWMh/mYrc8CUjB7HuzZp0TkNcPWQuZc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -354,6 +354,7 @@ form .btn.sm,.btn.sm{padding:9px 14px;font-size:14px;margin-top:10px}
 .orow>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(190,90,110,.18);border-radius:12px;cursor:pointer;list-style:none}
 .orow>summary::-webkit-details-marker{display:none}
 .orow>summary b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orow>summary small{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:400;font-size:13px;opacity:.75}
 .orow>summary span{flex:none;font-size:13px}
 .orow>.ocard{margin-top:6px}
 .omore>summary{cursor:pointer;text-align:center;padding:8px;font-weight:700;font-size:14px}
@@ -1584,7 +1585,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const list = O.filter(o => o.status !== 'Selesai' && o.status !== 'Batal').sort((a, b) => a.due_on.localeCompare(b.due_on));
     $('todayChips').innerHTML = STATUS.filter(s => s !== 'Selesai' && s !== 'Batal').map(s => `<span data-st="${s}">${s}<b>${list.filter(o => o.status === s).length}</b></span>`).join('');
     $('todayChips').hidden = !list.length;
-    const row = o => `<details class="orow"><summary><b>${esc(o.customer_name)}</b><span>${fmtD(o.due_on)}</span><span class="tag">${esc(o.status)}</span></summary>${ordCard(o)}</details>`;
+    const row = o => `<details class="orow"><summary><b>${esc(o.customer_name)}<small>${(Array.isArray(o.items) ? o.items : []).map(i => `${esc(i.product)} ×${Number(i.packs) || 0}`).join(', ')}</small></b><span>${fmtD(o.due_on)}</span><span class="tag">${esc(o.status)}</span></summary>${ordCard(o)}</details>`;
     const more = list.slice(5);
     $('todayOrders').innerHTML = list.slice(0, 5).map(row).join('') + (more.length ? `<details class="omore"><summary>${more.length} order lagi</summary>${more.map(row).join('')}</details>` : '');
     $('todayEmpty').hidden = list.length > 0;
