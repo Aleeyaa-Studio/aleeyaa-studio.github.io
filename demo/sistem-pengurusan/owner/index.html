@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-ZL1Djhq9g9mLgWMh/mYrc8CUjB7HuzZp0TkNcPWQuZc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-AFUc+adNJP0RnUmEWZ6zhHKwnbda+dKrkUP1B7dOb4g='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-<title>Owner · Aleeyaa Studio</title>
+<title>Demo Kek Manis Dahlia · Sistem Owner</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -23,7 +23,7 @@ try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pan
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif&family=Poppins:wght@400&family=Fredoka:wght@500;600;700&family=DM+Serif+Display&family=Nunito:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap">
 <style>
-/* Halaman owner Aleeyaa Studio (kedai digital): menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
+/* Halaman owner Aleeyaa Studio (demo kedai kek): menu tepi + tab. Data dalam Supabase, dikunci RLS (owner sahaja). */
 :root{--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--disp:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--r:22px;--side-w:272px;--shadow:0 14px 34px -20px rgba(60,20,40,.35);--green:#23855A;--red:#C0362C;--amber:#B86E00}
 html[data-theme=pastel]{--bg:#EAF3FD;--paper:#FFFFFF;--line:#D2E3F6;--ink:#1C2B40;--mute:#5E7491;--accent:#3E78C4;--accent-h:#3266AA;--accent-2:#8DB8EC;--soft:#E1EEFC;--g1:#D6E7FB;--g2:#FFE6EE;--g3:#E6E0FB;--t1:#F7FAFF;--t2:#FFE8EF;--t3:#ECE6FD;--t4:#DDF5EC;--side:#DCEAFB;--side-2:#F3F8FF;--side-ink:#1C2B40;--side-mute:#6A82A2;--side-act:#FFFFFF;--side-hover:#FFFFFFA6;color-scheme:light}
 html[data-theme=ceri]{--bg:#FFF5F8;--paper:#FFFFFF;--line:#F6DCE6;--ink:#2E1A24;--mute:#7A5E6A;--accent:#C92A63;--accent-h:#AD2155;--accent-2:#F06595;--soft:#FFE3EE;--g1:#FFD3E4;--g2:#FFE6D1;--g3:#E8DCFF;--t1:#FFE3EE;--t2:#FFEBD9;--t3:#EEE5FF;--t4:#DDF7EA;--side:#FFE1EC;--side-2:#FFF4F8;--side-ink:#2E1A24;--side-mute:#94707F;--side-act:#FFFFFF;--side-hover:#FFFFFFA6;color-scheme:light}
@@ -479,6 +479,20 @@ html[data-theme=gula] .solo .pin-card,html[data-theme=gula] .solo .login-card,ht
 html[data-theme=gula] .pin-card .key{background:#FFF1EC;border-color:#F6D9D2;color:var(--ink)}
 html[data-theme=gula] .pin-card .key:hover{background:var(--soft)}
 html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
+/* ================= Tema Kedai Kek (demo): krim vanila, strawberi & coklat, comel ================= */
+html[data-theme=gula]{--bg:#FFF6EC;--paper:#FFFDF9;--line:#F3D9D3;--ink:#4A2730;--mute:#946F72;--accent:#D9506C;--accent-h:#B83A56;--accent-2:#F7A9BB;--soft:#FFE6EC;--side-ink:#4A2730;--side-mute:#A07D80;--side-hover:#FFF0F2;--bar:#B8405A;--title:#9C2C47;--in-bg:#FFF8F2;--title-f:"Fredoka","Fraunces",Georgia,serif;--pink:#F7B8C6;--lilac:#FFD9E2;--mustard:#F2C46B}
+html[data-theme=gula] .content-head h1,html[data-theme=gula] .card h3,html[data-theme=gula] .form-head h3,html[data-theme=gula] .hello h2,html[data-theme=gula] .side-head b,html[data-theme=gula] .mtop b,html[data-theme=gula] .brand-name{font-family:var(--title-f);font-weight:600;letter-spacing:0}
+/* kepala menu: taburan sprinkle */
+html[data-theme=gula] .side-head{background:radial-gradient(circle at 18% 22%,#FFD36E 0 2.5px,transparent 3px),radial-gradient(circle at 82% 18%,#9FD8F7 0 2.5px,transparent 3px),radial-gradient(circle at 8% 48%,#fff 0 2px,transparent 2.5px),radial-gradient(circle at 92% 44%,#FFD36E 0 2px,transparent 2.5px),radial-gradient(circle at 26% 10%,#C9B8FF 0 2.5px,transparent 3px),radial-gradient(circle at 70% 8%,#fff 0 2px,transparent 2.5px),var(--bar)}
+html[data-theme=gula] .side-logo,html[data-theme=gula] .brand-logo{background:#FFF1F3;object-fit:contain}
+html[data-theme=gula] .mtop-logo{background:#FFF1F3;border-radius:12px}
+/* kad salam: susu strawberi dengan kek comel */
+html[data-theme=gula] .hello{background:url(kek-hiasan.svg) no-repeat right 18px bottom 6px/auto 132px,var(--lilac)}
+html[data-theme=gula] .hello h2,html[data-theme=gula] .hello p{max-width:calc(100% - 230px)}
+@media (max-width:860px){html[data-theme=gula] .hello{background-size:auto 84px;background-position:right 10px bottom 8px;padding-bottom:92px}html[data-theme=gula] .hello h2,html[data-theme=gula] .hello p{max-width:none}}
+html[data-theme=gula] .kpi:nth-child(1){background:#FFE3EA}html[data-theme=gula] .kpi:nth-child(2){background:#FFF0CC}html[data-theme=gula] .kpi:nth-child(3){background:#EDE4FF}html[data-theme=gula] .kpi:nth-child(4){background:#DDF3E8}
+html[data-theme=gula] .solo::before{border-image:repeating-linear-gradient(-45deg,#F7B8C6 0 12px,#FFF6EC 12px 24px) 16}
+html[data-theme=gula] .btn{border-radius:999px}
 </style>
 </head>
 <body>
@@ -510,9 +524,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
   <div class="pin-wrap">
   <div class="brand">
-    <img class="brand-logo" src="logo.png" alt="Logo Aleeyaa Studio" width="108" height="108">
-    <p class="brand-name">Aleeyaa Studio</p>
-    <p class="brand-sys">BUSINESS SYSTEM</p>
+    <img class="brand-logo" src="logo-kek.svg" alt="Logo Kek Manis Dahlia" width="108" height="108">
+    <p class="brand-name">Kek Manis Dahlia</p>
+    <p class="brand-sys">SISTEM KEDAI KEK</p>
   </div>
   <div class="card login-card">
     <h1>Hai bos! 👋</h1>
@@ -551,13 +565,13 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
   <div class="pin-wrap">
   <div class="brand">
-    <img class="brand-logo" src="logo.png" alt="Logo Aleeyaa Studio" width="108" height="108">
-    <p class="brand-name">Aleeyaa Studio</p>
-    <p class="brand-sys">BUSINESS SYSTEM</p>
-    <p class="brand-tag">Digital Shop · Made With Love</p>
+    <img class="brand-logo" src="logo-kek.svg" alt="Logo Kek Manis Dahlia" width="108" height="108">
+    <p class="brand-name">Kek Manis Dahlia</p>
+    <p class="brand-sys">SISTEM KEDAI KEK</p>
+    <p class="brand-tag">Kek Rumah · Dibuat Dengan Kasih 🍓</p>
   </div>
   <div class="card pin-card">
-    <h1 id="pinTitle">Hi Aleeyaaa! 👋</h1>
+    <h1 id="pinTitle">Hai Dahlia! 👋</h1>
     <p class="pin-sub" id="pinSub">Lets Go~</p>
     <p class="muted" id="pinHint" style="margin:0;font-size:14px"></p>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -577,13 +591,13 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 <div class="app" id="vApp" hidden>
   <div class="mtop">
     <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#ic-burger"/></svg></button>
-    <img class="mtop-logo" src="logo.png" alt="" width="38" height="38">
-    <b>Aleeyaa Studio</b>
+    <img class="mtop-logo" src="logo-kek.svg" alt="" width="38" height="38">
+    <b>Kek Manis Dahlia</b>
   </div>
   <div class="scrim" id="scrim"></div>
 
   <nav class="side" id="side" aria-label="Menu owner">
-    <div class="side-head"><img class="side-logo" src="logo.png" alt="" width="92" height="92"><b>Aleeyaa Studio</b><small>BUSINESS SYSTEM</small></div>
+    <div class="side-head"><img class="side-logo" src="logo-kek.svg" alt="" width="92" height="92"><b>Kek Manis Dahlia</b><small>SISTEM KEDAI KEK</small></div>
     <div class="grp">Utama</div>
     <button class="nav" data-tab="dashboard"><svg class="i"><use href="#ic-home"/></svg>Dashboard</button>
     <button class="nav" data-tab="order"><svg class="i"><use href="#ic-order"/></svg>Order</button>
@@ -654,7 +668,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
           <div class="row2">
             <div><label class="f" for="sDate">Tarikh</label><input class="in" id="sDate" type="date" required></div>
             <div><label class="f" for="sProd">Produk</label>
-              <select class="in" id="sProd"><option>Template Canva</option></select></div>
+              <select class="in" id="sProd"><option>Kek Coklat Moist</option></select></div>
           </div>
           <div class="row2">
             <div><label class="f" for="sPacks">Bilangan unit</label><input class="in num" id="sPacks" type="number" min="1" max="1000" step="1" inputmode="numeric" required></div>
@@ -681,10 +695,10 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
           <div class="row2">
             <div><label class="f" for="eDate">Tarikh</label><input class="in" id="eDate" type="date" required></div>
             <div><label class="f" for="eCat">Jenis</label>
-              <select class="in" id="eCat"><option value="Bahan mentah">Software &amp; langganan</option><option value="Pembungkusan">Aset (font, mockup)</option><option value="Minyak &amp; gas">Iklan &amp; promosi</option><option value="Pengangkutan">Internet &amp; peralatan</option><option value="Lain-lain">Lain-lain</option></select></div>
+              <select class="in" id="eCat"><option value="Bahan mentah">Bahan kek</option><option value="Pembungkusan">Kotak &amp; hiasan</option><option value="Minyak &amp; gas">Gas &amp; elektrik</option><option value="Pengangkutan">Penghantaran</option><option value="Lain-lain">Lain-lain</option></select></div>
           </div>
           <label class="f" for="eAmt">Jumlah (RM)</label><input class="in num" id="eAmt" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" required>
-          <label class="f" for="eNote">Nota (pilihan)</label><input class="in" id="eNote" maxlength="120" placeholder="cth. Canva Pro, lesen font">
+          <label class="f" for="eNote">Nota (pilihan)</label><input class="in" id="eNote" maxlength="120" placeholder="cth. coklat, tepung, kotak kek">
           <button class="btn full">Simpan belanja</button>
           <p class="msg" id="expMsg" role="status"></p>
         </form>
@@ -777,7 +791,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       <div class="grid2">
         <form class="card" id="prodForm" novalidate>
           <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-menu"/></svg></span><h3 id="prodTitle">Tambah produk</h3></div>
-          <label class="f" for="pName">Nama produk</label><input class="in" id="pName" maxlength="60" required placeholder="cth. Template Canva Feed IG">
+          <label class="f" for="pName">Nama produk</label><input class="in" id="pName" maxlength="60" required placeholder="cth. Kek Coklat Moist">
           <div class="row2">
             <div><label class="f" for="pUnit">Format (pilihan)</label><input class="in" id="pUnit" maxlength="40" placeholder="cth. PDF, 30 halaman"></div>
             <div><label class="f" for="pPrice">Harga seunit (RM)</label><input class="in num" id="pPrice" type="number" min="0" max="10000" step="0.01" inputmode="decimal" required></div>
@@ -848,7 +862,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         <h3>Pilih vibe warna 🎨</h3>
         <p class="muted" style="margin:-6px 0 16px;font-size:14px">Tema disimpan dalam peranti ini sahaja.</p>
         <div class="themes" id="themes">
-          <button class="th" data-t="gula"><span class="sw"><i style="background:#FFF7EA"></i><i style="background:#E0637A"></i><i style="background:#D9D0EC"></i><i style="background:#EDBE4F"></i></span><b>Gula-gula</b><small>Krim, pink &amp; ungu</small></button>
+          <button class="th" data-t="gula"><span class="sw"><i style="background:#FFF7EA"></i><i style="background:#E0637A"></i><i style="background:#D9D0EC"></i><i style="background:#EDBE4F"></i></span><b>Kek Strawberi</b><small>Krim, pink &amp; ungu</small></button>
           <button class="th" data-t="pastel"><span class="sw"><i style="background:#DDEBFA"></i><i style="background:#3E78C4"></i><i style="background:#8DB8EC"></i><i style="background:#FFFFFF"></i></span><b>Biru Pastel</b><small>Jalur biru & hati putih</small></button>
           <button class="th" data-t="ceri"><span class="sw"><i style="background:#FFD3E4"></i><i style="background:#C92A63"></i><i style="background:#F06595"></i><i style="background:#FFE6D1"></i></span><b>Ceri</b><small>Merah jambu ceria</small></button>
           <button class="th" data-t="pandan"><span class="sw"><i style="background:#CFF3C4"></i><i style="background:#237A35"></i><i style="background:#51CF66"></i><i style="background:#FFF1BF"></i></span><b>Pandan</b><small>Hijau segar</small></button>
@@ -927,7 +941,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     order: ['Order', 'Rekod dan jejak order pelanggan.'],
     kalendar: ['Kalendar', 'Order ikut tarikh siap.'],
     kos: ['Kira Kos', 'Kira kos dan untung seunit.'],
-    menu: ['Produk', 'Senarai produk digital dan harga.'],
+    menu: ['Produk', 'Senarai kek dan harga.'],
     stok: ['Stok', 'Baki unit dalam stok.'],
     pelanggan: ['Pelanggan', 'Senarai pelanggan dan jumlah belian.']
   };
@@ -1085,7 +1099,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   function shake() { const d = $('dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); }
   function openPin(mode) {
     pinMode = mode; pinBuf = ''; pinFirst = ''; dots(); pinMsg('');
-    if (mode === 'unlock') { $('pinTitle').textContent = 'Hi Aleeyaaa! 👋'; $('pinSub').textContent = 'Lets Go~'; $('pinHint').textContent = ''; }
+    if (mode === 'unlock') { $('pinTitle').textContent = 'Hai Dahlia! 👋'; $('pinSub').textContent = 'Lets Go~'; $('pinHint').textContent = ''; }
     else { $('pinTitle').textContent = mode === 'change' ? 'Tukar PIN 🔒' : 'Set PIN 🔒'; $('pinSub').textContent = 'Pilih PIN 6 digit'; $('pinHint').textContent = 'Lepas ni, buka sistem cuma perlu PIN ni.'; }
     $('pinForgot').hidden = mode !== 'unlock';
     unlocked = false; show('vPin');
@@ -1257,9 +1271,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 
   // ---------- tab baru: Order, Kalendar, Kira Kos, Menu, Stok, Pelanggan ----------
   let P = [], C = [], O = [], M = [], editProd = null, editCust = null, calSel = '', kosFor = null;
-  const DEF_PROD = ['Template Canva'];
+  const DEF_PROD = ['Kek Coklat Moist'];
   // Jenis belanja: nilai dalam pangkalan data kekal, label ikut kedai digital
-  const CATL = { 'Bahan mentah': 'Software & langganan', 'Pembungkusan': 'Aset (font, mockup)', 'Minyak & gas': 'Iklan & promosi', 'Pengangkutan': 'Internet & peralatan', 'Lain-lain': 'Lain-lain' };
+  const CATL = { 'Bahan mentah': 'Bahan kek', 'Pembungkusan': 'Kotak & hiasan', 'Minyak & gas': 'Gas & elektrik', 'Pengangkutan': 'Penghantaran', 'Lain-lain': 'Lain-lain' };
   const STATUS = ['Baru', 'Dalam proses', 'Siap', 'Selesai', 'Batal'];
   const prodNames = () => P.length ? P.filter(p => p.active).map(p => p.name) : DEF_PROD;
   const priceOf = n => { const p = P.find(x => x.name === n); return p ? Number(p.price) : null; };
@@ -1715,19 +1729,22 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       const [y, mo] = $('month').value.split('-').map(Number);
       const d = n => { const x = new Date(); x.setDate(x.getDate() - n); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
       render([
-        { id: 'a', sold_on: d(0), product: 'Template Canva Feed IG', packs: 3, price_per_pack: 25, method: 'COD', note: 'contoh' },
-        { id: 'b', sold_on: d(1), product: 'Sticker Pack GoodNotes', packs: 5, price_per_pack: 12, method: 'COD', note: 'contoh' },
-        { id: 'c', sold_on: d(40), product: 'Planner Digital 2027', packs: 4, price_per_pack: 19, method: 'COD', note: 'contoh' }
-      ], [{ id: 'x', spent_on: d(2), category: 'Bahan mentah', amount: 50, note: 'Canva Pro (contoh)' }, { id: 'y', spent_on: d(3), category: 'Minyak & gas', amount: 30, note: 'Iklan IG (contoh)' }, { id: 'z', spent_on: d(45), category: 'Pembungkusan', amount: 20, note: 'contoh' }], $('month').value, y, mo);
+        { id: 'a', sold_on: d(0), product: 'Kek Coklat Moist', packs: 2, price_per_pack: 65, method: 'COD', note: 'contoh' },
+        { id: 'b', sold_on: d(0), product: 'Cupcake Strawberi (6 biji)', packs: 1, price_per_pack: 28, method: 'COD', note: 'contoh' },
+        { id: 'c', sold_on: d(1), product: 'Burnt Cheesecake', packs: 2, price_per_pack: 75, method: 'COD', note: 'contoh' },
+        { id: 'd', sold_on: d(3), product: 'Red Velvet Comel', packs: 1, price_per_pack: 85, method: 'COD', note: 'contoh' },
+        { id: 'e', sold_on: d(40), product: 'Kek Coklat Moist', packs: 3, price_per_pack: 65, method: 'COD', note: 'contoh' }
+      ], [{ id: 'x', spent_on: d(2), category: 'Bahan mentah', amount: 120, note: 'Coklat, tepung, telur (contoh)' }, { id: 'y', spent_on: d(3), category: 'Pembungkusan', amount: 45, note: 'Kotak kek & reben (contoh)' }, { id: 'w', spent_on: d(5), category: 'Minyak & gas', amount: 28, note: 'Gas dapur (contoh)' }, { id: 'z', spent_on: d(45), category: 'Bahan mentah', amount: 90, note: 'contoh' }], $('month').value, y, mo);
       $('oDue').value = t; $('stDate').value = t;
       const f = n => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
-      P = [{ id: 'p1', name: 'Template Canva Feed IG', unit: 'Canva, 30 reka bentuk (contoh)', price: 25, active: true, batch_packs: 50, cost_items: [{ name: 'Canva Pro', cost: 50 }, { name: 'Lesen font', cost: 30 }, { name: 'Mockup', cost: 20 }], cost_per_pack: 2 },
-           { id: 'p2', name: 'Sticker Pack GoodNotes', unit: 'PNG, 120 sticker (contoh)', price: 12, active: true, batch_packs: null, cost_items: [], cost_per_pack: null },
-           { id: 'p3', name: 'Planner Digital 2027', unit: 'PDF (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
-      C = [{ id: 'c1', name: 'Nurul (contoh)', phone: '012-345 6789', address: null, note: 'kedai kek' }, { id: 'c2', name: 'Hafiz (contoh)', phone: '019-876 5432', address: null, note: 'suka warna pastel' }];
-      O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Template Canva Feed IG', packs: 1, price: 25 }], total: 25, note: 'tukar warna ikut logo', sales_done: false },
-           { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, email: 'hafiz@contoh.com', note: 'hantar ke emel', sales_done: false },
-           { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
+      P = [{ id: 'p1', name: 'Kek Coklat Moist', unit: '1 kg, saiz 7 inci (contoh)', price: 65, active: true, batch_packs: 4, cost_items: [{ name: 'Coklat & koko', cost: 48 }, { name: 'Tepung, gula, telur', cost: 36 }, { name: 'Kotak kek', cost: 16 }], cost_per_pack: 25 },
+           { id: 'p2', name: 'Burnt Cheesecake', unit: '6 inci (contoh)', price: 75, active: true, batch_packs: 2, cost_items: [{ name: 'Cream cheese', cost: 52 }, { name: 'Telur & krim', cost: 18 }], cost_per_pack: 35 },
+           { id: 'p3', name: 'Red Velvet Comel', unit: '1 kg, hiasan cream cheese (contoh)', price: 85, active: true, batch_packs: null, cost_items: [], cost_per_pack: null },
+           { id: 'p4', name: 'Cupcake Strawberi (6 biji)', unit: 'kotak 6 (contoh)', price: 28, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
+      C = [{ id: 'c1', name: 'Nurul (contoh)', phone: '012-345 6789', address: 'Taman Melati, Kuantan', note: 'suka kurang manis' }, { id: 'c2', name: 'Aina (contoh)', phone: '019-876 5432', address: null, note: 'tempah setiap hari jadi anak' }, { id: 'c3', name: 'Farah (contoh)', phone: '011-2233 4455', address: null, note: null }];
+      O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Kek Coklat Moist', packs: 1, price: 65 }], total: 65, note: 'tulis "Happy Birthday Ibu" 🎂', sales_done: false },
+           { id: 'o2', customer_id: 'c2', customer_name: 'Aina (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, items: [{ product: 'Red Velvet Comel', packs: 1, price: 85 }, { product: 'Cupcake Strawberi (6 biji)', packs: 2, price: 28 }], total: 141, note: 'tema unicorn, warna pink', sales_done: false },
+           { id: 'o3', customer_id: 'c3', customer_name: 'Farah (contoh)', phone: '011-2233 4455', due_on: f(3), method: 'COD', status: 'Dalam proses', paid: true, items: [{ product: 'Burnt Cheesecake', packs: 1, price: 75 }], total: 75, note: 'ambil sendiri pukul 5 petang', sales_done: false }];
       M = [];
       renderExtra($('month').value);
       go(location.hash.slice(1));
