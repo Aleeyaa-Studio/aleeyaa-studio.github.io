@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worksheet Studio</title>
+<meta name="theme-color" content="#FFB6D2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Worksheet Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: comel, kemas dan yakin, macam butik kanak-kanak dalam talian
+   IDEA: kedai alat tulis; blob kuning di belakang beruang, bulatan format, kad produk bersih
+   PICTURE: logo beruang client di atas blob kuning dalam hero
+   COLOUR and TYPE: pastel pink #FFB6D2, kuning lemon #FCF9A0 (ikut warna client), putih; tapak plum gelap; Fredoka + Nunito
+   LAYOUT: tab di atas, jenama + troli, hero, jalur kelebihan, bulatan format, katalog, banner, cara beli, soalan lazim, tapak */
+:root{color-scheme:light;--bg:#fff;--soft:#FFB6D2;--card:#fff;--ink:#4A1F33;--mute:#82606E;--pink:#FFB6D2;--pinkD:#C2457A;--pinkS:#FFE1EC;--onP:#4A1F33;--yel:#FCF9A0;--yelS:#FEFCD6;--line:#FFD3E3;--chkP:#FFB6D2;--chkY:#FCF9A0;--chk:conic-gradient(var(--chkP) 25%,var(--chkY) 0 50%,var(--chkP) 0 75%,var(--chkY) 0);--plum:#3F1A2C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.6vw,36px);margin-bottom:16px}
+a{color:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+button,.btn{font:700 16px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--pink);color:var(--onP);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{filter:brightness(1.06)}button:disabled,.btn.off{opacity:.45;pointer-events:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.ghost{background:var(--pinkS);color:var(--pinkD)}.yb{background:var(--yel);color:#4A3300}.dark{background:var(--plum);color:#fff}.sm{padding:6px 14px;min-height:36px;font-size:14px}
+input,select,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
+[hidden]{display:none!important}
+
+/* ===== kepala ===== */
+.head{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line)}
+.ann{background:var(--pink);color:var(--onP);text-align:center;font:700 13px Nunito,sans-serif;padding:7px 12px}
+.mtabs{display:grid;grid-template-columns:repeat(3,1fr);max-width:1100px;margin:0 auto;border-bottom:1px solid var(--line)}
+.mtabs button{background:none;color:var(--mute);border-radius:0;padding:12px 4px;min-height:46px;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mtabs button.on{color:var(--pinkD);border-bottom-color:var(--pink)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{flex:1 1 auto;display:flex;align-items:center;gap:10px;background:none;color:var(--ink);padding:0;min-height:48px;border-radius:14px;text-align:left}
+.mark{width:52px;height:52px;border-radius:16px;background:#fff;border:2px solid var(--pinkS);overflow:hidden;flex:none;box-shadow:0 4px 10px rgba(240,64,127,.18)}
+.mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand b{font:700 clamp(17px,4.6vw,22px)/1.1 Fredoka,sans-serif;color:var(--pinkD)}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
+.lang{display:flex;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:3px}
+.lang button{background:none;color:var(--mute);border-radius:10px;padding:6px 10px;min-height:38px;font-size:14px}
+.lang button.on{background:var(--pink);color:var(--onP)}
+.cartb{background:var(--soft);border:2px solid var(--line);color:var(--pinkD);border-radius:14px;padding:0 10px;min-height:48px}
+.cartb.on{border-color:var(--pink)}.cartb svg{width:24px;height:24px}
+.w.brandrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px max(4vw,16px)}
+.brand{grid-column:2;flex:none;justify-self:center}.brandrow .tools{grid-column:3;justify-self:end}
+@media(max-width:760px){.w.brandrow{display:flex;justify-content:space-between}}
+@media(max-width:600px){.w.brandrow{gap:6px}.brand{gap:8px}}
+@media(max-width:400px){.brandrow .mark{width:40px;height:40px}.brandrow .brand b{font-size:15px}.brandrow .cartb{padding:0 6px}}
+.badge{background:var(--pink);color:var(--onP);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;background:var(--soft);border-radius:32px;margin-top:18px;padding:clamp(22px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:center}
+.hero::before{content:"";position:absolute;right:-8%;top:-20%;width:62%;aspect-ratio:1;background:var(--yel);border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:700;color:var(--ink)}
+.hero p{margin:12px 0 20px;font-size:18px;max-width:26em}
+.hcta{display:grid;gap:14px;margin:18px 0 22px;width:min(100%,420px)}
+.hb{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 52px;background:#fff;color:var(--plum);border:2.5px solid var(--plum);border-radius:999px;box-shadow:0 5px 0 var(--plum);font:700 19px/1.2 Fredoka,sans-serif;text-decoration:none;text-align:center;transition:transform .12s,box-shadow .12s}
+.hb svg{position:absolute;right:20px;width:24px;height:24px;color:var(--pinkD)}
+@media(max-width:480px){.hb{font-size:17px;padding:10px 40px}.hb svg{right:14px;width:22px;height:22px}}
+.hb:hover{filter:none;transform:translateY(-1px)}.hb:active{transform:translateY(4px);box-shadow:0 1px 0 var(--plum)}
+.hero img{width:min(100%,360px);justify-self:center;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:36px;padding:3%;box-shadow:0 14px 34px rgba(80,20,50,.22)}
+.sec{padding:40px 0 8px}
+
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.feat div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.feat .em{width:44px;height:44px;border-radius:12px;background:var(--yelS);display:grid;place-items:center;font-size:22px;flex:none}
+.feat div:nth-child(even) .em{background:var(--pinkS)}
+.feat b{font-size:14px;line-height:1.3}
+.fm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fm .fc{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:800}
+.fm .fc.on{background:var(--pink);color:var(--onP);border-color:var(--pink)}
+
+/* ===== katalog ===== */
+.tbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.tbar h2{margin:0}.tbar input{max-width:280px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;font:700 64px Fredoka,sans-serif;color:var(--pinkD);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#grid .card{background:var(--pink);border:3px solid var(--yel);border-radius:24px}#grid .ph{margin:10px 10px 0;border-radius:16px;border:0;padding:0;min-height:0;width:auto;color:var(--pinkD);font:700 64px Fredoka,sans-serif;cursor:pointer}
+#grid .cb{gap:6px}.fbadge{position:absolute;left:8px;top:8px;background:var(--yel);color:var(--ink);font:800 11px/1.2 Nunito,sans-serif;border-radius:8px;padding:4px 8px;box-shadow:0 2px 6px rgba(80,20,50,.15)}
+.meta{margin:0;font-size:13px;color:var(--ink);opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{font:700 17px Fredoka,sans-serif;color:var(--ink);margin-top:auto;padding-top:4px}
+.cb .pick{width:100%;background:var(--yel);color:var(--ink);min-height:42px;padding:8px 10px;font-size:15px}
+.sheet{position:fixed;inset:0;z-index:55;display:flex;align-items:flex-end;justify-content:center}
+.shbg{position:absolute;inset:0;background:rgba(60,15,40,.45)}
+.shc{position:relative;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;background:#fff;border:3px solid var(--yel);border-bottom:0;border-radius:26px 26px 0 0;overflow:hidden;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.shh{display:flex;gap:12px;align-items:center;background:var(--pink);padding:14px}
+.shimg{width:64px;height:64px;flex:none;border-radius:14px;background:#fff;overflow:hidden;display:grid;place-items:center;font:700 30px Fredoka,sans-serif;color:var(--pinkD)}.shimg img{width:100%;height:100%;object-fit:cover}
+.sht{flex:1;min-width:0}.sht h2{font-size:19px;margin:0;line-height:1.2}.sht .ds{font-size:13px;color:var(--ink);opacity:.8;margin-top:2px}
+.shh .xb{width:42px;min-height:42px;font-size:24px;align-self:flex-start}
+.shb{padding:14px;display:grid;gap:8px;overflow-y:auto}.shl{font-size:13px}
+.vcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vc{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;min-height:40px;padding:6px 10px;font-size:14px;font-weight:700}
+.vc.on{background:var(--yel);border-color:var(--pinkD)}
+.shf{display:flex;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
+.shf small{display:block;font-size:12px;color:var(--mute);font-weight:700}.shf b{font:700 20px Fredoka,sans-serif}
+.shf button{flex:1}
+@media(min-width:700px){.sheet{align-items:center}.shc{border-radius:26px;border-bottom:3px solid var(--yel)}}
+.tags{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+.tags span{background:#fff;color:var(--pinkD);font:800 12px Nunito,sans-serif;border-radius:999px;padding:3px 10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cb h3{font:800 17px/1.3 Nunito,sans-serif}.ds{color:var(--mute);margin:0;font-size:15px}
+.from{font:700 16px Fredoka,sans-serif;color:var(--ink);background:var(--yel);border-radius:999px;padding:2px 14px;align-self:flex-start}
+.fmt{display:flex;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.fmt>.ds{padding:8px 10px;font-size:13px}.fmt .chip{flex:1;min-width:0}.fmt .chip+.chip span{border-left:2px solid var(--line)}.chip{display:block;cursor:pointer;position:relative}.chip input{position:absolute;opacity:0}
+.chip span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:7px 6px;font-weight:800;font-size:14px;line-height:1.2;background:#fff;height:100%}.chip span b{font-size:12.5px;font-weight:700;color:var(--mute)}
+.chip input:checked+span{background:var(--yel);box-shadow:inset 0 -3px 0 var(--pinkD)}.chip input:checked+span b{color:var(--ink)}.chip input:focus-visible+span{outline:3px solid var(--yel)}
+.chip b,.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.add{margin-top:auto;width:100%}
+.pnote{margin:0;font-size:12.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.7);border-radius:10px;padding:6px 9px;line-height:1.35}#grid .sv{min-height:40px;padding:6px 10px;font-size:14px}#grid .lb{font-size:13px;gap:3px}
+.promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.pb{border-radius:28px;padding:clamp(20px,4vw,34px);display:grid;gap:10px;justify-items:start}
+.pb h3{font-size:clamp(24px,4vw,32px)}.pb p{margin:0;max-width:20em}
+.pb.y{background:var(--yel);color:#3F2C00}.pb.p{background:var(--pink);color:var(--onP)}
+.pb.y .btn{background:var(--plum);color:#fff}.pb.p .btn{background:#fff;color:var(--pinkD)}
+
+/* ===== cara beli & soalan lazim ===== */
+.how{background:var(--soft);margin:44px calc(50% - 50vw) 0;padding:8px max(4vw,16px) 44px}
+.how>div{max-width:1100px;margin:0 auto}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.step{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.ico{width:60px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:4px;font:700 17px Fredoka,sans-serif;grid-row:span 2}
+.ico svg{width:26px;height:26px}
+.i1{background:var(--pinkS);color:var(--pinkD)}.i2{background:var(--yelS);color:#7A5500}.i3{background:#FFE8DC;color:#A5481F}
+.step h3{font-size:21px}.step p{margin:0;color:var(--mute)}
+.faq{background:#fff;border:2px solid var(--line);border-radius:22px;padding:0 18px;margin-bottom:12px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 17px/1.35 Nunito,sans-serif;padding:16px 0;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:3px solid var(--pinkD);border-bottom:3px solid var(--pinkD);transform:rotate(45deg);flex:none;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(-135deg)}
+.faq p{margin:0;padding:0 0 16px;color:var(--mute)}
+
+/* ===== troli, semak, borang ===== */
+.box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.it small{display:block;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;min-height:36px;padding:0;background:var(--pinkS);color:var(--pinkD)}
+.tot{font:700 24px Fredoka,sans-serif;color:var(--pinkD)}
+.empty{color:var(--mute);text-align:center;padding:24px;border:2px dashed var(--line);border-radius:22px;margin:0;grid-column:1/-1}
+.msg{font-weight:700;color:var(--pinkD);min-height:1.5em;margin:0}
+.narrow{max-width:460px;margin:0 auto}
+.res{background:var(--soft);border-radius:16px;padding:14px 16px;display:grid;gap:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));z-index:15}
+.bar a{width:100%;max-width:520px;margin:0 auto;display:flex}
+footer{background:var(--plum);color:#F6D5E2;padding:34px max(4vw,16px) calc(100px + env(safe-area-inset-bottom))}
+footer .fg{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:24px}
+footer .fb{display:flex;align-items:center;gap:12px;color:#fff;font:700 22px/1.15 Fredoka,sans-serif}
+footer .mark{width:50px;height:50px}
+footer p{margin:10px 0 0;max-width:24em}
+footer h4{margin:0 0 8px;color:#fff;font:700 17px Fredoka,sans-serif}
+footer a,footer button.lk{display:flex;width:100%;color:#F6D5E2;text-decoration:none;background:none;padding:4px 0;min-height:36px;font:600 15px/1.3 Nunito,sans-serif;justify-content:flex-start;text-align:left;border-radius:0}
+footer a:hover,footer button.lk:hover{color:#fff;filter:none}
+.fbot{max-width:1100px;margin:22px auto 0;border-top:1px solid #6B3A52;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;color:#D9A9BD;font-size:14px}
+.fbot small{font-size:inherit;color:inherit}footer p.credit{margin:0;max-width:none;color:inherit;font-size:inherit}footer p.credit b{color:#fff}
+
+/* ===== skrin bayaran ===== */
+.pay{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
+.payh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);border-bottom:2px solid var(--line)}
+.payh h2{font-size:clamp(22px,6vw,30px);margin:0}
+.xb{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;width:52px;min-height:52px;padding:0;font-size:28px}
+.payb{flex:1;min-height:0;overflow-y:auto;padding:20px max(4vw,16px);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.payb>*{width:100%;max-width:480px;flex-shrink:0}
+.qrc{border:2px solid var(--line);border-radius:26px;padding:16px;background:#fff;display:flex;justify-content:center;align-items:center;min-height:200px;color:var(--mute);overflow:hidden}
+.qrc img{display:block;width:auto;height:auto;max-width:100%;max-height:min(68vh,520px);object-fit:contain;border-radius:12px;flex:none}
+.acct{font:700 clamp(22px,6vw,30px)/1.15 Fredoka,sans-serif;text-transform:uppercase;margin-top:6px}
+.cpay{display:grid;gap:10px;border-top:2px dashed var(--line);padding-top:14px;margin-top:4px}.cpt{font:700 18px Fredoka,sans-serif;color:var(--pinkD)}
+.cpay .qrc{min-height:160px;padding:12px;border-radius:20px}.cpay .qrc img{max-height:min(60vh,420px)}.cacct{margin:0;text-align:center;font:700 18px/1.2 Fredoka,sans-serif;text-transform:uppercase}
+.camt{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--yelS);border-radius:12px;padding:8px 12px;font-weight:700}.camt b{font-size:20px;color:var(--pinkD)}.cbank{margin:0;font-size:13px;text-align:center}
+.ref{margin:0;color:var(--mute);font-size:18px}.codebox{background:var(--yelS);border:2px dashed var(--pink);border-radius:20px;padding:14px 16px;text-align:center;display:grid;gap:8px;justify-items:center}.codebox small{font-weight:800;color:var(--mute)}.codebox #pRef{font:700 32px/1 Fredoka,sans-serif;letter-spacing:2px;color:var(--ink);user-select:all;word-break:break-all}.codebox ol{margin:4px 0 0;padding-left:20px;text-align:left;font-size:14px;color:var(--ink);display:grid;gap:3px}
+.amt{font:700 clamp(38px,11vw,52px)/1 Fredoka,sans-serif;color:var(--pinkD);margin:6px 0 0}
+.pst{font-weight:800;font-size:18px;margin:0}
+.sum{text-align:left;font-size:15px;display:grid;gap:4px}.sum div{display:flex;justify-content:space-between;gap:10px}.sum span:last-child{white-space:nowrap}
+.box input[type=file]{padding:8px}
+.wab{background:#E4F5EC;color:#1D6B45;justify-self:start;width:auto}
+.payf{padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
+.payf button{color:#fff;width:100%;max-width:520px;margin:0 auto;display:flex;background:var(--pinkD);border-radius:16px;min-height:52px}
+
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 16px}footer .fg>:first-child{grid-column:1/-1}}
+@media(max-width:600px){
+  .brand b{max-width:none;font-size:clamp(16px,4.6vw,20px)}.mark{width:46px;height:46px}.lang button{padding:6px 8px;font-size:13px}.cartb{padding:0 8px}.tools{gap:6px}
+  .hero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.hero::before{right:-30%;top:auto;bottom:-12%;width:90%}.hero img{width:210px;order:-1}.hero p{margin-inline:auto}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#grid .chip span{font-size:13px}#grid .cb .pick{font-size:14px}#grid .pr{font-size:15px}
+  .promo{grid-template-columns:minmax(0,1fr)}.tbar input{max-width:none}
+}
+
+#grid .card{border-width:2px;border-radius:20px}#grid .ph{margin:8px 8px 0;border-radius:14px}
+#grid .cb{padding:10px 12px 12px;gap:4px}#grid .cb h3{font:800 15px/1.3 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#grid .meta{font-size:12px;-webkit-line-clamp:1}#grid .pr{font-size:15px;padding-top:6px}
+#grid .cb .pick{min-height:36px;padding:6px 10px;font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="ann" data-i="ann">✨ Pos ke seluruh Malaysia · Bayar guna DuitNow QR ✨</div>
+<header class="head">
+  <div class="w brandrow">
+    <button class="brand" id="brand" aria-label="Kertas Ceria"><span class="logo-t">kertas<br>ceria<i aria-hidden="true"></i></span></button>
+    <nav class="mtabs" id="mtabs" aria-label="Menu utama">
+      <button data-v="cat" data-i="tCat" class="on">Kedai</button>
+      <button data-v="how" data-i="tHow">Cara beli</button>
+      <button data-v="track" data-i="tTrack">Semak pesanan</button>
+    </nav>
+    <div class="tools">
+      <button class="cartb" id="nCart" aria-label="Troli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cBadge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div id="vShop">
+  <section class="hero2">
+    <div class="htx">
+      <h1><span class="r">Alat tulis kecil,</span> <span class="b">hari lebih ceria</span></h1>
+      <p data-i="heroP">Buku nota, pen dan barang comel untuk meja yang lebih gembira.</p>
+      <button type="button" class="cta" data-kat="all"><span data-i="heroBtn">Beli sekarang</span> →</button>
+    </div>
+    <div class="hart"><img src="img/hero.svg" alt="Meja comel dengan cawan pen, buku nota, lampu merah dan nota lekat"></div>
+  </section>
+<main class="w">
+  <div class="cats" role="group" aria-label="Kategori"><button type="button" class="ccat" data-kat="buku"><span class="cc" style="background:#E5443A"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="10" width="32" height="44" rx="4" fill="#fff"/><rect x="16" y="10" width="8" height="44" rx="3" fill="#C9C0F2"/><rect x="28" y="18" width="14" height="8" rx="2" fill="#F49AB6"/></svg></span><b>Buku Nota</b><small>Idea bermula di sini</small></button><button type="button" class="ccat" data-kat="tulis"><span class="cc" style="background:#7FB6E8"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="12" width="7" height="40" rx="3" fill="#E5443A" transform="rotate(-10 21 52)"/><rect x="29" y="10" width="7" height="42" rx="3" fill="#FFC94D"/><rect x="40" y="12" width="7" height="40" rx="3" fill="#F49AB6" transform="rotate(10 43 52)"/></svg></span><b>Alat Tulis</b><small>Untuk fikiran ceria</small></button><button type="button" class="ccat" data-kat="kad"><span class="cc" style="background:#C9B8F2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="18" width="40" height="30" rx="3" fill="#fff"/><path d="M12 20l20 14 20-14" fill="none" stroke="#F49AB6" stroke-width="3"/><path d="M38 40c-3-4-9 0 0 7 9-7 3-11 0-7z" fill="#E5443A"/></svg></span><b>Kad & Kertas</b><small>Nota kecil, rasa besar</small></button><button type="button" class="ccat" data-kat="meja"><span class="cc" style="background:#F7B8C8"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="24" width="40" height="26" rx="6" fill="#E5443A"/><rect x="12" y="20" width="40" height="7" rx="3.5" fill="#3A2A2A"/><circle cx="47" cy="23.5" r="3" fill="#FFD36E"/></svg></span><b>Aksesori Meja</b><small>Ruang kerja gembira</small></button><button type="button" class="ccat" data-kat="hadiah"><span class="cc" style="background:#BFE3F2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="36" height="24" rx="3" fill="#fff"/><rect x="12" y="22" width="40" height="9" rx="3" fill="#F49AB6"/><rect x="29" y="22" width="6" height="30" fill="#E5443A"/><path d="M32 22c-8-10-16-2-8 0M32 22c8-10 16-2 8 0" fill="none" stroke="#E5443A" stroke-width="3"/></svg></span><b>Hadiah & Sticker</b><small>Untuk insan tersayang</small></button><button type="button" class="ccat" data-kat="all"><span class="cc" style="background:#FBE3A6"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#E5443A"><circle cx="32" cy="22" r="7"/><circle cx="42" cy="30" r="7"/><circle cx="38" cy="42" r="7"/><circle cx="26" cy="42" r="7"/><circle cx="22" cy="30" r="7"/></g><circle cx="32" cy="32" r="6" fill="#FFD36E"/></svg></span><b>Semua Barang</b><small>Comel & ceria</small></button></div>
+
+  <section class="sec" id="koleksi"><div class="tbar"><h2 data-i="collT">Paling laris</h2><input id="q" type="search" data-ph="search" placeholder="Cari barang comel…" aria-label="Cari"></div><div class="fm" id="fm" role="group" aria-label="Kategori"></div><div class="grid" id="grid"><p class="empty">…</p></div></section>
+
+  <section class="story">
+    <div class="sto">
+      <div class="sto-img"><img src="img/kad.svg" alt=""></div>
+      <div><h2>Dunia yang lebih <span>comel &amp; ceria</span></h2>
+        <p>Kertas Ceria bermula dengan satu kepercayaan mudah: barang kecil yang comel boleh buat hari biasa terasa lebih gembira. Setiap barang kami pilih dengan teliti untuk meja, beg dan hadiah anda.</p>
+        <p class="sig">Nadia, pemilik Kertas Ceria</p>
+        <button type="button" class="ghost" data-nav="how">Cara beli →</button></div>
+    </div>
+    <figure class="testi"><blockquote>"Barang dia lagi comel bila sampai! Dibungkus elok, siap ada sticker percuma. Anak saya suka sangat."</blockquote><div class="stars" aria-label="5 bintang">★★★★★</div><figcaption>Aina R. (contoh)</figcaption><span class="heart" aria-hidden="true">♥</span></figure>
+  </section>
+
+  <div class="how" id="how"><div>
+    <section class="sec"><h2 data-i="howT">Cara beli</h2>
+      <div class="steps">
+        <div class="step"><div class="ico i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>1</div><h3 data-i="s1t">Pilih bahan</h3><p data-i="s1d">Pilih variasi dan format PDF atau hardcopy, kemudian tambah ke troli.</p></div>
+        <div class="step"><div class="ico i2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3 0v-3"/></svg>2</div><h3 data-i="s2t">Bayar melalui QR</h3><p data-i="s2d">Isi nama, no telefon, emel dan alamat pos. Kemudian imbas DuitNow QR dan muat naik resit.</p></div>
+        <div class="step"><div class="ico i3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>3</div><h3 data-i="s3t">Terima pesanan</h3><p data-i="s3d">PDF dihantar selepas bayaran disahkan. Hardcopy dipos ke alamat anda.</p></div>
+      </div></section>
+    <section class="sec" id="faqs"><h2 data-i="faqT">Soalan lazim</h2>
+      <details class="faq"><summary data-i="q1">Bila saya dapat PDF?</summary><p data-i="a1">Selepas kami sahkan bayaran daripada resit yang anda muat naik, PDF dihantar kepada anda.</p></details>
+      <details class="faq"><summary data-i="q2">Boleh beli PDF dan hardcopy dalam satu pesanan?</summary><p data-i="a2">Boleh. Tambah kedua-duanya ke troli. Caj pos dikira sekali sahaja untuk satu pesanan.</p></details>
+      <details class="faq"><summary data-i="q3">Berapa caj pos?</summary><p data-i="a3">Setiap produk hardcopy ada caj pos sendiri. Jumlah penuh dipaparkan di troli sebelum anda bayar. PDF tiada caj pos.</p></details>
+    </section>
+  </div></div>
+</div>
+
+<div id="vTrack" hidden><section class="sec">
+  <form class="box narrow" id="tf">
+    <h2 style="margin:0;font-size:30px" data-i="trackT">Semak pesanan</h2>
+    <p class="ds" data-i="trackD">Masukkan kod order dan no telefon yang anda guna semasa membuat pesanan.</p>
+    <label class="lb"><span data-i="fCode">Kod order</span><input id="tCode" maxlength="30" autocapitalize="characters" placeholder="SB-XXXXXX" required></label>
+    <label class="lb"><span data-i="fPhone">No telefon</span><input id="tTel" type="tel" maxlength="20" autocomplete="tel" required></label>
+    <button id="tBtn" data-i="trackBtn">Semak</button>
+    <div class="res" id="tRes" hidden aria-live="polite"></div>
+  </form>
+</section></div>
+
+<div id="vCart" hidden><section class="sec"><h2 data-i="cartT">Troli & bayaran</h2>
+  <div class="two">
+    <div class="box"><div id="cart"></div>
+      <div class="row" id="posRow" hidden><span data-i="posL">Caj pos</span><b class="num" id="pos"></b></div>
+      <div class="row"><b data-i="totL">Jumlah</b><span class="tot num" id="total">RM0.00</span></div></div>
+    <form class="box" id="co" hidden novalidate>
+      <label class="lb"><span data-i="fName">Nama penuh</span><input id="cNama" maxlength="60" autocomplete="name" required></label>
+      <label class="lb"><span data-i="fPhoneW">No telefon (WhatsApp)</span><input id="cTel" type="tel" maxlength="20" autocomplete="tel" placeholder="012-345 6789" required></label>
+      <label class="lb"><span data-i="fEmail">Emel (untuk terima PDF)</span><input id="cEm" type="email" maxlength="80" autocomplete="email" placeholder="nama@emel.com"></label>
+      <p class="pnote" id="cPdfN" hidden>📩 Akses melalui WhatsApp atau e-mel selepas bayaran</p>
+      <label class="lb" id="cAlL"><span data-i="fAddr">Alamat pos</span><textarea id="cAl" rows="3" maxlength="240" autocomplete="street-address"></textarea></label>
+      <div class="cpay" id="cPay">
+        <b class="cpt" data-i="cPayT">Bayar guna DuitNow QR</b>
+        <div class="qrc" id="cQr"></div>
+        <p class="cacct" id="cAcct" hidden></p>
+        <p class="camt"><span data-i="cPayAmt">Jumlah perlu dibayar</span><b class="num" id="cAmt">RM0.00</b></p>
+        <p class="ds cbank" id="cBank" hidden></p>
+        <label class="lb"><span data-i="cProofL">Resit bayaran (gambar atau PDF, maks 4 MB)</span><input type="file" id="cFile" accept="image/*,application/pdf"></label>
+        <p class="ds" style="margin:0;font-size:13px" data-i="cProofH">Belum bayar? Boleh hantar order dahulu dan muat naik resit kemudian.</p>
+      </div>
+      <button type="button" id="send" disabled></button><p class="msg" id="cMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section></div>
+</main>
+
+
+<section class="keep"><div class="w keep-in"><h2>Jom kekal<br>berhubung</h2><p>Dapatkan berita barang baru, promosi dan sedikit keceriaan di WhatsApp.</p><a class="btn wbtn" href="https://wa.me/message/RAMTJZI3MS3RF1" target="_blank" rel="noopener">WhatsApp kami</a><span class="script" aria-hidden="true">Hari ceria bersama!</span></div></section>
+<footer>
+  <div class="fg">
+    <div><div class="fb logo-t">kertas<br>ceria<i aria-hidden="true"></i></div><p data-i="foot">Barang comel untuk hari yang lebih ceria.</p></div>
+    <div><h4 data-i="fShop">Kedai</h4><button class="lk" data-kat="all">Semua barang</button><button class="lk" data-nav="how">Cara beli</button><button class="lk" data-nav="track">Semak pesanan</button></div>
+    <div><h4 data-i="fHelp">Bantuan</h4><a href="https://wa.me/message/RAMTJZI3MS3RF1" target="_blank" rel="noopener">WhatsApp</a><a href="admin.html">Pemilik kedai</a></div>
+  </div>
+  <div class="fbot"><small>© Kertas Ceria (kedai contoh)</small><p class="credit">Website oleh <b>Aleeyaa Studio</b></p></div>
+</footer>
+
+<div class="sheet" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkT" hidden>
+  <div class="shbg" data-close></div>
+  <div class="shc">
+    <div class="shh"><div class="shimg" id="pkImg"></div><div class="sht"><h2 id="pkT"></h2><p class="ds" id="pkD"></p></div><button type="button" class="xb" id="pkX" data-close aria-label="Tutup">×</button></div>
+    <div class="shb"><div id="pkV"></div><b class="shl" data-i="fmtL">Format</b><div class="fmt" id="pkF"></div>
+      <p class="pnote" id="pkN" hidden>📩 Akses melalui WhatsApp atau e-mel selepas bayaran</p></div>
+    <div class="shf"><div><small data-i="priceL">Harga</small><b class="num" id="pkP"></b></div><button type="button" id="pkAdd">Tambah ke troli</button></div>
+  </div>
+</div>
+
+<div class="pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT" hidden>
+  <div class="payh"><h2 id="payT" data-i="payT">Bayaran DuitNow QR</h2><button type="button" class="xb" id="payX" aria-label="Tutup">×</button></div>
+  <div class="payb">
+    <div class="qrc" id="qr"></div>
+    <h3 class="acct" id="pAcct"></h3>
+    <div class="codebox" id="pCode">
+      <small>Kod order anda</small>
+      <b id="pRef"></b>
+      <button type="button" class="yb sm" id="pCopy">📋 Salin kod</button>
+      <ol>
+        <li><b>Simpan kod ini</b>: salin atau tangkap skrin sekarang.</li>
+        <li>Guna kod + <b>no telefon</b> anda di tab <b>Semak pesanan</b> untuk tengok status dan no tracking pos.</li>
+        <li>Hantar kod ini kepada kami di WhatsApp jika perlu bantuan.</li>
+      </ol>
+    </div>
+    <p class="amt num" id="pAmt"></p>
+    <p class="pst" id="pSt"></p>
+    <div class="box sum" id="pSum"></div>
+    <p class="ds" style="text-align:center" id="pNote"></p>
+    <div class="box">
+      <b data-i="proofT">Muat naik resit bayaran</b>
+      <input type="file" id="pFile" accept="image/*,application/pdf">
+      <p class="ds" style="margin:0" data-i="proofHint">Gambar atau PDF, sehingga 4 MB.</p>
+      <button type="button" class="ghost" id="pUp" disabled data-i="proofBtn">Muat naik resit</button>
+      <p class="msg" id="pUpM" aria-live="polite"></p>
+    </div>
+    <a class="btn wab" id="wa" target="_blank" rel="noopener" data-i="help">Bantuan WhatsApp</a>
+  </div>
+  <div class="payf"><button type="button" id="pCheck" data-i="check">Semak pesanan</button></div>
+</div>
+<div class="bar" id="bar" hidden><a class="btn yb" href="#" id="barA"></a></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
