@@ -44,7 +44,7 @@ dash(){
   const si=(em,l,v,sub)=>`<div><span class="em">${em}</span><span><small>${l}</small><b class="num">${v}</b><em>${sub}</em></span></div>`;
   return `<section class="dhero"><div><h2>Hai, bos!</h2><p>${pend.length?`Ada ${pend.length} order menunggu semakan bayaran.`:'Belum ada order baru. Semua dah disemak.'}</p>
     <div class="acts"><button class="btn dark" data-p="order">Semak order</button><button class="btn wht" data-p="prod">Tambah produk</button></div></div>
-    <img src="img/logo.svg" alt="Logo Paper Crush"></section>
+    <img src="img/logo.png" alt="Logo Paper Crush"></section>
   <div class="dstrip">${si('💰','Jualan '+monthName(M),rm(sv),s.length+' order')}${si('🧾','Belanja',rm(ev),e.length+' rekod')}${si('📈','Untung bersih',rm(sv-ev),'jualan tolak belanja')}${si('⏳','Menunggu semakan',pend.length,'order baru')}</div>
   <section><h2 class="dt">Pintasan</h2><div class="fm">
     <button class="fc" data-p="kal"><span>📅</span>Kalendar</button><button class="fc" data-p="prod"><span>🗂️</span>Produk</button><button class="fc" data-p="cust"><span>👥</span>Pelanggan</button><button class="fc" data-p="lap"><span>📊</span>Laporan</button></div></section>

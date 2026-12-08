@@ -6,7 +6,7 @@
 <title>Admin Paper Crush (demo)</title>
 <meta name="theme-color" content="#F2A66B">
 <link rel="manifest" href="admin.webmanifest">
-<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="icon" type="image/png" href="img/ikon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 .awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 12px 0,var(--pink) 11.5px,transparent 12px) 0 0/24px 14px repeat-x}
 .awn>*{position:relative}
 .awn img{width:112px;height:112px;border-radius:28px;background:#fff;object-fit:contain;padding:3px;display:block;margin:0 auto 10px;box-shadow:0 0 0 5px rgba(255,255,255,.65)}
-.awn b{display:block;font:700 22px Fredoka,sans-serif;color:var(--pinkD)}
+.awn b{display:block;font:700 22px Fredoka,sans-serif;color:#6B4530}
 .awn small{display:block;font:400 11px Poppins,sans-serif;letter-spacing:.22em;color:var(--ink);opacity:.75;margin-top:4px}
 .side nav{padding:10px 14px;flex:1}
 .gl{font:800 14px Nunito,sans-serif;color:var(--mute);margin:16px 8px 6px}
@@ -162,7 +162,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 <body>
 
 <div class="gate" id="login" hidden><div class="gc">
-  <div class="awn"><img src="img/logo.svg" alt=""><b>Paper Crush</b><small>BUSINESS SYSTEM</small></div>
+  <div class="awn"><img src="img/ikon.png" alt=""><b>Paper Crush</b><small>BUSINESS SYSTEM</small></div>
   <div class="gb"><h1>Hai bos! 👋</h1><p class="ds">Masukkan emel pemilik. Kami hantar kod log masuk ke emel anda.</p></div>
   <form id="lf" novalidate><label class="lb" for="lEmel">Emel<input id="lEmel" type="email" autocomplete="email" inputmode="email" placeholder="nama@emel.com"></label>
     <button id="lBtn">Hantar kod log masuk</button><p class="msg" id="lMsg" aria-live="polite"></p>
@@ -175,12 +175,12 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 </div></div>
 
 <div class="gate" id="denied" hidden><div class="gc">
-  <div class="awn"><img src="img/logo.svg" alt=""><b>Tiada akses</b><small>BUSINESS SYSTEM</small></div>
+  <div class="awn"><img src="img/ikon.png" alt=""><b>Tiada akses</b><small>BUSINESS SYSTEM</small></div>
   <div class="gb"><p class="ds">Akaun ini belum didaftarkan sebagai pemilik. Minta pembangun kedai tambah emel ini dahulu.</p><button type="button" id="bOut2">Log keluar</button></div>
 </div></div>
 
 <div class="gate" id="lock" hidden><div class="gc">
-  <div class="awn"><img src="img/logo.svg" alt=""><b>Paper Crush</b><small>BUSINESS SYSTEM</small></div>
+  <div class="awn"><img src="img/ikon.png" alt=""><b>Paper Crush</b><small>BUSINESS SYSTEM</small></div>
   <div class="gb"><h1 id="pinTitle">Hai bos! 👋</h1><p class="pin-sub" id="pinSub">Masukkan PIN untuk buka</p><p class="ds" id="pinHint"></p>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="pin-msg" id="pinMsg" role="status" aria-live="polite"></p>
@@ -195,7 +195,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 
 <div id="app" hidden>
   <aside class="side" id="side" aria-label="Menu">
-    <div class="awn"><img src="img/logo.svg" alt=""><b>Paper Crush</b><small>BUSINESS SYSTEM</small></div>
+    <div class="awn"><img src="img/ikon.png" alt=""><b>Paper Crush</b><small>BUSINESS SYSTEM</small></div>
     <nav id="menu"></nav>
     <div class="sf"><div id="uEmail"></div><div class="acts">
       <button id="bLock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Kunci</button>
