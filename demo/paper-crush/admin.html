@@ -157,6 +157,15 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.vr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vr>:first-child{grid-column:1/-1}.kk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kk>:first-child{grid-column:1/-1}}
+
+/* latar grid sama macam kedai (bahagian logo) */
+.awn,.dhero{background:linear-gradient(rgba(159,181,138,.28) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(159,181,138,.28) 1px,transparent 1px) 0 0/22px 22px,#FFF8EA}
+.awn{border-bottom:3px solid #5B3E2B}
+.awn::after{display:none}
+.awn img{background:#FCE3CC;border:3px solid #5B3E2B;box-shadow:4px 4px 0 #5B3E2B;transform:rotate(-4deg);border-radius:16px}
+.dhero{border:3px solid #5B3E2B;box-shadow:5px 5px 0 #5B3E2B}
+.dhero::before{background:#B7CBA4;opacity:.55}
+.dhero img{background:#FCE3CC;border:3px solid #5B3E2B;box-shadow:5px 5px 0 #5B3E2B;transform:rotate(-4deg);border-radius:18px}
 </style>
 </head>
 <body>
