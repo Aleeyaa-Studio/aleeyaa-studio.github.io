@@ -199,6 +199,14 @@ $('tf').addEventListener('submit',async e=>{
 
 /* ---------- mula ---------- */
 function drawFoot(){}
+/* Mod demo sahaja: pautan client diganti dengan WhatsApp Aleeyaa Studio. */
+if(DEMO){
+  document.querySelectorAll('a[href^="https://t.me/"]').forEach(a=>a.remove());
+  document.querySelectorAll('a[href^="https://wa.me/message/"]').forEach(a=>{
+    a.href='https://wa.me/60139307238?text='+encodeURIComponent('Hai Aleeyaa Studio! Saya dah cuba demo kedai, nak tanya pasal pakej Full.');
+    (a.querySelector('span')||a).textContent='WhatsApp Aleeyaa Studio';
+  });
+}
 async function boot(){
   await window.WS.init();
   const d=await api.load();P=d.P;S=d.S;drawShop();drawCart();drawFoot();
