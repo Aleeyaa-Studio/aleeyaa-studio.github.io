@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-StFUqBcfqD/KRdoPU0+MFJ0NKuhVSnfJyZm5LibrBQs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-cOZwk2lsbXMGT+G/ZEE3cKLGiwxPXZjDcJOfjC/AfW0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -611,10 +611,10 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         <p id="hLine">Jom tengok jualan hari ni.</p>
       </div>
       <div class="card today-card">
-        <div class="today-head"><h3>Order hari ini</h3><button class="mini" data-go="order">Semua order →</button></div>
+        <div class="today-head"><h3>Order aktif</h3><button class="mini" data-go="order">Semua order →</button></div>
         <div class="stchips" id="todayChips"></div>
         <div class="olist" id="todayOrders"></div>
-        <p class="empty" id="todayEmpty" hidden>Tiada order untuk hari ini.</p>
+        <p class="empty" id="todayEmpty" hidden>Tiada order yang belum selesai.</p>
       </div>
       <div class="kpis">
         <div class="kpi"><span class="ico"><svg class="i"><use href="#ic-sun"/></svg></span><span>Jualan hari ini</span><b class="num" id="kToday">RM0.00</b><small id="kTodayN"></small></div>
@@ -1574,9 +1574,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   $('sProd').addEventListener('change', () => { const pr = priceOf($('sProd').value); if (pr != null) $('sPrice').value = pr; });
 
   function renderToday() {
-    const t = todayStr(), rank = s => STATUS.indexOf(s);
-    const list = O.filter(o => o.due_on === t && o.status !== 'Batal').sort((a, b) => rank(a.status) - rank(b.status));
-    $('todayChips').innerHTML = STATUS.slice(0, 4).map(s => `<span data-st="${s}">${s}<b>${list.filter(o => o.status === s).length}</b></span>`).join('');
+    const list = O.filter(o => o.status !== 'Selesai' && o.status !== 'Batal').sort((a, b) => a.due_on.localeCompare(b.due_on));
+    $('todayChips').innerHTML = STATUS.filter(s => s !== 'Selesai' && s !== 'Batal').map(s => `<span data-st="${s}">${s}<b>${list.filter(o => o.status === s).length}</b></span>`).join('');
     $('todayChips').hidden = !list.length;
     $('todayOrders').innerHTML = list.map(ordCard).join('');
     $('todayEmpty').hidden = list.length > 0;
