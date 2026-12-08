@@ -1,6 +1,6 @@
 'use strict';
 {
-const {$,esc,rm,num,normTel,blob,api,auth,DEMO}=window.WS;
+const {$,esc,rm,num,normTel,blob,api,auth,DEMO,KAT,katOf}=window.WS;
 const FMT={pdf:'PDF',hard:'Hardcopy'};
 const MON=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
 const CATS=['Cetakan & jilid','Kertas & alat tulis','Pos & bungkusan','Iklan','Lain-lain'];
@@ -90,6 +90,7 @@ kira(){
 
 prod(){return `<div class="two"><form class="card form" id="pf"><h2 id="pfT">Tambah produk baru</h2>
   <label class="lb">Nama produk<input id="pName" maxlength="80" required></label>
+  <label class="lb">Kategori<select id="pKat">${KAT.map(k=>`<option value="${k[0]}">${esc(k[1])}</option>`).join('')}</select></label>
   <label class="lb">Keterangan ringkas<textarea id="pDesc" rows="2" maxlength="300"></textarea></label>
   <div class="row" style="justify-content:flex-start"><div class="thumb" id="pImgV"></div><label class="lb">Gambar produk<input type="file" id="pImg" accept="image/*"></label></div>
   <label class="lb">Caj pos untuk hardcopy (RM)<input id="pPos" type="number" min="0" step="0.01" inputmode="decimal" placeholder="8.00"></label>
@@ -229,11 +230,11 @@ function drawCust(){
 }
 
 /* ---------- produk ---------- */
-const blank=()=>({name:'',desc:'',img:'',pos:'',on:true,vars:[{n:'Standard',pdf:'',hard:'',file:'',fn:''}]});
+const blank=()=>({name:'',desc:'',img:'',pos:'',on:true,kat:'lain',vars:[{n:'Standard',pdf:'',hard:'',file:'',fn:''}]});
 function drawForm(){
   if(!ed)ed=blank();
   $('pfT').textContent=ed.id?'Edit produk':'Tambah produk baru';
-  $('pName').value=ed.name;$('pDesc').value=ed.desc;$('pPos').value=ed.pos??'';$('pOn').checked=ed.on!==false;
+  $('pName').value=ed.name;$('pKat').value=katOf(ed);$('pDesc').value=ed.desc;$('pPos').value=ed.pos??'';$('pOn').checked=ed.on!==false;
   $('pImgV').innerHTML=blob(ed.img)?`<img src="${esc(blob(ed.img))}" alt="">`:'';
   $('vars').innerHTML=ed.vars.map((v,i)=>`<div class="vr" data-i="${i}">
     <label class="lb">Nama variasi<input data-k="n" value="${esc(v.n)}" maxlength="60" placeholder="Tahun 1"></label>
@@ -244,7 +245,7 @@ function drawForm(){
 }
 function drawAdminList(){
   $('aList').innerHTML=P.length?P.map(p=>`<div class="ai" data-id="${esc(p.id)}"><div class="thumb">${blob(p.img)?`<img src="${esc(blob(p.img))}" alt="">`:''}</div>
-    <div class="grow"><b>${esc(p.name)}</b><div class="ds">${(p.vars||[]).length} variasi · pos ${rm(p.pos)}${p.on===false?' · <span class="tag">Disorok</span>':''}</div></div>
+    <div class="grow"><b>${esc(p.name)}</b><div class="ds">${esc((KAT.find(k=>k[0]===katOf(p))||[])[1]||'')} · ${(p.vars||[]).length} variasi · pos ${rm(p.pos)}${p.on===false?' · <span class="tag">Disorok</span>':''}</div></div>
     <button class="ghost sm" data-ed>Edit</button><button class="ghost sm" data-del>Padam</button></div>`).join(''):'<p class="empty">Belum ada produk. Isi borang untuk tambah yang pertama.</p>';
 }
 async function up(f,m,kind){const el=$(m);if(!f)return null;el.textContent='Sedang muat naik '+f.name+'…';
@@ -288,7 +289,7 @@ document.addEventListener('click',async e=>{
   if(e.target.id==='addVar'){ed.vars.push({n:'',pdf:'',hard:'',file:'',fn:''});drawForm();return}
   if(e.target.id==='pNew'){ed=blank();drawForm();$('pMsg').textContent='';return}
   if(e.target.matches('[data-ksave]')){const pi=+e.target.closest('[data-pi]').dataset.pi,x=P[pi];
-    try{await api.saveProduct({id:x.id,name:x.name,desc:x.desc,img:x.img||'',pos:x.pos,on:x.on,vars:x.vars});$('kMsg').textContent='Kos '+x.name+' disimpan ✓'}catch(z){$('kMsg').textContent='Tak dapat simpan. Cuba lagi.'}}
+    try{await api.saveProduct({id:x.id,name:x.name,kat:katOf(x),desc:x.desc,img:x.img||'',pos:x.pos,on:x.on,vars:x.vars});$('kMsg').textContent='Kos '+x.name+' disimpan ✓'}catch(z){$('kMsg').textContent='Tak dapat simpan. Cuba lagi.'}}
 });
 document.addEventListener('input',e=>{
   const t=e.target;
@@ -312,11 +313,11 @@ document.addEventListener('change',async e=>{
 document.addEventListener('submit',async e=>{
   const f=e.target.id;if(!['pf','ef','sf'].includes(f))return;e.preventDefault();
   if(f==='pf'){
-    ed.name=$('pName').value.trim();ed.desc=$('pDesc').value.trim();ed.pos=$('pPos').value;ed.on=$('pOn').checked;
+    ed.name=$('pName').value.trim();ed.kat=$('pKat').value;ed.desc=$('pDesc').value.trim();ed.pos=$('pPos').value;ed.on=$('pOn').checked;
     const vars=ed.vars.filter(v=>v.n.trim()||num(v.pdf)!=null||num(v.hard)!=null).map(v=>({n:v.n.trim()||'Standard',pdf:num(v.pdf),hard:num(v.hard),cpdf:v.cpdf??null,chard:v.chard??null,file:v.file||'',fn:v.fn||''}));
     if(!vars.some(v=>v.pdf!=null||v.hard!=null)){$('pMsg').textContent='Tambah sekurang-kurangnya satu variasi dengan harga.';return}
     $('pSave').disabled=true;
-    try{await api.saveProduct({id:ed.id,name:ed.name,desc:ed.desc,img:ed.img||'',pos:num(ed.pos)||0,on:ed.on,vars});ed=blank();await refresh();$('pMsg').textContent='Produk disimpan ✓'}catch(x){$('pMsg').textContent='Tak dapat simpan. Cuba lagi.';$('pSave').disabled=false}
+    try{await api.saveProduct({id:ed.id,name:ed.name,kat:ed.kat,desc:ed.desc,img:ed.img||'',pos:num(ed.pos)||0,on:ed.on,vars});ed=blank();await refresh();$('pMsg').textContent='Produk disimpan ✓'}catch(x){$('pMsg').textContent='Tak dapat simpan. Cuba lagi.';$('pSave').disabled=false}
   }
   if(f==='ef'){
     try{await api.saveExpense({date:$('eD').value,title:$('eT').value.trim(),cat:$('eC').value,amount:+$('eA').value||0});await refresh();$('eM').textContent='Belanja disimpan ✓'}catch(x){$('eM').textContent='Tak dapat simpan. Cuba lagi.'}

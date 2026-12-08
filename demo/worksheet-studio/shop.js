@@ -1,8 +1,8 @@
 'use strict';
 {
-const {$,esc,rm,num,blob,api,DEMO}=window.WS;
+const {$,esc,rm,num,blob,api,DEMO,KAT,katOf}=window.WS;
 const FMT={pdf:'PDF',hard:'Hardcopy'};
-let P=[],S={},cart=[],fil='all',q='',PAY=null,payFrom=null;
+let P=[],S={},cart=[],fil='all',kat='all',q='',PAY=null,payFrom=null;
 try{cart=JSON.parse(localStorage.getItem('ws-cart')||'[]')}catch(e){}
 const keep=()=>{try{localStorage.setItem('ws-cart',JSON.stringify(cart))}catch(e){}};
 
@@ -50,7 +50,7 @@ const minPrice=p=>{const a=(p.vars||[]).flatMap(v=>[num(v.pdf),num(v.hard)]).fil
 function drawShop(){
   const g=$('grid'),all=P.filter(p=>p.on!==false);
   if(!all.length){g.innerHTML=`<p class="empty">${esc(t('noProd'))}</p>`;return}
-  const list=all.filter(p=>(fil==='all'||has(p,fil))&&(!q||(p.name+' '+(p.desc||'')).toLowerCase().includes(q)));
+  const list=all.filter(p=>(fil==='all'||has(p,fil))&&(kat==='all'||katOf(p)===kat)&&(!q||(p.name+' '+(p.desc||'')).toLowerCase().includes(q)));
   if(!list.length){g.innerHTML=`<p class="empty">${esc(t('noMatch'))}</p>`;return}
   g.innerHTML=list.map(p=>{const vs=p.vars||[],pf=has(p,'pdf'),hd=has(p,'hard');return `<article class="card" data-id="${esc(p.id)}">
     <button type="button" class="ph pick" aria-label="${esc(t('pick'))}: ${esc(p.name)}">${blob(p.img)?`<img src="${esc(blob(p.img))}" alt="" loading="lazy">`:esc((p.name||'W').slice(0,1))}${pf||hd?`<span class="fbadge">${pf&&hd?'PDF + Hardcopy':pf?'📄 PDF':'📦 Hardcopy'}</span>`:''}</button>
@@ -84,8 +84,11 @@ $('pkAdd').onclick=()=>{if(!PK||!PK.f)return;const k=PK.p.id+'|'+PK.vi+'|'+PK.f,
   ex?ex.q++:cart.push({k,pid:PK.p.id,vi:PK.vi,f:PK.f,q:1});keep();drawCart();
   $('pkAdd').textContent=t('added');$('pkAdd').disabled=true;setTimeout(closePick,700)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pk').hidden)closePick()});
-function setFil(f){fil=f;document.querySelectorAll('#fm .fc').forEach(b=>b.classList.toggle('on',b.dataset.f===f));drawShop()}
-$('fm').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;setFil(b.dataset.f);$('koleksi').scrollIntoView({behavior:'smooth'})});
+function drawChips(){$('fm').innerHTML=[['all','Semua']].concat(KAT).map(k=>`<button class="fc${k[0]===kat?' on':''}" data-k="${k[0]}">${esc(k[1])}</button>`).join('')+(fil!=='all'?`<button class="fc on" data-f="all" aria-label="Buang tapisan">${fil==='pdf'?'PDF':'Hardcopy'} ✕</button>`:'')}
+function setFil(f){fil=f;drawChips();drawShop()}
+function setKat(k){kat=k;drawChips();drawShop()}
+$('fm').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;if(b.dataset.f)setFil(b.dataset.f);else setKat(b.dataset.k)});
+drawChips();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go('cat');setFil(b.dataset.go);setTimeout(()=>$('koleksi').scrollIntoView({behavior:'smooth'}),30)}
   const n=e.target.closest('[data-nav]');if(n)go(n.dataset.nav)});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawShop()});
@@ -179,7 +182,7 @@ function go(k){
   if(k==='how')$('how').scrollIntoView({behavior:'smooth',block:'start'});else if(k==='cat')window.scrollTo({top:0,behavior:'smooth'});
 }
 $('mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
-$('brand').onclick=()=>{setFil('all');go('cat')};
+$('brand').onclick=()=>{kat='all';setFil('all');go('cat')};
 $('nCart').onclick=()=>{show('vCart','');window.scrollTo(0,0)};
 $('barA').addEventListener('click',e=>{e.preventDefault();$('nCart').click()});
 
