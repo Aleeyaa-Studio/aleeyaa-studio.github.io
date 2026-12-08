@@ -19,7 +19,7 @@ cartT:'Troli & bayaran',posL:'Caj pos',totL:'Jumlah',fName:'Nama penuh',fPhoneW:
 foot:'Lembaran kerja PDF dan hardcopy untuk kanak-kanak.',fShop:'Kedai',fHelp:'Bantuan',fOwner:'Pemilik kedai',
 add:'Tambah ke troli',pick:'Pilih varian',opts:'varian',fmtL:'Format',priceL:'Harga',added:'Dah masuk troli ✓',fPdf:'PDF',fHard:'Hardcopy',pdfNote:'📩 Akses melalui WhatsApp atau e-mel selepas bayaran',vari:'Varian',noPrice:'Harga belum ditetapkan',noProd:'Produk baru akan muncul di sini tak lama lagi.',noMatch:'Tiada worksheet yang sepadan.',loadErr:'Katalog tak dapat dimuatkan sekarang. Cuba muat semula.',loading:'Sedang memuatkan katalog…',
 cartEmpty:'Troli masih kosong. Pilih worksheet dari katalog.',cartW:'Troli',pay:'Bayar',less:'Kurang',more:'Tambah',
-send:'Hantar order',needNP:'Isi nama & no telefon dahulu',needNPA:'Isi nama, no telefon & alamat dahulu',needEm:'Isi emel yang sah untuk terima PDF',saving:'Sedang simpan order…',failOrder:'Order tak dapat disimpan. Cuba lagi sebentar.',
+send:'Hantar order',sendP:'Hantar order & resit',cPayT:'Bayar guna DuitNow QR',cPayAmt:'Jumlah perlu dibayar',cProofL:'Resit bayaran (gambar atau PDF, maks 4 MB)',cProofH:'Belum bayar? Boleh hantar order dahulu dan muat naik resit kemudian.',proofLater:'Order disimpan, tapi resit gagal dimuat naik. Sila muat naik semula di bawah.',needNP:'Isi nama & no telefon dahulu',needNPA:'Isi nama, no telefon & alamat dahulu',needEm:'Isi emel yang sah untuk terima PDF',saving:'Sedang simpan order…',failOrder:'Order tak dapat disimpan. Cuba lagi sebentar.',
 qrNone:'QR bayaran belum dimuat naik',payT:'Bayaran DuitNow QR',pstBaru:'Menunggu semakan bayaran',payNote:'Selepas bayar, muat naik resit supaya kami boleh semak dengan cepat. Simpan kod pesanan untuk menyemak status.',proofT:'Muat naik resit bayaran',proofHint:'Gambar atau PDF, sehingga 4 MB.',proofBtn:'Muat naik resit',proofOk:'Resit dah dihantar ✓',proofBig:'Fail terlalu besar (maksimum 4 MB).',proofErr:'Gagal muat naik. Cuba lagi.',help:'Bantuan WhatsApp',check:'Semak pesanan',refL:'Pesanan'},
 en:{ann:'PDF & hardcopy · Pay with DuitNow QR',tHow:'How to buy',tCat:'Catalogue',tTrack:'Track order',heroT:'Worksheets for little learners',heroP:'Print the PDF yourself, or we post a hardcopy to your home.',heroBtn:'Browse collection',
 p1:'Print PDFs yourself',p2:'Hardcopy posted home',p3:'Pay with DuitNow QR',p4:'Track your order',byFmt:'Shop by format',fAll:'All',fAllL:'All worksheets',fPdfL:'Print it yourself',fHardS:'Book',fHardL:'Hardcopy posted',
@@ -32,7 +32,7 @@ cartT:'Cart & payment',posL:'Postage',totL:'Total',fName:'Full name',fPhoneW:'Ph
 foot:'PDF and hardcopy worksheets for children.',fShop:'Shop',fHelp:'Help',fOwner:'Shop owner',
 add:'Add to cart',added:'Added ✓',fPdf:'PDF (softcopy)',fHard:'Hardcopy (posted)',vari:'Variation',noPrice:'Price not set yet',noProd:'New products will appear here soon.',noMatch:'No matching worksheets.',loadErr:'Cannot load the catalogue right now. Please reload.',loading:'Loading catalogue…',
 cartEmpty:'Your cart is empty. Pick a worksheet from the catalogue.',cartW:'Cart',pay:'Pay',less:'Less',more:'More',
-send:'Place order',needNP:'Enter your name and phone number first',needNPA:'Enter your name, phone number and address first',needEm:'Enter a valid email to receive the PDF',saving:'Saving your order…',failOrder:'Could not save your order. Please try again shortly.',
+send:'Place order',sendP:'Place order & send receipt',cPayT:'Pay with DuitNow QR',cPayAmt:'Amount to pay',cProofL:'Payment receipt (image or PDF, max 4 MB)',cProofH:'Not paid yet? You can place the order now and upload the receipt later.',proofLater:'Order saved, but the receipt upload failed. Please upload it again below.',needNP:'Enter your name and phone number first',needNPA:'Enter your name, phone number and address first',needEm:'Enter a valid email to receive the PDF',saving:'Saving your order…',failOrder:'Could not save your order. Please try again shortly.',
 qrNone:'Payment QR not uploaded yet',payT:'DuitNow QR payment',pstBaru:'Waiting for payment check',payNote:'After paying, upload your receipt so we can check quickly. Keep your order code to track the status.',proofT:'Upload your payment receipt',proofHint:'Image or PDF, up to 4 MB.',proofBtn:'Upload receipt',proofOk:'Receipt sent ✓',proofBig:'File too large (maximum 4 MB).',proofErr:'Upload failed. Please try again.',help:'WhatsApp help',check:'Track order',refL:'Order'}};
 let L='bm';
 const t=k=>(TX[L][k]??TX.bm[k]??k);
@@ -102,6 +102,9 @@ function drawCart(){
   $('cart').innerHTML=s.L.length?s.L.map(i=>`<div class="it" data-k="${esc(i.k)}"><span><b>${esc(i.name)}</b><small>${esc(i.vn)} · ${FMT[i.f]} · ${rm(i.price)}</small></span>
     <b class="num">${rm(i.price*i.q)}</b><div class="qty"><button type="button" data-d="-1" aria-label="${esc(t('less'))}">−</button><span class="num">${i.q}</span><button type="button" data-d="1" aria-label="${esc(t('more'))}">+</button></div></div>`).join(''):`<p class="empty">${esc(t('cartEmpty'))}</p>`;
   $('posRow').hidden=!s.hard;$('pos').textContent=rm(s.pos);$('total').textContent=rm(s.total);
+  $('cQr').innerHTML=blob(S.qr)?`<img src="${esc(blob(S.qr))}" alt="QR DuitNow Worksheet Studio">`:esc(t('qrNone'));
+  $('cAcct').textContent=S.acct||'';$('cAcct').hidden=!S.acct;$('cAmt').textContent=rm(s.total);
+  const bk=[S.bank,S.note].filter(Boolean).join('\n');$('cBank').innerHTML=esc(bk).replace(/\n/g,'<br>');$('cBank').hidden=!bk;
   $('co').hidden=$('bar').hidden=!s.L.length;$('cAlL').hidden=!s.hard;
   $('cBadge').textContent=n;$('nCart').setAttribute('aria-label',t('cartW')+' ('+n+')');
   $('barA').textContent=`${t('cartW')} (${n}) · ${rm(s.total)} · ${t('pay')}`;
@@ -113,9 +116,10 @@ const tel=()=>$('cTel').value.replace(/\D/g,'');
 const emOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('cEm').value.trim());
 function wa(){
   const b=$('send'),s=sums(),base=$('cNama').value.trim()&&tel().length>=9&&(!s.hard||$('cAl').value.trim()),em=!s.pdf||emOk();
-  $('cPdfN').hidden=!s.pdf;b.disabled=!(base&&em);b.textContent=!base?(s.hard?t('needNPA'):t('needNP')):!em?t('needEm'):t('send');
+  const f=$('cFile').files[0],big=f&&f.size>4*1024*1024;
+  $('cPdfN').hidden=!s.pdf;b.disabled=!(base&&em)||big;b.textContent=!base?(s.hard?t('needNPA'):t('needNP')):!em?t('needEm'):big?t('proofBig'):f?t('sendP'):t('send');
 }
-['cNama','cTel','cAl','cEm'].forEach(i=>$(i).addEventListener('input',wa));
+['cNama','cTel','cAl','cEm'].forEach(i=>$(i).addEventListener('input',wa));$('cFile').addEventListener('change',wa);
 $('co').addEventListener('submit',e=>e.preventDefault());
 $('send').addEventListener('click',async()=>{
   const s=sums(),info={nama:$('cNama').value.trim(),tel:tel(),email:$('cEm').value.trim(),alamat:s.hard?$('cAl').value.trim():''};
@@ -127,7 +131,10 @@ $('send').addEventListener('click',async()=>{
   if(s.hard)m.push('Pos: '+rm(r.pos));m.push('Jumlah: '+rm(r.total),'','Saya perlukan bantuan untuk pesanan ini.');
   PAY={code:r.code,tel:info.tel,total:r.total,pos:s.hard?r.pos:0,status:'Baru',msg:m.join('\n'),
     lines:s.L.map(i=>({n:`${i.name} (${i.vn}) · ${FMT[i.f]} x${i.q}`,p:i.price*i.q}))};
-  $('cMsg').textContent='';cart=[];keep();drawCart();openPay();
+  const pf=$('cFile').files[0];let pr=0;
+  if(pf){try{await api.proof(r.code,info.tel,pf);pr=1}catch(e){pr=-1}}
+  $('cMsg').textContent='';$('cFile').value='';cart=[];keep();drawCart();openPay();
+  if(pr===1){$('pUpM').textContent=t('proofOk');PAY.proof=1}else if(pr===-1){$('pUpM').textContent=t('proofLater')}
 });
 
 /* ---------- skrin bayaran ---------- */

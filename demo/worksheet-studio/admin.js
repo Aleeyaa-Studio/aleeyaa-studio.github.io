@@ -191,7 +191,7 @@ function oCard(o){return `<div class="card od" data-id="${esc(o.id)}">
   <ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} / ${esc(i.vn)} / ${esc(FMT[i.f]||'')} x${+i.q}${i.file?` <button type="button" class="ghost sm" data-file="${esc(i.file)}">Buka PDF</button>`:''}</li>`).join('')}</ul>
   ${o.proof?`<div><span class="tag ok">Ada resit bayaran</span> ${o.proof!=='demo'?`<button type="button" class="ghost sm" data-file="${esc(o.proof)}" data-bucket="bukti">Buka resit</button>`:''}</div>`:''}
   ${(o.items||[]).some(i=>i.f==='hard')?`<div class="trk"><label class="lb">No tracking pos<input data-trk maxlength="60" placeholder="Cth: J&amp;T 630123456789" value="${esc(o.tracking||'')}"></label><button type="button" class="sm" data-trks>Simpan tracking</button></div>`:''}
-  <div class="row"><a class="btn sm wa" href="${esc(waMsg(o))}" target="_blank" rel="noopener">💬 WhatsApp pelanggan</a></div>
+  <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn sm wa" href="${esc(waMsg(o))}" target="_blank" rel="noopener">💬 WhatsApp pelanggan</a>${o.alamat?`<button type="button" class="sm yb" data-cpy>📋 Salin nama, tel &amp; alamat</button>`:''}</div>
   ${(o.items||[]).some(i=>i.f==='pdf')?`<div class="spdf"><b>📩 Hantar PDF kepada pelanggan</b><small>Pautan muat turun sah selama 7 hari.</small><div class="row" style="justify-content:flex-start"><button type="button" class="sm" data-spdf="wa">💬 Hantar melalui WhatsApp</button>${o.email?`<button type="button" class="sm ghost" data-spdf="mail">✉️ Hantar melalui e-mel</button>`:''}</div></div>`:''}
   <div class="row"><b class="num">Jumlah ${rm(o.total)}</b><span class="row"><select data-st aria-label="Status order" style="width:auto">${['Baru','Dibayar','Dihantar','Batal'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select><button class="ghost sm" data-del>Padam</button></span></div></div>`}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -268,6 +268,9 @@ document.addEventListener('click',async e=>{
   const od=e.target.closest('.od');
   if(od&&e.target.matches('[data-trks]')){const v=od.querySelector('[data-trk]').value.trim(),o=O.find(x=>x.id===od.dataset.id);e.target.disabled=true;
     try{await api.setTracking(od.dataset.id,v,v&&o&&o.status!=='Batal'?'Dihantar':o.status);toast(v?'Tracking disimpan, status ditukar ke Dihantar ✓':'Tracking dikosongkan')}catch(x){toast('Tak dapat simpan. Cuba lagi.')}await refresh();return}
+  if(od&&e.target.closest('[data-cpy]')){const o=O.find(x=>x.id===od.dataset.id);const t=[o.nama,o.tel,o.alamat].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(t)}catch(x){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(y){}ta.remove()}
+    toast('Disalin ✓ Tampal dalam borang courier');return}
   const sp=e.target.closest('[data-spdf]');
   if(od&&sp){const o=O.find(x=>x.id===od.dataset.id),wa=sp.dataset.spdf==='wa',w=wa?window.open('','_blank'):null;sp.disabled=true;
     try{const l=await pdfLinks(o);if(l.some(x=>!x.u)){if(w)w.close();toast('Ada produk belum dimuat naik fail PDF. Semak di Produk.');sp.disabled=false;return}

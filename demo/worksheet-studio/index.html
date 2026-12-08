@@ -169,11 +169,14 @@ footer a:hover,footer button.lk:hover{color:#fff;filter:none}
 .payh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);border-bottom:2px solid var(--line)}
 .payh h2{font-size:clamp(22px,6vw,30px);margin:0}
 .xb{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;width:52px;min-height:52px;padding:0;font-size:28px}
-.payb{flex:1;overflow-y:auto;padding:20px max(4vw,16px);display:grid;gap:12px;align-content:start;justify-items:center;text-align:center}
-.payb>*{width:100%;max-width:480px}
-.qrc{border:2px solid var(--line);border-radius:26px;padding:16px;background:#fff;display:grid;place-items:center;min-height:200px;color:var(--mute)}
-.qrc img{width:100%;max-width:320px;height:auto;object-fit:contain;display:block}
+.payb{flex:1;min-height:0;overflow-y:auto;padding:20px max(4vw,16px);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.payb>*{width:100%;max-width:480px;flex-shrink:0}
+.qrc{border:2px solid var(--line);border-radius:26px;padding:16px;background:#fff;display:flex;justify-content:center;align-items:center;min-height:200px;color:var(--mute);overflow:hidden}
+.qrc img{display:block;width:auto;height:auto;max-width:100%;max-height:min(68vh,520px);object-fit:contain;border-radius:12px;flex:none}
 .acct{font:700 clamp(22px,6vw,30px)/1.15 Fredoka,sans-serif;text-transform:uppercase;margin-top:6px}
+.cpay{display:grid;gap:10px;border-top:2px dashed var(--line);padding-top:14px;margin-top:4px}.cpt{font:700 18px Fredoka,sans-serif;color:var(--pinkD)}
+.cpay .qrc{min-height:160px;padding:12px;border-radius:20px}.cpay .qrc img{max-height:min(60vh,420px)}.cacct{margin:0;text-align:center;font:700 18px/1.2 Fredoka,sans-serif;text-transform:uppercase}
+.camt{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--yelS);border-radius:12px;padding:8px 12px;font-weight:700}.camt b{font-size:20px;color:var(--pinkD)}.cbank{margin:0;font-size:13px;text-align:center}
 .ref{margin:0;color:var(--mute);font-size:18px}.codebox{background:var(--yelS);border:2px dashed var(--pink);border-radius:20px;padding:14px 16px;text-align:center;display:grid;gap:8px;justify-items:center}.codebox small{font-weight:800;color:var(--mute)}.codebox #pRef{font:700 32px/1 Fredoka,sans-serif;letter-spacing:2px;color:var(--ink);user-select:all;word-break:break-all}.codebox ol{margin:4px 0 0;padding-left:20px;text-align:left;font-size:14px;color:var(--ink);display:grid;gap:3px}
 .amt{font:700 clamp(38px,11vw,52px)/1 Fredoka,sans-serif;color:var(--pinkD);margin:6px 0 0}
 .pst{font-weight:800;font-size:18px;margin:0}
@@ -269,6 +272,15 @@ footer a:hover,footer button.lk:hover{color:#fff;filter:none}
       <label class="lb"><span data-i="fEmail">Emel (untuk terima PDF)</span><input id="cEm" type="email" maxlength="80" autocomplete="email" placeholder="nama@emel.com"></label>
       <p class="pnote" id="cPdfN" hidden>📩 Akses melalui WhatsApp atau e-mel selepas bayaran</p>
       <label class="lb" id="cAlL"><span data-i="fAddr">Alamat pos</span><textarea id="cAl" rows="3" maxlength="240" autocomplete="street-address"></textarea></label>
+      <div class="cpay" id="cPay">
+        <b class="cpt" data-i="cPayT">Bayar guna DuitNow QR</b>
+        <div class="qrc" id="cQr"></div>
+        <p class="cacct" id="cAcct" hidden></p>
+        <p class="camt"><span data-i="cPayAmt">Jumlah perlu dibayar</span><b class="num" id="cAmt">RM0.00</b></p>
+        <p class="ds cbank" id="cBank" hidden></p>
+        <label class="lb"><span data-i="cProofL">Resit bayaran (gambar atau PDF, maks 4 MB)</span><input type="file" id="cFile" accept="image/*,application/pdf"></label>
+        <p class="ds" style="margin:0;font-size:13px" data-i="cProofH">Belum bayar? Boleh hantar order dahulu dan muat naik resit kemudian.</p>
+      </div>
       <button type="button" id="send" disabled></button><p class="msg" id="cMsg" aria-live="polite"></p>
     </form>
   </div>
