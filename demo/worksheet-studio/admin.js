@@ -124,7 +124,7 @@ bak(){const n=(a,l)=>`<span>${a.length} ${l}</span>`;return `<div class="card fo
   <p class="ds" style="margin:0">Fail backup penuh (.json) boleh dipulihkan semula ke sistem jika data hilang atau terpadam. CSV di atas untuk dibaca dalam Excel sahaja.</p>
   <button type="button" id="bakJson">⬇ Muat turun backup penuh (.json)</button>
   <h3 style="margin:10px 0 0;font-size:16px">Pulihkan dari backup</h3>
-  <label class="lb">Pilih fail backup (.json)<input type="file" id="rsFile" accept=".json,application/json"></label>
+  <label class="lb">Pilih fail backup (.json)<input type="file" id="rsFile"></label>
   <div id="rsInfo" class="rsi" hidden></div>
   <button type="button" class="yb" id="rsBtn" hidden>♻ Pulihkan data ini</button>
   <p class="msg" id="rsMsg" aria-live="polite"></p>
