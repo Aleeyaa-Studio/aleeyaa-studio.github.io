@@ -344,7 +344,7 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();const email=$('lE
   if(!MAILRE.test(email)){m.textContent='Sila isi emel yang betul.';return}
   $('lBtn').disabled=true;m.textContent='Menghantar…';
   try{await auth.send(email)}catch(x){$('lBtn').disabled=false;m.textContent=x&&x.status===429?'Terlalu banyak cubaan. Tunggu sebentar dan cuba lagi.':'Emel gagal dihantar. Semak internet dan cuba lagi sebentar.';return}
-  $('lBtn').disabled=false;$('lBtn').textContent='Hantar semula';m.classList.add('ok');m.textContent='📩 Pautan log masuk dihantar ke '+email+'. Buka emel itu (semak juga Spam) dan tekan "Log In". Halaman ini akan terbuka dan terus masuk.'});
+  $('lBtn').disabled=false;m.textContent='';showCode(email,'📩 Kod dihantar ke '+email+'. Semak Inbox atau Spam, kemudian taip kod di bawah.')});
 $('haveCode').onclick=()=>{const email=$('lEmel').value.trim();if(!MAILRE.test(email)){$('lMsg').textContent='Isi emel dulu.';return}$('lMsg').textContent='';showCode(email,'')};
 $('backEmail').onclick=()=>{$('cf').hidden=true;$('lf').hidden=false;$('lMsg').textContent=''};
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const t=$('lKod').value.replace(/\D/g,''),m=$('cMsg');
@@ -403,7 +403,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=D
   gate('login');
   if(DEMO){$('lDemo').hidden=false;$('lBtn').textContent='Masuk (demo)';$('haveCode').hidden=true;return}
   const hq=new URLSearchParams(location.hash.slice(1)+'&'+location.search.slice(1));
-  if(hq.get('error')||hq.get('error_code')){$('lMsg').textContent='Pautan log masuk dah tamat atau sudah digunakan. Masukkan emel dan hantar pautan baru.'}
+  if(hq.get('error')||hq.get('error_code')){$('lMsg').textContent='Pautan log masuk dah tamat atau sudah digunakan. Masukkan emel dan minta kod baru.'}
   try{const s=await auth.session();if(s){if(await auth.owner())await afterLogin(s.email);else gate('denied')}}catch(e){}
   if(location.hash||location.search)history.replaceState(null,'',location.pathname);
 })();

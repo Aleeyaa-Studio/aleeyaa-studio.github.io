@@ -163,11 +163,11 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 
 <div class="gate" id="login" hidden><div class="gc">
   <div class="awn"><img src="logo.png" alt=""><b>Worksheet Studio</b><small>BUSINESS SYSTEM</small></div>
-  <div class="gb"><h1>Hai bos! 👋</h1><p class="ds">Masukkan emel pemilik. Kami hantar pautan log masuk ke emel anda.</p></div>
+  <div class="gb"><h1>Hai bos! 👋</h1><p class="ds">Masukkan emel pemilik. Kami hantar kod log masuk ke emel anda.</p></div>
   <form id="lf" novalidate><label class="lb" for="lEmel">Emel<input id="lEmel" type="email" autocomplete="email" inputmode="email" placeholder="nama@emel.com"></label>
-    <button id="lBtn">Hantar pautan log masuk</button><p class="msg" id="lMsg" aria-live="polite"></p>
+    <button id="lBtn">Hantar kod log masuk</button><p class="msg" id="lMsg" aria-live="polite"></p>
     <p class="ds" id="lDemo" hidden>Mod demo: data disimpan dalam pelayar ini sahaja. Tekan butang untuk masuk.</p>
-    <button type="button" class="linkbtn" id="haveCode" hidden>Dah ada kod? Taip di sini</button></form>
+    <button type="button" class="linkbtn" id="haveCode">Dah ada kod? Taip di sini</button></form>
   <form id="cf" novalidate hidden><p class="msg ok" id="cInfo"></p>
     <label class="lb" for="lKod">Kod dari emel<input id="lKod" class="codein" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" placeholder="123456"></label>
     <button id="cBtn">Masuk</button><p class="msg" id="cMsg" aria-live="polite"></p>
