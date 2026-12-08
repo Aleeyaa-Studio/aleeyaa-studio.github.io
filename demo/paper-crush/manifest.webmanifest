@@ -1,12 +1,12 @@
 {
- "name": "Kertas Ceria",
- "short_name": "Kertas Ceria",
+ "name": "Paper Crush",
+ "short_name": "Paper Crush",
  "description": "Lembaran kerja PDF dan hardcopy untuk kanak-kanak.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#FFFFFF",
- "theme_color": "#E5443A",
+ "theme_color": "#F2A66B",
  "lang": "ms",
  "icons": [
   {

@@ -8,7 +8,7 @@ const keep=()=>{try{localStorage.setItem('kc-cart',JSON.stringify(cart))}catch(e
 
 /* ---------- bahasa BM / ENG ---------- */
 const TX={
-bm:{ann:'✨ Pos ke seluruh Malaysia · Bayar guna DuitNow QR ✨',tHow:'Cara beli',tCat:'Kedai',tTrack:'Semak pesanan',heroT:'Alat tulis kecil, hari lebih ceria',heroP:'Buku nota, pen dan barang comel untuk meja yang lebih gembira.',heroBtn:'Beli sekarang',
+bm:{ann:'✨ Pos ke seluruh Malaysia · Bayar guna DuitNow QR ✨',tHow:'Cara beli',tCat:'Kedai',tTrack:'Semak pesanan',heroT:'Stationery comel buat hati crush!',heroP:'Buku nota, pen dan barang comel untuk meja yang lebih gembira.',heroBtn:'Beli sekarang',
 p1:'PDF boleh cetak sendiri',p2:'Hardcopy dipos ke rumah',p3:'Bayar guna DuitNow QR',p4:'Semak status pesanan',byFmt:'Beli ikut format',fAll:'Semua',fAllL:'Semua worksheet',fPdfL:'Cetak sendiri',fHardS:'Buku',fHardL:'Hardcopy dipos',
 collT:'Paling laris',search:'Cari barang comel…',from:'Dari',b1t:'Cetak sendiri di rumah',b1d:'Beli PDF, terima selepas bayaran disahkan, cetak seberapa kali yang perlu.',b1b:'Lihat PDF',b2t:'Hardcopy ke rumah',b2d:'Dicetak dan dipos ke alamat anda. Caj pos dipaparkan di troli.',b2b:'Lihat hardcopy',
 howT:'Cara beli',s1t:'Pilih barang',s1d:'Pilih barang comel kegemaran anda dan tambah ke troli.',s2t:'Bayar melalui QR',s2d:'Isi nama, no telefon dan alamat pos. Kemudian imbas DuitNow QR dan muat naik resit.',s3t:'Terima di rumah',s3d:'Kami bungkus dengan comel dan poskan ke alamat anda. No tracking boleh disemak di sini.',
@@ -16,12 +16,12 @@ faqT:'Soalan lazim',q1:'Berapa lama barang sampai?',a1:'Biasanya 2 hingga 5 hari
 trackT:'Semak pesanan',trackD:'Masukkan kod order dan no telefon yang anda guna semasa membuat pesanan.',fCode:'Kod order',fPhone:'No telefon',trackBtn:'Semak',notFound:'Order tak dijumpai. Semak kod dan no telefon.',trackErr:'Tak dapat semak sekarang. Cuba lagi sebentar.',
 stBaru:'Baru diterima',stDibayar:'Bayaran disahkan',stDihantar:'Sudah dihantar',stBatal:'Dibatalkan',
 cartT:'Troli & bayaran',posL:'Caj pos',totL:'Jumlah',fName:'Nama penuh',fPhoneW:'No telefon (WhatsApp)',fEmail:'Emel (pilihan)',fAddr:'Alamat pos',
-foot:'Barang comel untuk hari yang lebih ceria.',fShop:'Kedai',fHelp:'Bantuan',fOwner:'Pemilik kedai',
+foot:'Stationery comel yang buat hati crush.',fShop:'Kedai',fHelp:'Bantuan',fOwner:'Pemilik kedai',
 add:'Tambah ke troli',pick:'Pilih varian',opts:'varian',fmtL:'Penghantaran',priceL:'Harga',added:'Dah masuk troli ✓',fPdf:'PDF',fHard:'Dipos ke rumah',pdfNote:'📩 Akses melalui WhatsApp atau e-mel selepas bayaran',vari:'Varian',noPrice:'Harga belum ditetapkan',noProd:'Produk baru akan muncul di sini tak lama lagi.',noMatch:'Tiada barang yang sepadan.',loadErr:'Katalog tak dapat dimuatkan sekarang. Cuba muat semula.',loading:'Sedang memuatkan katalog…',
 cartEmpty:'Troli masih kosong. Pilih barang comel dari kedai.',cartW:'Troli',pay:'Bayar',less:'Kurang',more:'Tambah',
 send:'Hantar order',sendP:'Hantar order & resit',cPayT:'Bayar guna DuitNow QR',cPayAmt:'Jumlah perlu dibayar',cProofL:'Resit bayaran (gambar atau PDF, maks 4 MB)',cProofH:'Belum bayar? Boleh hantar order dahulu dan muat naik resit kemudian.',proofLater:'Order disimpan, tapi resit gagal dimuat naik. Sila muat naik semula di bawah.',needNP:'Isi nama & no telefon dahulu',needNPA:'Isi nama, no telefon & alamat dahulu',needEm:'Isi emel yang sah untuk terima PDF',saving:'Sedang simpan order…',failOrder:'Order tak dapat disimpan. Cuba lagi sebentar.',
 qrNone:'QR bayaran belum dimuat naik',payT:'Bayaran DuitNow QR',pstBaru:'Menunggu semakan bayaran',payNote:'Selepas bayar, muat naik resit supaya kami boleh semak dengan cepat. Simpan kod pesanan untuk menyemak status.',proofT:'Muat naik resit bayaran',proofHint:'Gambar atau PDF, sehingga 4 MB.',proofBtn:'Muat naik resit',proofOk:'Resit dah dihantar ✓',proofBig:'Fail terlalu besar (maksimum 4 MB).',proofErr:'Gagal muat naik. Cuba lagi.',help:'Bantuan WhatsApp',check:'Semak pesanan',refL:'Pesanan'},
-en:{fmtL:'Delivery',ann:'✨ Shipping across Malaysia · Pay with DuitNow QR ✨',tHow:'How to buy',tCat:'Shop',tTrack:'Track order',heroT:'Small stationery, brighter days',heroP:'Notebooks, pens and cute little things for a happier desk.',heroBtn:'Shop now',
+en:{fmtL:'Delivery',ann:'✨ Shipping across Malaysia · Pay with DuitNow QR ✨',tHow:'How to buy',tCat:'Shop',tTrack:'Track order',heroT:'Cute stationery to crush on!',heroP:'Notebooks, pens and cute little things for a happier desk.',heroBtn:'Shop now',
 p1:'Print PDFs yourself',p2:'Hardcopy posted home',p3:'Pay with DuitNow QR',p4:'Track your order',byFmt:'Shop by format',fAll:'All',fAllL:'All worksheets',fPdfL:'Print it yourself',fHardS:'Book',fHardL:'Hardcopy posted',
 collT:'Best sellers',search:'Search cute things…',from:'From',b1t:'Print at home',b1d:'Buy a PDF, receive it once payment is confirmed, print as often as you need.',b1b:'See PDFs',b2t:'Hardcopy to your door',b2d:'Printed and posted to your address. Postage is shown in your cart.',b2b:'See hardcopies',
 howT:'How to buy',s1t:'Pick your items',s1d:'Choose your favourite cute items and add them to your cart.',s2t:'Pay with QR',s2d:'Enter your name, phone and postal address. Then scan the DuitNow QR and upload your receipt.',s3t:'Delivered to you',s3d:'We pack it cutely and post it to your address. Track it here anytime.',
@@ -29,7 +29,7 @@ faqT:'FAQ',q1:'How long does delivery take?',a1:'Usually 2 to 5 working days aft
 trackT:'Track order',trackD:'Enter the order code and the phone number you used when ordering.',fCode:'Order code',fPhone:'Phone number',trackBtn:'Check',notFound:'Order not found. Check the code and phone number.',trackErr:'Cannot check right now. Please try again shortly.',
 stBaru:'Received',stDibayar:'Payment confirmed',stDihantar:'Sent',stBatal:'Cancelled',
 cartT:'Cart & payment',posL:'Postage',totL:'Total',fName:'Full name',fPhoneW:'Phone number (WhatsApp)',fEmail:'Email (optional)',fAddr:'Postal address',
-foot:'Cute stationery for brighter days.',fShop:'Shop',fHelp:'Help',fOwner:'Shop owner',
+foot:'Cute stationery to crush on.',fShop:'Shop',fHelp:'Help',fOwner:'Shop owner',
 add:'Add to cart',added:'Added ✓',fPdf:'PDF (softcopy)',fHard:'Posted to you',vari:'Variation',noPrice:'Price not set yet',noProd:'New products will appear here soon.',noMatch:'No matching items.',loadErr:'Cannot load the catalogue right now. Please reload.',loading:'Loading catalogue…',
 cartEmpty:'Your cart is empty. Pick something cute from the shop.',cartW:'Cart',pay:'Pay',less:'Less',more:'More',
 send:'Place order',sendP:'Place order & send receipt',cPayT:'Pay with DuitNow QR',cPayAmt:'Amount to pay',cProofL:'Payment receipt (image or PDF, max 4 MB)',cProofH:'Not paid yet? You can place the order now and upload the receipt later.',proofLater:'Order saved, but the receipt upload failed. Please upload it again below.',needNP:'Enter your name and phone number first',needNPA:'Enter your name, phone number and address first',needEm:'Enter a valid email to receive the PDF',saving:'Saving your order…',failOrder:'Could not save your order. Please try again shortly.',
@@ -53,6 +53,7 @@ function drawShop(){
   const list=all.filter(p=>(fil==='all'||has(p,fil))&&(kat==='all'||katOf(p)===kat)&&(!q||(p.name+' '+(p.desc||'')).toLowerCase().includes(q)));
   if(!list.length){g.innerHTML=`<p class="empty">${esc(t('noMatch'))}</p>`;return}
   g.innerHTML=list.map(p=>{const vs=p.vars||[],pf=has(p,'pdf'),hd=has(p,'hard');return `<article class="card" data-id="${esc(p.id)}">
+    <div class="wbar" aria-hidden="true"><span class="wpill"></span><span class="wo"></span><b>${esc((KAT.find(k=>k[0]===katOf(p))||[])[1]||'')}</b><span class="wd"><i></i><i></i><i></i></span></div>
     <button type="button" class="ph pick" aria-label="${esc(t('pick'))}: ${esc(p.name)}">${blob(p.img)?`<img src="${esc(blob(p.img))}" alt="" loading="lazy">`:esc((p.name||'W').slice(0,1))}${pf||hd?`<span class="fbadge">${pf&&hd?'PDF + Hardcopy':pf?'📄 PDF':'📦 Hardcopy'}</span>`:''}</button>
     <div class="cb"><h3>${esc(p.name)}</h3>
     <p class="meta">${vs.length} ${esc(t('opts'))}</p>
@@ -106,7 +107,7 @@ function drawCart(){
   $('cart').innerHTML=s.L.length?s.L.map(i=>`<div class="it" data-k="${esc(i.k)}"><span><b>${esc(i.name)}</b><small>${esc(i.vn)} · ${FMT[i.f]} · ${rm(i.price)}</small></span>
     <b class="num">${rm(i.price*i.q)}</b><div class="qty"><button type="button" data-d="-1" aria-label="${esc(t('less'))}">−</button><span class="num">${i.q}</span><button type="button" data-d="1" aria-label="${esc(t('more'))}">+</button></div></div>`).join(''):`<p class="empty">${esc(t('cartEmpty'))}</p>`;
   $('posRow').hidden=!s.hard;$('pos').textContent=rm(s.pos);$('total').textContent=rm(s.total);
-  $('cQr').innerHTML=blob(S.qr)?`<img src="${esc(blob(S.qr))}" alt="QR DuitNow Kertas Ceria">`:esc(t('qrNone'));
+  $('cQr').innerHTML=blob(S.qr)?`<img src="${esc(blob(S.qr))}" alt="QR DuitNow Paper Crush">`:esc(t('qrNone'));
   $('cAcct').textContent=S.acct||'';$('cAcct').hidden=!S.acct;$('cAmt').textContent=rm(s.total);
   const bk=[S.bank,S.note].filter(Boolean).join('\n');$('cBank').innerHTML=esc(bk).replace(/\n/g,'<br>');$('cBank').hidden=!bk;
   $('co').hidden=$('bar').hidden=!s.L.length;$('cAlL').hidden=!s.hard;
@@ -147,7 +148,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#pCopy');i
   b.textContent='✓ Disalin!';setTimeout(()=>b.textContent='📋 Salin kod',2000)});
 function drawPay(){
   if(!PAY)return;
-  $('qr').innerHTML=blob(S.qr)?`<img src="${esc(blob(S.qr))}" alt="QR DuitNow Kertas Ceria">`:esc(t('qrNone'));
+  $('qr').innerHTML=blob(S.qr)?`<img src="${esc(blob(S.qr))}" alt="QR DuitNow Paper Crush">`:esc(t('qrNone'));
   $('pAcct').textContent=S.acct||'';$('pAcct').hidden=!S.acct;
   $('pRef').textContent=PAY.code;$('pAmt').textContent=rm(PAY.total);
   $('pSt').textContent=PAY.status==='Baru'?t('pstBaru'):t('st'+PAY.status);
