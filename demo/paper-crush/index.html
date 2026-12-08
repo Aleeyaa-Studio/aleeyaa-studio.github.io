@@ -350,6 +350,14 @@ footer .fb.logo-t{color:var(--sageD)}footer a:hover,footer button.lk:hover{color
 @media(max-width:760px){.hero2{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.hart.hlogo{order:-1;padding:14px}.hart.hlogo img{width:150px}.htx{padding:20px}.hero2 h1{font-size:30px}}
 .hero2{background-image:url(img/catur-polos.svg)}
 @media(max-width:760px){.hart.hlogo{padding:12px}.hart.hlogo img{width:118px}.htx{padding:18px 20px}.hero2 h1{font-size:28px}.hero2 p{font-size:15px;margin:8px 0 14px}.cc{width:min(100%,92px)}}
+/* dua kotak hero sama besar */
+.hero2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:860px;margin-left:auto;margin-right:auto}
+.htx{padding:22px 26px}
+.hero2 h1{font-size:clamp(24px,2.7vw,32px)}
+.hero2 p{font-size:14.5px;margin:8px 0 14px}
+.cta{padding:9px 18px;font-size:14.5px}
+.hart.hlogo{padding:16px}.hart.hlogo img{width:min(100%,170px)}
+@media(max-width:760px){.hero2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px}.hart.hlogo{order:0;padding:10px}.hart.hlogo img{width:100%;max-width:130px}.htx{padding:14px}.hero2 h1{font-size:19px}.hero2 p{font-size:12.5px;margin:6px 0 10px}.cta{font-size:12.5px;padding:7px 12px;box-shadow:3px 3px 0 var(--ink)}.htx,.hart.hlogo{box-shadow:3px 3px 0 var(--ink);border-width:2.5px}}
 </style>
 </head>
 <body>
