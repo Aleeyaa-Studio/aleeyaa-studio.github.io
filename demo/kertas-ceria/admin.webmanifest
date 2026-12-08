@@ -1,13 +1,13 @@
 {
- "name": "Worksheet Studio Admin",
+ "name": "Kertas Ceria Admin",
  "short_name": "WS Admin",
- "description": "Sistem urus kedai Worksheet Studio.",
+ "description": "Sistem urus kedai Kertas Ceria.",
  "id": "./admin.html",
  "start_url": "./admin.html",
  "scope": "./admin.html",
  "display": "standalone",
  "background_color": "#FFFFFF",
- "theme_color": "#FFB6D2",
+ "theme_color": "#E5443A",
  "lang": "ms",
  "icons": [
   {

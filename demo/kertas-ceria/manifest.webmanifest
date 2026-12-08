@@ -1,12 +1,12 @@
 {
- "name": "Worksheet Studio",
- "short_name": "Worksheet Studio",
+ "name": "Kertas Ceria",
+ "short_name": "Kertas Ceria",
  "description": "Lembaran kerja PDF dan hardcopy untuk kanak-kanak.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#FFFFFF",
- "theme_color": "#FFB6D2",
+ "theme_color": "#E5443A",
  "lang": "ms",
  "icons": [
   {

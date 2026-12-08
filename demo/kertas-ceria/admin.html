@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Worksheet Studio</title>
-<meta name="theme-color" content="#FFB6D2">
+<title>Admin Kertas Ceria (demo)</title>
+<meta name="theme-color" content="#E5443A">
 <link rel="manifest" href="admin.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +21,7 @@
    PICTURE: awning pink berlekuk di atas menu sisi, kad ucapan kuning berlekuk di dashboard
    COLOUR and TYPE: pink, kuning, putih krim; Fredoka + Nunito
    LAYOUT: menu sisi (laci di telefon, tetap di skrin lebar), bar atas dengan pilihan bulan, kandungan satu lajur */
-:root{--pink:#FFB6D2;--pinkD:#C2457A;--soft:#FFE1EC;--yel:#FCF9A0;--yelS:#FEFCD6;--onP:#4A1F33;--bg:#FFFEF6;--card:#fff;--ink:#4A1F33;--mute:#8A6573;--line:#FFD3E3;--chkP:#FFB6D2;--chkY:#FCF9A0;--chk:conic-gradient(var(--chkP) 25%,var(--chkY) 0 50%,var(--chkP) 0 75%,var(--chkY) 0);--peach:#FFE8DC}
+:root{--pink:#F7B4AC;--pinkD:#D23A30;--soft:#FDE3DE;--yel:#FFE7A6;--yelS:#FFF4D6;--onP:#3A2A2A;--bg:#FBF6EE;--card:#fff;--ink:#3A2A2A;--mute:#7D6A64;--line:#EFE3D6;--chkP:#E3EFFB;--chkY:#FFE7A6;--chk:conic-gradient(var(--chkP) 25%,var(--chkY) 0 50%,var(--chkP) 0 75%,var(--chkY) 0);--peach:#FFE8DC}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
@@ -124,7 +124,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 
 
 /* ===== dashboard ikut gaya kedai pelanggan ===== */
-.dark{background:#3F1A2C;color:#fff}.wht{background:#fff;color:var(--pinkD)}
+.dark{background:#3A2A2A;color:#fff}.wht{background:#fff;color:var(--pinkD)}
 .dhero{position:relative;overflow:hidden;background:var(--chkP);border-radius:32px;padding:clamp(22px,5vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;align-items:center}
 .dhero::before{content:"";position:absolute;right:-10%;top:-25%;width:60%;aspect-ratio:1;background:var(--yel);border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
 .dhero>*{position:relative;z-index:1}
@@ -162,7 +162,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 <body>
 
 <div class="gate" id="login" hidden><div class="gc">
-  <div class="awn"><img src="logo.png" alt=""><b>Worksheet Studio</b><small>BUSINESS SYSTEM</small></div>
+  <div class="awn"><img src="img/logo.svg" alt=""><b>Kertas Ceria</b><small>BUSINESS SYSTEM</small></div>
   <div class="gb"><h1>Hai bos! 👋</h1><p class="ds">Masukkan emel pemilik. Kami hantar kod log masuk ke emel anda.</p></div>
   <form id="lf" novalidate><label class="lb" for="lEmel">Emel<input id="lEmel" type="email" autocomplete="email" inputmode="email" placeholder="nama@emel.com"></label>
     <button id="lBtn">Hantar kod log masuk</button><p class="msg" id="lMsg" aria-live="polite"></p>
@@ -175,12 +175,12 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 </div></div>
 
 <div class="gate" id="denied" hidden><div class="gc">
-  <div class="awn"><img src="logo.png" alt=""><b>Tiada akses</b><small>BUSINESS SYSTEM</small></div>
+  <div class="awn"><img src="img/logo.svg" alt=""><b>Tiada akses</b><small>BUSINESS SYSTEM</small></div>
   <div class="gb"><p class="ds">Akaun ini belum didaftarkan sebagai pemilik. Minta pembangun kedai tambah emel ini dahulu.</p><button type="button" id="bOut2">Log keluar</button></div>
 </div></div>
 
 <div class="gate" id="lock" hidden><div class="gc">
-  <div class="awn"><img src="logo.png" alt=""><b>Worksheet Studio</b><small>BUSINESS SYSTEM</small></div>
+  <div class="awn"><img src="img/logo.svg" alt=""><b>Kertas Ceria</b><small>BUSINESS SYSTEM</small></div>
   <div class="gb"><h1 id="pinTitle">Hai bos! 👋</h1><p class="pin-sub" id="pinSub">Masukkan PIN untuk buka</p><p class="ds" id="pinHint"></p>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="pin-msg" id="pinMsg" role="status" aria-live="polite"></p>
@@ -195,7 +195,7 @@ label.lb{display:grid;gap:4px;font-weight:700;font-size:14px}
 
 <div id="app" hidden>
   <aside class="side" id="side" aria-label="Menu">
-    <div class="awn"><img src="logo.png" alt=""><b>Worksheet Studio</b><small>BUSINESS SYSTEM</small></div>
+    <div class="awn"><img src="img/logo.svg" alt=""><b>Kertas Ceria</b><small>BUSINESS SYSTEM</small></div>
     <nav id="menu"></nav>
     <div class="sf"><div id="uEmail"></div><div class="acts">
       <button id="bLock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Kunci</button>

@@ -44,12 +44,12 @@ dash(){
   const si=(em,l,v,sub)=>`<div><span class="em">${em}</span><span><small>${l}</small><b class="num">${v}</b><em>${sub}</em></span></div>`;
   return `<section class="dhero"><div><h2>Hai, bos!</h2><p>${pend.length?`Ada ${pend.length} order menunggu semakan bayaran.`:'Belum ada order baru. Semua dah disemak.'}</p>
     <div class="acts"><button class="btn dark" data-p="order">Semak order</button><button class="btn wht" data-p="prod">Tambah produk</button></div></div>
-    <img src="logo.png" alt="Logo Worksheet Studio"></section>
+    <img src="img/logo.svg" alt="Logo Kertas Ceria"></section>
   <div class="dstrip">${si('💰','Jualan '+monthName(M),rm(sv),s.length+' order')}${si('🧾','Belanja',rm(ev),e.length+' rekod')}${si('📈','Untung bersih',rm(sv-ev),'jualan tolak belanja')}${si('⏳','Menunggu semakan',pend.length,'order baru')}</div>
   <section><h2 class="dt">Pintasan</h2><div class="fm">
     <button class="fc" data-p="kal"><span>📅</span>Kalendar</button><button class="fc" data-p="prod"><span>🗂️</span>Produk</button><button class="fc" data-p="cust"><span>👥</span>Pelanggan</button><button class="fc" data-p="lap"><span>📊</span>Laporan</button></div></section>
   <div class="card"><div class="row"><h2>Order terkini</h2><button class="ghost sm" data-p="order">Semua order →</button></div>${O.length?O.slice(0,5).map(oLine).join(''):'<p class="empty">Belum ada order.</p>'}</div>
-  <div class="promo"><div class="pb y"><h3>Kira untung produk</h3><p>Letak kos cetakan dan kertas untuk tahu untung setiap worksheet.</p><button class="btn dark" data-p="kira">Buka Kira Kos</button></div>
+  <div class="promo"><div class="pb y"><h3>Kira untung produk</h3><p>Letak kos cetakan dan kertas untuk tahu untung setiap barang.</p><button class="btn dark" data-p="kira">Buka Kira Kos</button></div>
     <div class="pb p"><h3>Kedai pelanggan</h3><p>Semak rupa kedai seperti yang pelanggan nampak.</p><a class="btn wht" href="index.html" target="_blank" rel="noopener">Lihat kedai</a></div></div>`},
 
 order(){return `<div class="card form"><input id="oQ" type="search" placeholder="Cari nama, no tel atau kod order" aria-label="Cari order" value="${esc(oQ)}">
@@ -155,13 +155,13 @@ const CSV={
 };
 let RS=null;
 async function dlJson(){try{const b=await api.backupAll();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,1)],{type:'application/json'}));
-  a.download='worksheet-studio-backup-penuh-'+ymd(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup penuh dimuat turun ✓')}catch(x){toast('Backup gagal. Cuba lagi.')}}
+  a.download='kertas-ceria-backup-penuh-'+ymd(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup penuh dimuat turun ✓')}catch(x){toast('Backup gagal. Cuba lagi.')}}
 function rsCount(b){const t=b.tables||{},n=k=>Array.isArray(t[k])?t[k].length:0;return b.mode==='demo'?{p:n('P'),o:n('O'),e:n('E')}:{p:n('products'),o:n('orders'),e:n('expenses')}}
 function dlCsv(k){
   const keys=k==='all'?['order','prod','bel','cust']:[k];
   const txt=keys.map(x=>(k==='all'?'## '+CSV[x].n.toUpperCase()+'\r\n':'')+csvRows(CSV[x].r())).join('\r\n\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));
-  a.download='worksheet-studio-'+(k==='all'?'backup':CSV[k].n.toLowerCase())+'-'+ymd(new Date())+'.csv';
+  a.download='kertas-ceria-'+(k==='all'?'backup':CSV[k].n.toLowerCase())+'-'+ymd(new Date())+'.csv';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast('Fail CSV dimuat turun ✓');
 }
@@ -197,7 +197,7 @@ function oCard(o){return `<div class="card od" data-id="${esc(o.id)}">
   <div class="row"><b class="num">Jumlah ${rm(o.total)}</b><span class="row"><select data-st aria-label="Status order" style="width:auto">${['Baru','Dibayar','Dihantar','Batal'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select><button class="ghost sm" data-del>Padam</button></span></div></div>`}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function waMsg(o){
-  const hai=`Hai ${o.nama}, order ${o.code} (Worksheet Studio).`,pdf=(o.items||[]).some(i=>i.f==='pdf'),hard=(o.items||[]).some(i=>i.f==='hard');
+  const hai=`Hai ${o.nama}, order ${o.code} (Kertas Ceria).`,pdf=(o.items||[]).some(i=>i.f==='pdf'),hard=(o.items||[]).some(i=>i.f==='hard');
   const m={Baru:`${hai}\nKami dah terima order anda. Jumlah ${rm(o.total)}. Sila buat bayaran dan muat naik resit ya.`,
     Dibayar:`${hai}\nBayaran anda telah disahkan. Terima kasih!${hard?' Hardcopy akan dipos secepat mungkin.':''}${pdf?' Fail PDF akan dihantar sebentar lagi.':''}`,
     Dihantar:`${hai}\nOrder anda telah dihantar.${hard&&o.tracking?`\nNo tracking: ${o.tracking}`:''}${pdf?(o.email?`\nFail PDF dihantar ke ${o.email}.`:'\nFail PDF dilampirkan di sini.'):''}\nTerima kasih kerana membeli!`,
@@ -211,7 +211,7 @@ async function pdfLinks(o){
     else if(i.file){const {data}=await window.WS.sb.storage.from('pdf').createSignedUrl(i.file,7*24*3600,{download:true});u=data?data.signedUrl:''}
     return {n:`${i.name} (${i.vn})`,u}}));
 }
-function pdfMsg(o,l){return `Hai ${o.nama}, terima kasih atas pembelian anda (order ${o.code}, Worksheet Studio).\n\nBerikut pautan muat turun fail PDF anda:\n\n${l.map((x,k)=>`${k+1}. ${x.n}\n${x.u}`).join('\n\n')}\n\nPautan sah selama 7 hari. Sila muat turun dan simpan fail anda.\nTerima kasih!`}
+function pdfMsg(o,l){return `Hai ${o.nama}, terima kasih atas pembelian anda (order ${o.code}, Kertas Ceria).\n\nBerikut pautan muat turun fail PDF anda:\n\n${l.map((x,k)=>`${k+1}. ${x.n}\n${x.u}`).join('\n\n')}\n\nPautan sah selama 7 hari. Sila muat turun dan simpan fail anda.\nTerima kasih!`}
 function drawOrders(){
   const q=oQ.toLowerCase(),l=O.filter(o=>(oFil==='Semua'||o.status===oFil)&&(!q||[o.code,o.nama,o.tel].join(' ').toLowerCase().includes(q)));
   $('oList').innerHTML=l.length?l.map(oCard).join(''):'<p class="empty">Tiada order yang sepadan.</p>';

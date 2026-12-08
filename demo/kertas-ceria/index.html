@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Worksheet Studio</title>
-<meta name="theme-color" content="#FFB6D2">
+<title>Kertas Ceria · Kedai alat tulis comel (demo)</title>
+<meta name="theme-color" content="#E5443A">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Worksheet Studio">
+<meta name="apple-mobile-web-app-title" content="Kertas Ceria">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: comel, kemas dan yakin, macam butik kanak-kanak dalam talian
    IDEA: kedai alat tulis; blob kuning di belakang beruang, bulatan format, kad produk bersih
@@ -203,6 +203,89 @@ footer a:hover,footer button.lk:hover{color:#fff;filter:none}
 #grid .cb{padding:10px 12px 12px;gap:4px}#grid .cb h3{font:800 15px/1.3 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #grid .meta{font-size:12px;-webkit-line-clamp:1}#grid .pr{font-size:15px;padding-top:6px}
 #grid .cb .pick{min-height:36px;padding:6px 10px;font-size:14px;margin-top:6px}
+
+/* ================= KERTAS CERIA: kedai alat tulis comel ================= */
+:root{--bg:#FBF6EE;--card:#fff;--ink:#3A2A2A;--mute:#7D6A64;--pink:#E5443A;--pinkD:#D23A30;--pinkS:#FDE3DE;--onP:#fff;--yel:#FFE7A6;--yelS:#FFF4D6;--line:#EFE3D6;--soft:#FFFFFF;--plum:#3A2A2A;--blue:#7FB6E8;--blueS:#E3EFFB;--lilac:#E7DDFB}
+body{background:var(--bg)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em}
+.ann{background:var(--pink);color:#fff;font-size:13px;letter-spacing:.02em}
+.head{background:var(--bg);border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.w.brandrow{display:flex;justify-content:space-between;gap:18px;padding:12px max(4vw,16px)}
+.brand{grid-column:auto;justify-self:auto;flex:none}
+.logo-t{position:relative;display:inline-block;font:800 26px/.9 Fraunces,Georgia,serif;color:var(--pink);letter-spacing:-.02em;text-align:left}
+.logo-t i{position:absolute;right:-20px;top:-6px;font-style:normal;color:#FFC94D;font-size:18px}.logo-t i::before{content:"✦"}
+.head .mtabs{display:flex;gap:6px;border:0;margin:0;max-width:none}
+.head .mtabs button{color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;border:0;min-height:40px}
+.head .mtabs button.on{background:var(--pinkS);color:var(--pinkD)}
+.cartb{background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:0 12px}
+.badge{background:var(--pink);color:#fff}
+@media(max-width:760px){.w.brandrow{flex-wrap:wrap;row-gap:4px}.head .mtabs{order:3;width:100%;justify-content:space-between}.head .mtabs button{flex:1;padding:8px 6px;font-size:14px}.logo-t{font-size:22px}}
+/* hero: teks + ilustrasi */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:0;margin-top:18px;background:#fff;border-radius:32px;overflow:hidden;position:relative}
+.hero2::before{content:"";position:absolute;left:-60px;top:-60px;width:220px;height:160px;background:var(--blueS);border-radius:0 0 60% 40%}
+.htx{position:relative;padding:clamp(24px,5vw,56px)}
+.hero2 h1{font-size:clamp(36px,5.6vw,62px);line-height:1.02}
+.hero2 h1 .r{color:var(--pink);display:block}.hero2 h1 .b{color:var(--blue);display:block}
+.hero2 p{font-size:clamp(16px,2vw,19px);margin:16px 0 22px;max-width:24em}
+.cta{background:var(--pink);color:#fff;padding:13px 26px;font-size:16px;box-shadow:0 8px 18px -10px var(--pink)}
+.hart{align-self:stretch;min-height:280px;background:#A9CDEF;display:flex;align-items:center}.hart img{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero2{grid-template-columns:minmax(0,1fr)}.hart{order:-1;min-height:0;aspect-ratio:600/380}.htx{padding:22px 20px 26px}}
+/* kategori bulat */
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:34px 0 6px}
+.ccat{background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;border-radius:20px;min-height:0;font-weight:400}
+.ccat:hover{filter:none}.ccat:hover .cc{transform:translateY(-3px) rotate(-3deg)}
+.cc{width:min(100%,118px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.cc svg{width:58%;height:58%}
+.ccat b{font:800 15px/1.2 Nunito,sans-serif;text-align:center}.ccat small{color:var(--mute);font-size:12.5px;text-align:center;line-height:1.25}
+@media(max-width:760px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}}
+/* katalog: kad bersih macam butik */
+.tbar h2{color:var(--pink)}
+.fm .fc{background:#fff;border-color:var(--line);border-radius:999px}.fm .fc.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#grid .card{background:transparent;border:0;border-radius:0;overflow:visible}
+#grid .ph{margin:0;border-radius:18px;background:var(--blueS);box-shadow:0 10px 24px -20px rgba(58,42,42,.6);transition:transform .2s}
+#grid .card:hover .ph{transform:translateY(-3px)}
+.fbadge{display:none}
+#grid .cb{padding:10px 2px 0}#grid .cb h3{font:700 15.5px/1.3 Nunito,sans-serif}
+#grid .meta::before{content:"★★★★★ ";color:#E5A23A;letter-spacing:1px}
+#grid .pr{font:800 16px Nunito,sans-serif}
+#grid .cb .pick{background:var(--pinkS);color:var(--pinkD);border-radius:999px}
+#grid .cb .pick:hover{background:var(--pink);color:#fff;filter:none}
+/* cerita & testimoni */
+.story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:48px}
+.sto{background:#FDF0E6;border-radius:32px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center}
+.sto-img{border-radius:28px 80px 28px 28px;overflow:hidden;background:var(--lilac)}.sto-img img{display:block;width:100%}
+.sto h2{font-size:clamp(24px,3vw,32px);color:var(--pink);margin-bottom:10px}.sto h2 span{display:block}
+.sto p{margin:0 0 10px;color:var(--mute)}.sig{font:italic 600 16px Fraunces,Georgia,serif;color:var(--ink)!important}
+.sto .ghost{background:var(--pinkS);color:var(--pinkD)}
+.testi{position:relative;margin:0;background:var(--lilac);border-radius:32px;padding:clamp(22px,3vw,34px);display:grid;align-content:center;justify-items:center;text-align:center;gap:10px;overflow:hidden}
+.testi blockquote{margin:0;font:500 18px/1.5 Fraunces,Georgia,serif;color:var(--ink)}
+.stars{color:var(--pink);letter-spacing:3px;font-size:18px}.testi figcaption{font-weight:700;color:var(--mute)}
+.heart{position:absolute;right:18px;bottom:6px;color:var(--pink);font-size:46px;transform:rotate(12deg)}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.sto{grid-template-columns:minmax(0,1fr)}.sto-img{max-width:220px}}
+/* cara beli */
+.how{background:transparent;margin:30px 0 0;padding:0}
+.how h2{color:var(--pink)}
+.step{border-radius:24px}.i1{background:var(--pinkS);color:var(--pinkD)}.i2{background:var(--blueS);color:#2F6AAE}.i3{background:var(--lilac);color:#5E46A8}
+.faq{border-radius:20px}.faq summary::after{border-color:var(--pink)}
+/* jom kekal berhubung */
+.keep{background:var(--pink);color:#fff;margin-top:56px;position:relative;overflow:hidden}
+.keep::before{content:"";position:absolute;right:-6%;top:-40%;width:42%;height:180%;background:var(--blue);border-radius:50% 0 0 50%;opacity:.9}
+.keep-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding-top:34px;padding-bottom:34px}
+.keep h2{color:#fff;font-size:clamp(28px,4vw,40px);line-height:1;margin:0}
+.keep p{margin:0;max-width:22em;color:#FFE5E0}
+.wbtn{background:#fff;color:var(--pinkD);padding:13px 24px}
+.script{grid-column:1/-1;justify-self:end;font:italic 700 22px Fraunces,Georgia,serif;color:#fff;transform:rotate(-4deg)}
+@media(max-width:760px){.keep-in{grid-template-columns:minmax(0,1fr)}.keep::before{display:none}.script{justify-self:start}}
+/* tapak */
+footer{background:var(--bg);color:var(--mute);border-top:1px solid var(--line)}
+footer .fb.logo-t{display:inline-block;font-size:26px;color:var(--pink)}
+footer h4{color:var(--ink)}footer a,footer button.lk{color:var(--mute)}footer a:hover,footer button.lk:hover{color:var(--pink)}
+.fbot{border-top-color:var(--line);color:var(--mute)}footer p.credit b{color:var(--ink)}
+/* tetingkap pilih & bayar */
+.shc{border-color:var(--line)}.shh{background:var(--blueS)}.shimg{background:#fff}
+.chip input:checked+span{background:var(--pinkS);box-shadow:inset 0 -3px 0 var(--pink)}
+.vc.on{background:var(--pinkS);border-color:var(--pink)}
+.codebox{border-color:var(--pink)}
 </style>
 </head>
 <body>
@@ -221,6 +304,7 @@ footer a:hover,footer button.lk:hover{color:#fff;filter:none}
   </div>
 </header>
 
+<main class="w">
 <div id="vShop">
   <section class="hero2">
     <div class="htx">
@@ -230,7 +314,6 @@ footer a:hover,footer button.lk:hover{color:#fff;filter:none}
     </div>
     <div class="hart"><img src="img/hero.svg" alt="Meja comel dengan cawan pen, buku nota, lampu merah dan nota lekat"></div>
   </section>
-<main class="w">
   <div class="cats" role="group" aria-label="Kategori"><button type="button" class="ccat" data-kat="buku"><span class="cc" style="background:#E5443A"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="10" width="32" height="44" rx="4" fill="#fff"/><rect x="16" y="10" width="8" height="44" rx="3" fill="#C9C0F2"/><rect x="28" y="18" width="14" height="8" rx="2" fill="#F49AB6"/></svg></span><b>Buku Nota</b><small>Idea bermula di sini</small></button><button type="button" class="ccat" data-kat="tulis"><span class="cc" style="background:#7FB6E8"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="12" width="7" height="40" rx="3" fill="#E5443A" transform="rotate(-10 21 52)"/><rect x="29" y="10" width="7" height="42" rx="3" fill="#FFC94D"/><rect x="40" y="12" width="7" height="40" rx="3" fill="#F49AB6" transform="rotate(10 43 52)"/></svg></span><b>Alat Tulis</b><small>Untuk fikiran ceria</small></button><button type="button" class="ccat" data-kat="kad"><span class="cc" style="background:#C9B8F2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="18" width="40" height="30" rx="3" fill="#fff"/><path d="M12 20l20 14 20-14" fill="none" stroke="#F49AB6" stroke-width="3"/><path d="M38 40c-3-4-9 0 0 7 9-7 3-11 0-7z" fill="#E5443A"/></svg></span><b>Kad & Kertas</b><small>Nota kecil, rasa besar</small></button><button type="button" class="ccat" data-kat="meja"><span class="cc" style="background:#F7B8C8"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="24" width="40" height="26" rx="6" fill="#E5443A"/><rect x="12" y="20" width="40" height="7" rx="3.5" fill="#3A2A2A"/><circle cx="47" cy="23.5" r="3" fill="#FFD36E"/></svg></span><b>Aksesori Meja</b><small>Ruang kerja gembira</small></button><button type="button" class="ccat" data-kat="hadiah"><span class="cc" style="background:#BFE3F2"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="36" height="24" rx="3" fill="#fff"/><rect x="12" y="22" width="40" height="9" rx="3" fill="#F49AB6"/><rect x="29" y="22" width="6" height="30" fill="#E5443A"/><path d="M32 22c-8-10-16-2-8 0M32 22c8-10 16-2 8 0" fill="none" stroke="#E5443A" stroke-width="3"/></svg></span><b>Hadiah & Sticker</b><small>Untuk insan tersayang</small></button><button type="button" class="ccat" data-kat="all"><span class="cc" style="background:#FBE3A6"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#E5443A"><circle cx="32" cy="22" r="7"/><circle cx="42" cy="30" r="7"/><circle cx="38" cy="42" r="7"/><circle cx="26" cy="42" r="7"/><circle cx="22" cy="30" r="7"/></g><circle cx="32" cy="32" r="6" fill="#FFD36E"/></svg></span><b>Semua Barang</b><small>Comel & ceria</small></button></div>
 
   <section class="sec" id="koleksi"><div class="tbar"><h2 data-i="collT">Paling laris</h2><input id="q" type="search" data-ph="search" placeholder="Cari barang comel…" aria-label="Cari"></div><div class="fm" id="fm" role="group" aria-label="Kategori"></div><div class="grid" id="grid"><p class="empty">…</p></div></section>
