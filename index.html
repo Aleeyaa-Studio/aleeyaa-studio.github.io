@@ -256,6 +256,8 @@
   .faq details p { margin: 0; padding: 0 24px 22px; color: var(--ink-80); }
   @media (max-width: 640px) { #soalan { padding: 80px 0; } .faq summary { font-size: 16.5px; padding: 18px 18px; } .faq details p { padding: 0 18px 20px; font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { .faq details, .faq summary::after { transition: none; } .faq details[open] { transform: none; } }
+  .cara-borang { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 40px; text-align: center; }
+  .cara-borang p { margin: 0; max-width: 520px; font-size: 17px; font-weight: 600; color: var(--ink); }
   #cara { padding: 120px 0 120px; background: linear-gradient(var(--sky) 0 70%, var(--sky-2)); overflow: hidden; }
   #cara .cloud { position: absolute; fill: #fff; }
   #cara .cloud.c1 { width: 220px; left: -40px; top: 60px; animation: drift 18s ease-in-out infinite; }
@@ -666,6 +668,10 @@
         <li class="reveal" style="--d:.2s"><span class="n">03</span><b>Semak dulu</b><p>Saya akan tunjukkan draf. Kalau ada bahagian yang nak diubah, boleh maklumkan sebelum siap.</p></li>
         <li class="reveal" style="--d:.3s"><span class="n">04</span><b>Siap &amp; boleh dikongsi!</b><p>Bila semuanya dah okay, awak akan terima pautan website sendiri. Boleh terus kongsi di TikTok, Instagram, Facebook atau WhatsApp.</p></li>
       </ol>
+    </div>
+    <div class="cara-borang reveal">
+      <p>Dah ada gambaran? Isi borang onboarding dulu supaya saya faham apa yang awak perlukan.</p>
+      <a class="btn btn-main" href="https://aleeyaa-digital-space.pages.dev/" target="_blank" rel="noopener">Isi borang onboarding</a>
     </div>
   </div>
 </section>
