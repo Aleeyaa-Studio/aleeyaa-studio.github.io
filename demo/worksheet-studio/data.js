@@ -52,15 +52,19 @@ const api=DEMO?{
 }:{
   load:async()=>{
     const d={P:ok(await sb.from('products').select('*').order('created_at',{ascending:false})).map(row),S:ok(await sb.from('settings').select('*').maybeSingle())||{},O:[],E:[]};
-    if(isOwner){d.O=ok(await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(1000));
+    if(isOwner){try{const pv=new Map(ok(await sb.from('product_priv').select('*')).map(x=>[x.product_id,x]));
+        d.P=d.P.map(p=>{const x=pv.get(p.id);return x?{...p,drive:x.drive||'',vars:(p.vars||[]).map((v,i)=>({...v,...((x.vars||[])[i]||{})}))}:p})}catch(e){}
+      d.O=ok(await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(1000));
       try{d.E=ok(await sb.from('expenses').select('*').order('date',{ascending:false}).limit(1000))}catch(e){d.E=[]}}
     return d},
   order:async(i,s)=>{const r=ok(await sb.rpc('place_order',{p_nama:i.nama,p_tel:i.tel,p_alamat:i.alamat||'',p_items:s.L.map(x=>({pid:x.pid,vi:x.vi,f:x.f,q:x.q}))}));
     if(i.email){try{await sb.rpc('set_order_email',{p_code:r.code,p_tel:i.tel,p_email:i.email})}catch(e){}}return r},
   track:async(code,tl)=>{const d=ok(await sb.rpc('check_order',{p_code:code,p_tel:tl}));return Array.isArray(d)?d[0]||null:d||null},
-  proof:async(code,tl,f)=>{const path=crypto.randomUUID()+ext(f);ok(await sb.storage.from('bukti').upload(path,f,{contentType:f.type}));ok(await sb.rpc('attach_proof',{p_code:code,p_tel:tl,p_path:path}))},
+  proof:async(code,tl,f)=>{const path=code+'/'+crypto.randomUUID()+ext(f);ok(await sb.storage.from('bukti').upload(path,f,{contentType:f.type}));ok(await sb.rpc('attach_proof',{p_code:code,p_tel:tl,p_path:path}))},
   upload:async(f,kind)=>{const path=crypto.randomUUID()+ext(f);ok(await sb.storage.from(kind).upload(path,f,{contentType:f.type}));return path},
-  saveProduct:async p=>{const r={name:p.name,description:p.desc,img:p.img,pos:p.pos,active:p.on,vars:p.vars,kat:katOf(p)};ok(p.id?await sb.from('products').update(r).eq('id',p.id):await sb.from('products').insert(r))},
+  saveProduct:async p=>{const r={name:p.name,description:p.desc,img:p.img,pos:p.pos,active:p.on,vars:p.vars,kat:katOf(p)};
+    const id=p.id?(ok(await sb.from('products').update(r).eq('id',p.id)),p.id):ok(await sb.from('products').insert(r).select('id').single()).id;
+    if(p.drive!==undefined){const x=await sb.from('product_priv').upsert({product_id:id,drive:p.drive||''},{onConflict:'product_id'});if(x.error&&p.drive)throw x.error}},
   delProduct:async id=>ok(await sb.from('products').delete().eq('id',id)),
   setStatus:async(id,status)=>ok(await sb.from('orders').update({status}).eq('id',id)),
   setTracking:async(id,tracking,status)=>ok(await sb.from('orders').update({tracking,status}).eq('id',id)),
@@ -69,11 +73,13 @@ const api=DEMO?{
   saveExpense:async e=>ok(await sb.from('expenses').insert({date:e.date,title:e.title,cat:e.cat,amount:e.amount})),
   delExpense:async id=>ok(await sb.from('expenses').delete().eq('id',id)),
   backupAll:async()=>{const all=async t=>{let out=[];for(let i=0;;i+=1000){const r=ok(await sb.from(t).select('*').order('created_at',{ascending:true}).range(i,i+999));out=out.concat(r);if(r.length<1000)break}return out};
-    return{app:'worksheet-studio',v:1,mode:'live',at:new Date().toISOString(),tables:{products:await all('products'),settings:ok(await sb.from('settings').select('*').eq('id',1)),orders:await all('orders'),expenses:await all('expenses')}}},
+    return{app:'worksheet-studio',v:1,mode:'live',at:new Date().toISOString(),tables:{products:await all('products'),settings:ok(await sb.from('settings').select('*').eq('id',1)),orders:await all('orders'),expenses:await all('expenses'),product_priv:await sb.from('product_priv').select('*').then(r=>r.error?[]:r.data)}}},
   restoreAll:async b=>{chkBak(b,'live');const t=b.tables;
     const pick=(rows,cols)=>(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r==='object'&&r.id).map(r=>Object.fromEntries(cols.filter(c=>r[c]!==undefined).map(c=>[c,r[c]])));
     const up=async(tb,rows)=>{for(let i=0;i<rows.length;i+=200)ok(await sb.from(tb).upsert(rows.slice(i,i+200),{onConflict:'id'}))};
     await up('products',pick(t.products,['id','name','description','img','pos','active','vars','kat','created_at']));
+    const pp=(Array.isArray(t.product_priv)?t.product_priv:[]).filter(r=>r&&r.product_id).map(r=>({product_id:r.product_id,drive:String(r.drive||''),vars:Array.isArray(r.vars)?r.vars:[]}));
+    for(let i=0;i<pp.length;i+=200)ok(await sb.from('product_priv').upsert(pp.slice(i,i+200),{onConflict:'product_id'}));
     await up('expenses',pick(t.expenses,['id','date','title','cat','amount','created_at']));
     await up('orders',pick(t.orders,['id','code','nama','tel','email','alamat','items','pos','total','status','proof','tracking','created_at']));
     const st=(Array.isArray(t.settings)?t.settings[0]:t.settings)||null;
