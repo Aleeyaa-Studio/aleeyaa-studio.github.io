@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Borang Tempahan · Aleeyaa Studio</title>
+<link rel="stylesheet" href="tempah.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Borang Tempahan</h1>
+  <p class="muted" id="status">Memuat…</p>
+
+  <form id="f" novalidate hidden>
+    <label>Nama penerima<input name="name" maxlength="60" autocomplete="name" required></label>
+    <label>No telefon (WhatsApp)<input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="012-345 6789" autocomplete="tel" required></label>
+    <label>Alamat penghantaran<textarea name="addr" rows="3" maxlength="200" autocomplete="street-address" required></textarea></label>
+    <label>Tarikh nak terima<input name="due" type="date" required></label>
+
+    <fieldset>
+      <legend>Cara terima</legend>
+      <label class="inline"><input type="radio" name="method" value="COD" checked> COD (bayar bila terima)</label>
+      <label class="inline"><input type="radio" name="method" value="Ambil sendiri"> Ambil sendiri</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Produk</legend>
+      <div id="items"></div>
+      <button type="button" class="ghost" id="add">+ Tambah produk</button>
+    </fieldset>
+
+    <p class="total">Jumlah anggaran: <b id="total">RM0.00</b></p>
+    <label>Nota (pilihan)<textarea name="note" rows="2" maxlength="160"></textarea></label>
+
+    <div class="hp" aria-hidden="true"><label>Jangan isi ruang ini<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" id="send">Hantar order</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section id="done" hidden>
+    <h2>Order diterima ✅</h2>
+    <p>Terima kasih. Kami akan hubungi anda di WhatsApp untuk sahkan.</p>
+    <p class="muted" id="doneSum"></p>
+  </section>
+</main>
+<script src="tempah.js"></script>
+</body>
+</html>
