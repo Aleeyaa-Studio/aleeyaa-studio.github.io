@@ -22,6 +22,19 @@
     <label>4. Berapa orang guna sistem ni?<input name="users" maxlength="60" placeholder="Contoh: saya seorang, atau ada 3 staff" required></label>
     <label>5. Apa keperluan penting nak ada dalam dashboard?<textarea name="needs" rows="5" maxlength="500" placeholder="Contoh: rekod order, stok, untung rugi" required></textarea></label>
 
+    <fieldset>
+      <legend>6. Sistem ini boleh ada bahagian berikut. Tanda yang awak perlukan:</legend>
+        <label class="inline"><input type="checkbox" name="parts" value="Dashboard: ringkasan jualan, belanja dan untung"> Dashboard: ringkasan jualan, belanja dan untung</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Order dan status order"> Order dan status order</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Kalendar order (tarikh siap atau hantar)"> Kalendar order (tarikh siap atau hantar)</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Rekod belanja"> Rekod belanja</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Kira kos dan harga produk"> Kira kos dan harga produk</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Senarai produk"> Senarai produk</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Rekod pelanggan"> Rekod pelanggan</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Laporan bulanan"> Laporan bulanan</label>
+        <label class="inline"><input type="checkbox" name="parts" value="Backup data"> Backup data</label>
+    </fieldset>
+
     <div class="hp" aria-hidden="true"><label>Jangan isi ruang ini<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 
     <button type="submit" id="send">Hantar</button>

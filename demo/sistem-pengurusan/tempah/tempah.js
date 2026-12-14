@@ -14,6 +14,7 @@ var MSG = {
   jenis: 'Isi jenis bisnes. Contoh: kek, tudung, servis.',
   pengguna: 'Isi berapa orang akan guna sistem.',
   keperluan: 'Ceritakan keperluan dashboard (sekurang-kurangnya 5 huruf).',
+  bahagian: 'Pilihan bahagian tak sah. Muat semula halaman dan cuba lagi.',
   rate: 'Terlalu banyak borang dalam masa singkat. Cuba lagi sejam nanti.',
   owner: 'Sistem belum sedia. Cuba lagi nanti.'
 };
@@ -54,7 +55,9 @@ f.addEventListener('submit', function(e){
   rpc('submit_booking', {
     p_key: KEY, p_name: f.name.value.trim(), p_phone: f.phone.value,
     p_biz: f.biz.value.trim(), p_type: f.type.value.trim(),
-    p_users: f.users.value.trim(), p_needs: f.needs.value.trim(), p_hp: f.hp.value
+    p_users: f.users.value.trim(), p_needs: f.needs.value.trim(),
+    p_parts: Array.prototype.map.call(f.querySelectorAll('input[name=parts]:checked'), function(c){ return c.value; }),
+    p_hp: f.hp.value
   }).then(function(){
     f.hidden = true; $('status').hidden = true;
     $('done').hidden = false;
