@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-ZL1Djhq9g9mLgWMh/mYrc8CUjB7HuzZp0TkNcPWQuZc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-gIKOvq0I8JSJsU088PYZXHfemW5lWeeYr4a178vZbEU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -335,6 +335,10 @@ html[data-theme=malam] .side-head,html[data-theme=malam] .nav[aria-current=page]
   .content-head h1{font-size:32px}
 }
 /* tab baru: order, kalendar, kos, menu, stok, pelanggan */
+.nbadge{margin-left:auto;background:var(--accent);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 8px;line-height:1.5}
+.nav[aria-current=page] .nbadge{background:#fff;color:var(--accent)}
+button.notice{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer}
+.bgdet{white-space:pre-line;overflow-wrap:anywhere}
 .notice{background:#FFF6E0;border:1.5px solid #F2D9A0;color:#7A5200;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin:0 0 16px}
 form .btn.sm,.btn.sm{padding:9px 14px;font-size:14px;margin-top:10px}
 .items{display:grid;gap:8px}
@@ -587,6 +591,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     <div class="grp">Utama</div>
     <button class="nav" data-tab="dashboard"><svg class="i"><use href="#ic-home"/></svg>Dashboard</button>
     <button class="nav" data-tab="order"><svg class="i"><use href="#ic-order"/></svg>Order</button>
+    <button class="nav" data-tab="borang"><svg class="i"><use href="#ic-order"/></svg>Borang<span class="nbadge" id="bgBadge" hidden></span></button>
     <button class="nav" data-tab="kalendar"><svg class="i"><use href="#ic-cal"/></svg>Kalendar</button>
     <div class="grp">Kewangan</div>
     <button class="nav" data-tab="jualan"><svg class="i"><use href="#ic-sale"/></svg>Jualan</button>
@@ -613,6 +618,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 
     <!-- Dashboard -->
     <section data-panel="dashboard">
+      <button type="button" class="notice" id="bgAlert" data-go="borang" hidden></button>
       <div class="hello">
         <span class="chip" id="hDate"></span>
         <h2 id="hGreet">Hai bos ✨</h2>
@@ -731,6 +737,15 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
           <div class="olist" id="ordList"></div>
           <p class="empty" id="ordEmpty" hidden>Belum ada order bulan ni.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Borang -->
+    <section data-panel="borang" hidden>
+      <div class="card"><h3>Borang baru</h3>
+        <p class="muted" style="margin:0 0 12px;font-size:14px">Borang yang client isi di website. Tekan <b>Masuk jadual</b> untuk pindah ke Order.</p>
+        <div class="olist" id="bgList"></div>
+        <p class="empty" id="bgEmpty">Belum ada borang baru.</p>
       </div>
     </section>
 
@@ -929,7 +944,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     kos: ['Kira Kos', 'Kira kos dan untung seunit.'],
     menu: ['Produk', 'Senarai produk digital dan harga.'],
     stok: ['Stok', 'Baki unit dalam stok.'],
-    pelanggan: ['Pelanggan', 'Senarai pelanggan dan jumlah belian.']
+    pelanggan: ['Pelanggan', 'Senarai pelanggan dan jumlah belian.'],
+    borang: ['Borang', 'Borang yang client isi di website.']
   };
   const NEW_TABS = ['order', 'kalendar', 'kos', 'menu', 'stok', 'pelanggan'];
   let curTab = 'dashboard', needSetup = false;
@@ -947,7 +963,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     });
     $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1];
     curTab = tab;
-    $('monthBox').hidden = ['tema', 'menu', 'kos', 'pelanggan'].includes(tab);
+    $('monthBox').hidden = ['tema', 'menu', 'kos', 'pelanggan', 'borang'].includes(tab);
     $('setupNote').hidden = !(needSetup && NEW_TABS.includes(tab));
     $('pTitle').parentElement.parentElement.classList.toggle('dash', tab === 'dashboard');
     setMenu(false);
@@ -1340,6 +1356,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     return `<div class="ocard" data-st="${esc(o.status)}"><div class="otop"><b>${esc(o.customer_name)}</b><span class="tag">${esc(o.status)}</span></div>`
       + `<div class="osub">${fmtD(o.due_on)} · <b class="num">${rm(Number(o.total))}</b></div>`
       + (o.phone || o.email ? `<div class="osub" style="overflow-wrap:anywhere">${[o.phone ? esc(o.phone) : '', o.email ? `<a style="color:inherit" href="mailto:${esc(encodeURIComponent(o.email).replace('%40', '@'))}">${esc(o.email)}</a>` : ''].filter(Boolean).join(' · ')}</div>` : '')
+      + (o.details ? `<div class="osub bgdet">${esc(o.details)}</div>` : '')
       + `<div class="oitems">${items}</div>${o.note ? `<div class="osub">${esc(o.note)}</div>` : ''}`
       + `<div class="oact"><select class="in ostat" data-id="${esc(o.id)}" aria-label="Status order">${opts(STATUS, o.status)}</select>`
       + `<button class="paybtn${o.paid ? ' on' : ''}" data-id="${esc(o.id)}">${o.paid ? 'Dah bayar' : 'Belum bayar'}</button>`
@@ -1590,9 +1607,51 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     $('todayOrders').innerHTML = list.slice(0, 5).map(row).join('') + (more.length ? `<details class="omore"><summary>${more.length} order lagi</summary>${more.map(row).join('')}</details>` : '');
     $('todayEmpty').hidden = list.length > 0;
   }
+  // --- borang dari website ---
+  let G = [];
+  async function loadBorang() {
+    if (DEMO) {
+      G = [{ id: 'g1', created_at: new Date().toISOString(), name: 'Aina (contoh)', phone: '0123456789', biz: 'Kek Aina', want: 'Sistem dashboard', details: 'Jenis bisnes: kek\nPengguna: saya seorang\nMasalah: order bercampur dalam WhatsApp\nBahagian: Order dan status order, Kalendar order (tarikh siap atau hantar)' }];
+      renderBorang(); return;
+    }
+    const { data, error } = await sb.from('inquiries').select('*').order('created_at', { ascending: false }).limit(200);
+    if (error) return;
+    G = data || []; renderBorang();
+  }
+  function renderBorang() {
+    const n = G.length;
+    $('bgBadge').hidden = !n; $('bgBadge').textContent = n;
+    $('bgAlert').hidden = !n; $('bgAlert').textContent = `🔔 ${n} borang baru dari website. Tekan untuk lihat.`;
+    $('bgEmpty').hidden = n > 0;
+    $('bgList').innerHTML = G.map(g => {
+      const wa = waLink(g.phone), d = new Date(g.created_at);
+      return `<div class="ocard"><div class="otop"><b>${esc(g.name)}</b><span class="tag">Baru</span></div>`
+        + `<div class="osub">${esc(g.phone)} · ${d.getDate()} ${BULAN[d.getMonth()]} ${pad(d.getHours())}:${pad(d.getMinutes())}</div>`
+        + `<div class="oitems">${esc(g.biz || '')}${g.want ? ' · ' + esc(g.want) : ''}</div>`
+        + (g.details ? `<div class="osub bgdet">${esc(g.details)}</div>` : '')
+        + `<div class="oact"><button class="paybtn on" data-bgacc="${esc(g.id)}">Masuk jadual</button>`
+        + `${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="del" data-bgdel="${esc(g.id)}">Buang</button></div></div>`;
+    }).join('');
+  }
+  $('bgList').addEventListener('click', async e => {
+    const acc = e.target.closest('[data-bgacc]'), del = e.target.closest('[data-bgdel]');
+    if (!acc && !del) return;
+    if (DEMO) { toast('Ini demo sahaja. Data tak disimpan.'); return; }
+    if (acc) {
+      acc.disabled = true;
+      const { error } = await run(() => sb.rpc('inquiry_accept', { p_id: acc.dataset.bgacc }));
+      if (error) { acc.disabled = false; if (!error.expired) toast(errText(error, 'pindah ke Order')); return; }
+      toast('Dah masuk Order 📦'); load(); return;
+    }
+    if (!confirm('Buang borang ini?')) return;
+    const { error } = await run(() => sb.from('inquiries').delete().eq('id', del.dataset.bgdel));
+    if (error) { if (!error.expired) toast(errText(error, 'buang')); return; }
+    toast('Borang dibuang'); loadBorang();
+  });
+
   function renderExtra(m) {
     fillSaleProd(); refreshItemSelects(); renderToday();
-    renderOrders(m); renderCal(m); renderMenu(); renderStock(m); renderKos(); renderCust();
+    renderOrders(m); renderCal(m); renderMenu(); renderStock(m); renderKos(); renderCust(); loadBorang();
     $('setupNote').hidden = !(needSetup && NEW_TABS.includes(curTab));
   }
   resetOrder();
