@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms" class="tutup">
+<html lang="ms">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,7 +211,7 @@
   .pakej-sec .sec-head { text-align: center; margin: 0 auto 70px; max-width: 760px; }
   .pakej-sec .sec-head p { margin-inline: auto; }
   .pakej-sec .sec-head p:nth-of-type(2) { font-weight: 700; color: var(--cherry); }
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 30px; align-items: start; max-width: 1100px; margin: 0 auto; }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px; align-items: start; max-width: 780px; margin: 0 auto; }
   .plan { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 28px 32px; border-radius: 30px; background: var(--paper); border: var(--bd); box-shadow: 6px 6px 0 var(--cherry); transition: transform .4s var(--pop), box-shadow .4s var(--pop); }
   .plan:nth-child(1) { background: var(--sky-2); transform: rotate(-1.5deg); margin-top: 26px; }
   .plan-mid { background: var(--pink-2); }
@@ -366,7 +366,7 @@
   .bx .f { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
   .bx .f > label, .bx .f > legend { padding: 0; font-weight: 600; font-size: 14.5px; color: var(--ink); }
   .bx .f > legend { margin-bottom: 8px; }
-  .bx input[type=text], .bx input[type=url], .bx textarea { width: 100%; min-width: 0; font: 400 16px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1.5px solid rgba(142,27,58,.3); border-radius: 12px; padding: 10px 14px; appearance: none; -webkit-appearance: none; transition: border-color .15s; }
+  .bx input[type=text], .bx input[type=url], .bx input[type=tel], .bx textarea { width: 100%; min-width: 0; font: 400 16px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1.5px solid rgba(142,27,58,.3); border-radius: 12px; padding: 10px 14px; appearance: none; -webkit-appearance: none; transition: border-color .15s; }
   .bx input::placeholder, .bx textarea::placeholder { color: rgba(43,31,35,.4); }
   .bx textarea { min-height: 76px; resize: vertical; }
   .bx input:focus, .bx textarea:focus { outline: none; border-color: var(--cherry); box-shadow: 0 0 0 3px var(--pink-2); }
@@ -383,9 +383,12 @@
   .bx .bx-more[open] summary::before { content: "–"; }
   .bx .bx-more summary small { font-weight: 400; color: rgba(43,31,35,.55); }
   .bx .bx-more-in { display: grid; gap: 18px; padding-top: 16px; }
+  .bx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .bx-ok { padding: 30px 24px 34px; text-align: center; }
+  .bx-ok h3 { font-family: var(--serif); font-size: 30px; color: var(--cherry); margin: 0 0 8px; }
   .bx .err { display: none; margin: 0; font-size: 13px; font-weight: 500; color: var(--red); }
   .bx .f.bad .err { display: block; }
-  .bx .f.bad input[type=text] { border-color: var(--red); }
+  .bx .f.bad input[type=text], .bx .f.bad input[type=tel], .bx .f.bad textarea { border-color: var(--red); }
   .bx-go { display: grid; gap: 10px; justify-items: center; }
   .bx-go .btn { width: 100%; cursor: pointer; font-size: 16px; min-height: 52px; }
   .bx-go a { font-size: 13.5px; font-weight: 500; color: var(--ink-80); }
@@ -615,7 +618,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow">Pakej &amp; Harga</span>
       <h2>Pilih ikut apa yang awak perlukan.</h2>
-      <p>Sistem untuk owner, kedai online yang lengkap, atau website kedai dan institusi.</p>
+      <p>Sistem untuk owner, atau kedai online yang lengkap bersama sistem owner.</p>
       <p>Semua website direka supaya selesa dibuka melalui telefon. Tiada yuran hosting bulanan.</p>
     </div>
     <div class="plans reveal">
@@ -635,14 +638,6 @@
         <p class="for">Kedai online dan sistem owner.</p>
         <ul><li>Halaman kedai untuk customer</li><li>Troli, variasi dan caj pos</li><li>Produk PDF atau hardcopy</li><li>Bayar guna DuitNow QR dan muat naik resit</li><li>Customer semak status order</li><li>Admin: order, tracking pos dan produk</li><li>Kira kos, belanja dan laporan</li><li>Backup data dan PIN</li></ul>
         <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20berminat%20dengan%20pakej%20Full%20RM300." data-borang="Full RM300" target="_blank" rel="noopener">Saya nak pakej ni</a>
-      </article>
-      <article class="plan">
-        <svg class="burst " viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,0.0 56.6,12.6 67.1,3.0 69.0,17.1 82.1,11.7 79.1,25.6 93.3,25.0 85.7,37.0 99.2,41.3 88.0,50.0 99.2,58.7 85.7,63.0 93.3,75.0 79.1,74.4 82.1,88.3 69.0,82.9 67.1,97.0 56.6,87.4 50.0,100.0 43.4,87.4 32.9,97.0 31.0,82.9 17.9,88.3 20.9,74.4 6.7,75.0 14.3,63.0 0.8,58.7 12.0,50.0 0.8,41.3 14.3,37.0 6.7,25.0 20.9,25.6 17.9,11.7 31.0,17.1 32.9,3.0 43.4,12.6"/></svg>
-        <h3>WEBSITE</h3>
-        <p class="price"><span class="was">Bermula</span><b>RM99</b></p>
-        <p class="for">Untuk kedai dan institusi.</p>
-        <ul><li class="grp">Website kedai</li><li>Katalog produk bergambar</li><li>Pilihan tapis ikut jenama atau kategori</li><li>Borang tempahan melalui WhatsApp</li><li>Ruangan Tentang Kami &amp; Cara Order</li><li class="grp">Website institusi</li><li>Profil, cawangan dan galeri</li><li>Peta lokasi dan WhatsApp setiap cawangan</li><li>Maklumat pendaftaran</li><li>Maklumat sumbangan dan butang salin nombor akaun</li><li class="grp">Semuanya mesra telefon</li></ul>
-        <a class="btn btn-main" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20berminat%20dengan%20website%20bermula%20RM99." data-borang="Website" target="_blank" rel="noopener">Saya nak pakej ni</a>
       </article>
     </div>
     <p class="note reveal">Harga di atas ialah harga promosi pelancaran. Domain sendiri seperti namabisnes.com tidak termasuk. Kos naik taraf database, jika perlu, ditanggung pelanggan.</p>
@@ -748,36 +743,29 @@
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." data-borang target="_blank" rel="noopener" aria-label="WhatsApp Aleeyaa Studio">
+<a class="fab" href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener" aria-label="WhatsApp Aleeyaa Studio">
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
 </a>
 
 <dialog class="bx" id="borang" aria-labelledby="bx-t">
   <div class="bx-head">
     <h2 id="bx-t">Jom cerita sikit!</h2>
-    <p>Isi detail di bawah, dan hantar ke WhatsApp.</p>
+    <p>Isi detail di bawah. Kami akan hubungi awak di WhatsApp.</p>
     <button type="button" class="bx-x" data-tutup aria-label="Tutup borang">×</button>
   </div>
   <form novalidate>
-    <div class="f" data-wajib="nama"><label for="bx-nama">Nama</label><input type="text" id="bx-nama" name="nama" autocomplete="name" maxlength="60"><p class="err">Tulis nama dulu ya.</p></div>
-    <div class="f" data-wajib="bisnes"><label for="bx-bisnes">Nama bisnes / jenama</label><input type="text" id="bx-bisnes" name="bisnes" autocomplete="organization" maxlength="80"><p class="err">Tulis nama bisnes dulu ya.</p></div>
-    <fieldset class="f" data-wajib="jenis"><legend>Jenis bisnes</legend><div class="chips"><label class="chip"><input type="radio" name="jenis" value="Makanan"><span>Makanan</span></label><label class="chip"><input type="radio" name="jenis" value="Pakaian"><span>Pakaian</span></label><label class="chip"><input type="radio" name="jenis" value="Kecantikan"><span>Kecantikan</span></label><label class="chip"><input type="radio" name="jenis" value="Servis"><span>Servis</span></label><label class="chip"><input type="radio" name="jenis" value="Sekolah / madrasah"><span>Sekolah / madrasah</span></label><label class="chip"><input type="radio" name="jenis" value="Lain-lain"><span>Lain-lain</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
-    <fieldset class="f" data-wajib="buat"><legend>Nak buat apa?</legend><div class="chips"><label class="chip"><input type="radio" name="buat" value="Website katalog + order WhatsApp"><span>Website katalog + order WhatsApp</span></label><label class="chip"><input type="radio" name="buat" value="Sistem pengurusan"><span>Sistem pengurusan</span></label><label class="chip"><input type="radio" name="buat" value="Landing page"><span>Landing page</span></label><label class="chip"><input type="radio" name="buat" value="Belum pasti"><span>Belum pasti</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
-    <fieldset class="f" data-wajib="pakej"><legend>Pakej</legend><div class="chips"><label class="chip"><input type="radio" name="pakej" value="Basic RM150"><span>Basic RM150</span></label><label class="chip"><input type="radio" name="pakej" value="Full RM300"><span>Full RM300</span></label><label class="chip"><input type="radio" name="pakej" value="Website"><span>Website</span></label><label class="chip"><input type="radio" name="pakej" value="Belum pasti"><span>Belum pasti</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
-    <details class="bx-more">
-      <summary>Tambah maklumat lain <small>(pilihan)</small></summary>
-      <div class="bx-more-in">
-        <fieldset class="f"><legend>Dah ada apa?</legend><div class="chips"><label class="chip"><input type="checkbox" name="ada" value="Logo"><span>Logo</span></label><label class="chip"><input type="checkbox" name="ada" value="Gambar produk"><span>Gambar produk</span></label><label class="chip"><input type="checkbox" name="ada" value="Senarai harga"><span>Senarai harga</span></label><label class="chip"><input type="checkbox" name="ada" value="Belum ada apa-apa"><span>Belum ada apa-apa</span></label></div></fieldset>
-        <fieldset class="f"><legend>Bila nak siap?</legend><div class="chips"><label class="chip"><input type="radio" name="bila" value="Secepat mungkin"><span>Secepat mungkin</span></label><label class="chip"><input type="radio" name="bila" value="Dalam 1 bulan"><span>Dalam 1 bulan</span></label><label class="chip"><input type="radio" name="bila" value="Tak kisah"><span>Tak kisah</span></label></div></fieldset>
-        <div class="f"><label for="bx-bajet">Bajet</label><input type="text" id="bx-bajet" name="bajet" maxlength="40" placeholder="cth: RM100 – RM200"></div>
-        <div class="f"><label for="bx-contoh">Contoh website yang awak suka</label><input type="url" id="bx-contoh" name="contoh" maxlength="200" inputmode="url" placeholder="https://"></div>
-        <div class="f"><label for="bx-nota">Nota</label><textarea id="bx-nota" name="nota" maxlength="500" placeholder="cth: nak tema pastel"></textarea></div>
-      </div>
-    </details>
+    <div class="f" data-wajib="nama"><label for="bx-nama">1. Nama</label><input type="text" id="bx-nama" name="nama" autocomplete="name" maxlength="60"><p class="err">Tulis nama dulu ya.</p></div>
+    <div class="f" data-wajib="telefon"><label for="bx-tel">No telefon (WhatsApp)</label><input type="tel" id="bx-tel" name="telefon" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="012-345 6789"><p class="err">Semak nombor telefon ya. Contoh: 012-345 6789</p></div>
+    <div class="f" data-wajib="bisnes"><label for="bx-bisnes">2. Nama bisnes</label><input type="text" id="bx-bisnes" name="bisnes" autocomplete="organization" maxlength="80"><p class="err">Tulis nama bisnes dulu ya.</p></div>
+    <div class="f" data-wajib="jenis"><label for="bx-jenis">3. Bisnes apa?</label><input type="text" id="bx-jenis" name="jenis" maxlength="60" placeholder="cth: kek, tudung, servis"><p class="err">Tulis jenis bisnes ya.</p></div>
+    <div class="f" data-wajib="pengguna"><label for="bx-pengguna">4. Berapa orang guna sistem ni?</label><input type="text" id="bx-pengguna" name="pengguna" maxlength="60" placeholder="cth: saya seorang, atau ada 3 staff"><p class="err">Isi berapa orang ya.</p></div>
+    <div class="f" data-wajib="masalah"><label for="bx-masalah">5. Apa masalah paling besar dalam urus bisnes sekarang?</label><textarea id="bx-masalah" name="masalah" maxlength="500" placeholder="cth: order bercampur, tak tahu untung, lupa tarikh hantar"></textarea><p class="err">Ceritakan sedikit ya.</p></div>
+    <fieldset class="f"><legend>6. Sistem ini boleh ada bahagian berikut. Tanda yang awak perlukan:</legend><div class="chips"><label class="chip"><input type="checkbox" name="bahagian" value="Dashboard: ringkasan jualan, belanja dan untung"><span>Dashboard: ringkasan jualan, belanja dan untung</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Order dan status order"><span>Order dan status order</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Kalendar order (tarikh siap atau hantar)"><span>Kalendar order (tarikh siap atau hantar)</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Rekod belanja"><span>Rekod belanja</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Kira kos dan harga produk"><span>Kira kos dan harga produk</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Senarai produk"><span>Senarai produk</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Rekod pelanggan"><span>Rekod pelanggan</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Laporan bulanan"><span>Laporan bulanan</span></label><label class="chip"><input type="checkbox" name="bahagian" value="Backup data"><span>Backup data</span></label></div></fieldset>
     <div class="bx-go">
-      <button type="submit" class="btn btn-main">Hantar ke WhatsApp</button>
+      <input class="bx-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-main">Hantar borang</button>
       <pre class="pratonton" id="bx-pratonton" role="status"></pre>
-      <a href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Nak borak terus je?</a>
+      <a href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20website." target="_blank" rel="noopener">Perlukan bantuan? WhatsApp kami</a>
     </div>
   </form>
 </dialog>
@@ -806,8 +794,10 @@
   var bx = document.getElementById('borang');
   if (!bx || typeof bx.showModal !== 'function') return; /* browser lama: link WhatsApp biasa */
   var f = bx.querySelector('form'), root = document.documentElement;
+  var pilihPakej = '';
+  var SB_URL = 'https://lxcwvczerbgasufuwqzw.supabase.co', SB_KEY = 'sb_publishable_7hLw_D4WuQiWDZGTAvwXHg_Yj0Zw1Lz';
   function buka(pakej) {
-    if (pakej) { var r = f.querySelector('input[name=pakej][value="' + pakej + '"]'); if (r) r.checked = true; }
+    pilihPakej = pakej || '';
     bx.showModal(); root.classList.add('bx-lock');
   }
   function tutup() { bx.close(); }
@@ -843,26 +833,28 @@
       if (kosong && !first) first = g;
     });
     if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = first.querySelector('input'); if (i) i.focus({ preventScroll: true }); return; }
-    var baris = [
-      'Hai Aleeyaa Studio! ✨ Saya nak buat website.', '',
-      '*Nama:* ' + nilai('nama'),
-      '*Bisnes:* ' + nilai('bisnes') + ' (' + nilai('jenis') + ')',
-      '*Nak buat:* ' + nilai('buat'),
-      '*Pakej:* ' + nilai('pakej')
-    ];
-    [['ada', 'Dah ada'], ['bila', 'Bila nak siap'], ['bajet', 'Bajet'], ['contoh', 'Contoh website'], ['nota', 'Nota']].forEach(function (k) {
-      var v = nilai(k[0]); if (v) baris.push('*' + k[1] + ':* ' + v);
+    var tel = nilai('telefon').replace(/\D/g, '');
+    if (!/^01\d{8,9}$/.test(tel)) { var gt = f.querySelector('[data-wajib=telefon]'); gt.classList.add('bad'); gt.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    var semua = function (n) { return Array.prototype.filter.call(f.querySelectorAll('input[name=' + n + ']'), function (i) { return i.checked; }).map(function (i) { return i.value; }); };
+    var extra = { pengguna: nilai('pengguna'), masalah: nilai('masalah'), bahagian: semua('bahagian') };
+    var btn = f.querySelector('button[type=submit]'), pv = document.getElementById('bx-pratonton');
+    btn.disabled = true; btn.textContent = 'Sedang hantar…'; pv.classList.remove('on'); pv.textContent = '';
+    fetch(SB_URL + '/rest/v1/rpc/submit_inquiry', {
+      method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_name: nilai('nama'), p_phone: tel, p_biz: nilai('bisnes'), p_type: nilai('jenis'), p_want: 'Sistem dashboard',
+        p_pakej: pilihPakej, p_extra: extra, p_hp: (f.elements.hp && f.elements.hp.value) || '' })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw (j && j.message) || 'gagal'; });
+    }).then(function () {
+      f.hidden = true;
+      var ok = document.createElement('div'); ok.className = 'bx-ok'; ok.setAttribute('role', 'status');
+      ok.innerHTML = '<h3>Terima kasih! ✨</h3><p>Borang awak dah sampai. Kami akan WhatsApp awak secepat mungkin.</p>';
+      bx.appendChild(ok);
+    }).catch(function (m) {
+      var M = { rate: 'Terlalu banyak borang dihantar. Cuba lagi kemudian, atau WhatsApp kami.', telefon: 'Semak nombor telefon ya.', nama: 'Semak nama ya.', bisnes: 'Semak nama bisnes ya.' };
+      pv.textContent = M[m] || 'Tak dapat hantar. Semak internet dan cuba lagi, atau WhatsApp kami.'; pv.classList.add('on');
+      btn.disabled = false; btn.textContent = 'Hantar borang';
     });
-    if (document.documentElement.classList.contains('tutup')) {
-      var pv = document.getElementById('bx-pratonton');
-      pv.textContent = 'Tempahan ditutup sementara. Ini mesej yang akan dihantar ke WhatsApp:\n\n' + baris.join('\n');
-      pv.classList.add('on'); pv.scrollIntoView({ block: 'nearest' });
-      return;
-    }
-    var url = 'https://wa.me/60139307238?text=' + encodeURIComponent(baris.join('\n'));
-    var w = window.open(url, '_blank');
-    if (w) w.opener = null; else location.href = url;
-    tutup();
   });
 })();
 </script>
