@@ -1,0 +1,32 @@
+:root{--ink:#3B2A30;--cherry:#B83A5A;--pink:#E0637A;--soft:#FDE7EC;--cream:#FFF7EA;--line:#EBCFD6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0;color:var(--cherry)}
+h2{font-size:21px;margin:0 0 8px;color:var(--cherry)}
+.muted{color:#6d5960;font-size:14px}
+form,#done{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 10px 24px rgba(184,58,90,.08)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label.inline{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
+label.inline input{width:auto}
+input,textarea,select{font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#FFFCFA;color:var(--ink);width:100%;min-width:0}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0;display:grid;gap:10px}
+legend{font-weight:800;padding:0 6px;color:var(--cherry)}
+button{font:inherit;font-weight:800;padding:13px 16px;border:0;background:var(--cherry);color:#fff;cursor:pointer;border-radius:999px}
+button.ghost{background:var(--soft);color:var(--cherry)}
+button:disabled{opacity:.55;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#msg{margin:0;font-weight:700;min-height:1.4em}
+#msg.bad{color:#9b1c31}
+[hidden]{display:none!important}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.head img{width:72px;height:72px;border-radius:18px;background:#fff;border:1px solid var(--line);object-fit:contain;flex:none}
+.head h1{line-height:1.1}
+.head .muted{margin:4px 0 0}
+fieldset label.inline{align-items:flex-start}
+fieldset label.inline input{margin-top:4px;flex:none}
+[aria-invalid=true]{border-color:#9b1c31;background:#fff5f6}
+.help{text-align:center;font-size:14px;color:#6d5960;margin-top:18px}
+.help a{color:var(--cherry);font-weight:700}

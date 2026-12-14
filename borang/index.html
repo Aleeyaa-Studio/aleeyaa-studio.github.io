@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Borang Tempahan · Aleeyaa Studio</title>
+<link rel="icon" href="../demo/sistem-pengurusan/owner/icon-192.png" type="image/png">
+<link rel="stylesheet" href="borang.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <img src="../demo/sistem-pengurusan/owner/logo.png" alt="Aleeyaa Studio" width="72" height="72">
+    <div><h1>Borang Tempahan</h1><p class="muted">Sistem dashboard untuk bisnes awak</p></div>
+  </header>
+
+  <form id="f" novalidate>
+    <label>1. Nama<input name="name" maxlength="60" autocomplete="name" required></label>
+    <label>No telefon (WhatsApp)<input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="012-345 6789" autocomplete="tel" required></label>
+    <label>2. Nama bisnes<input name="biz" maxlength="80" autocomplete="organization" required></label>
+    <label>3. Bisnes apa?<input name="type" maxlength="60" placeholder="Contoh: kek, tudung, servis" required></label>
+    <label>4. Berapa orang guna sistem ni?<input name="users" maxlength="60" placeholder="Contoh: saya seorang, atau ada 3 staff" required></label>
+    <label>5. Apa masalah paling besar dalam urus bisnes sekarang?<textarea name="needs" rows="4" maxlength="500" placeholder="Contoh: order bercampur, tak tahu untung, lupa tarikh hantar" required></textarea></label>
+
+    <fieldset>
+      <legend>6. Sistem ini boleh ada bahagian berikut. Tanda yang awak perlukan:</legend>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Dashboard: ringkasan jualan, belanja dan untung"> Dashboard: ringkasan jualan, belanja dan untung</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Order dan status order"> Order dan status order</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Kalendar order (tarikh siap atau hantar)"> Kalendar order (tarikh siap atau hantar)</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Rekod belanja"> Rekod belanja</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Kira kos dan harga produk"> Kira kos dan harga produk</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Senarai produk"> Senarai produk</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Rekod pelanggan"> Rekod pelanggan</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Laporan bulanan"> Laporan bulanan</label>
+        <label class="inline"><input type="checkbox" name="bahagian" value="Backup data"> Backup data</label>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Jangan isi ruang ini<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" id="send">Hantar borang</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section id="done" hidden>
+    <h2>Terima kasih ✨</h2>
+    <p>Borang awak dah sampai. Kami akan WhatsApp awak secepat mungkin.</p>
+    <p class="muted" id="doneSum"></p>
+  </section>
+
+  <p class="help">Perlukan bantuan? <a href="https://wa.me/60139307238?text=Hai%20Aleeyaa%20Studio%21%20Saya%20nak%20tanya%20pasal%20borang%20tempahan." target="_blank" rel="noopener">WhatsApp kami</a></p>
+</main>
+<script src="borang.js"></script>
+</body>
+</html>
