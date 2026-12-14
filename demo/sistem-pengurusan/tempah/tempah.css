@@ -14,13 +14,9 @@ input,textarea,select{font:inherit;font-weight:400;padding:11px 12px;border:1px 
 input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0;display:grid;gap:10px}
 legend{font-weight:800;padding:0 6px;color:var(--cherry)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 72px 40px;gap:8px;align-items:center}
 button{font:inherit;font-weight:800;padding:13px 16px;border:0;background:var(--cherry);color:#fff;cursor:pointer;border-radius:999px}
 button.ghost{background:var(--soft);color:var(--cherry)}
 button:disabled{opacity:.55;cursor:default}
-.rm{padding:8px 0;background:var(--soft);color:var(--cherry);border-radius:10px}
-.total{font-size:18px;margin:2px 0;background:var(--soft);border-radius:12px;padding:10px 12px}
-.total b{color:var(--cherry)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #msg{margin:0;font-weight:700;min-height:1.4em}
 #msg.bad{color:#9b1c31}

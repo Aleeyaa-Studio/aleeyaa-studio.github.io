@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-duH11S1Pp7jL6RpM1j3PcbbVQxKmXd2cZ82onjn+3B8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-CzjctumFxI6hJkEzWOVnAVkEGMLvr4rLomtZWC7oZ3U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -626,7 +626,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       </div>
       <div class="card" id="bkCard">
         <div class="today-head"><h3>Borang tempahan</h3></div>
-        <p class="muted" style="margin:0 0 10px;font-size:14px">Hantar pautan ini kepada client. Order yang diisi terus masuk ke Order aktif.</p>
+        <p class="muted" style="margin:0 0 10px;font-size:14px">Hantar pautan ini kepada bakal client. Borang yang diisi terus masuk ke Order aktif.</p>
         <input class="in" id="bkLink" readonly aria-label="Pautan borang tempahan" style="margin-bottom:10px">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="bkCopy">Salin pautan</button><button type="button" class="btn ghost sm" id="bkNew">Buat pautan baru</button></div>
         <p class="msg" id="bkMsgL" role="status"></p>
@@ -1347,7 +1347,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     return `<div class="ocard" data-st="${esc(o.status)}"><div class="otop"><b>${esc(o.customer_name)}</b><span class="tag">${esc(o.status)}</span></div>`
       + `<div class="osub">${fmtD(o.due_on)} · <b class="num">${rm(Number(o.total))}</b></div>`
       + (o.phone || o.email ? `<div class="osub" style="overflow-wrap:anywhere">${[o.phone ? esc(o.phone) : '', o.email ? `<a style="color:inherit" href="mailto:${esc(encodeURIComponent(o.email).replace('%40', '@'))}">${esc(o.email)}</a>` : ''].filter(Boolean).join(' · ')}</div>` : '')
-      + (o.address ? `<div class="osub" style="overflow-wrap:anywhere">📍 ${esc(o.address)}</div>` : '')
+      + (o.details ? `<div class="osub" style="overflow-wrap:anywhere;white-space:pre-line">${esc(o.details)}</div>` : '')
       + `<div class="oitems">${items}</div>${o.note ? `<div class="osub">${esc(o.note)}</div>` : ''}`
       + `<div class="oact"><select class="in ostat" data-id="${esc(o.id)}" aria-label="Status order">${opts(STATUS, o.status)}</select>`
       + `<button class="paybtn${o.paid ? ' on' : ''}" data-id="${esc(o.id)}">${o.paid ? 'Dah bayar' : 'Belum bayar'}</button>`

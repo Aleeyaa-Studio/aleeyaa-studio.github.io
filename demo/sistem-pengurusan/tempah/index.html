@@ -15,35 +15,22 @@
   <p class="muted" id="status">Memuat…</p>
 
   <form id="f" novalidate hidden>
-    <label>Nama penerima<input name="name" maxlength="60" autocomplete="name" required></label>
+    <label>1. Nama<input name="name" maxlength="60" autocomplete="name" required></label>
     <label>No telefon (WhatsApp)<input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="012-345 6789" autocomplete="tel" required></label>
-    <label>Alamat penghantaran<textarea name="addr" rows="3" maxlength="200" autocomplete="street-address" required></textarea></label>
-    <label>Tarikh nak terima<input name="due" type="date" required></label>
-
-    <fieldset>
-      <legend>Cara terima</legend>
-      <label class="inline"><input type="radio" name="method" value="COD" checked> COD (bayar bila terima)</label>
-      <label class="inline"><input type="radio" name="method" value="Ambil sendiri"> Ambil sendiri</label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Produk</legend>
-      <div id="items"></div>
-      <button type="button" class="ghost" id="add">+ Tambah produk</button>
-    </fieldset>
-
-    <p class="total">Jumlah anggaran: <b id="total">RM0.00</b></p>
-    <label>Nota (pilihan)<textarea name="note" rows="2" maxlength="160"></textarea></label>
+    <label>2. Nama bisnes<input name="biz" maxlength="60" autocomplete="organization" required></label>
+    <label>3. Bisnes apa?<input name="type" maxlength="60" placeholder="Contoh: kek, tudung, servis" required></label>
+    <label>4. Berapa orang guna sistem ni?<input name="users" maxlength="60" placeholder="Contoh: saya seorang, atau ada 3 staff" required></label>
+    <label>5. Apa keperluan penting nak ada dalam dashboard?<textarea name="needs" rows="5" maxlength="500" placeholder="Contoh: rekod order, stok, untung rugi" required></textarea></label>
 
     <div class="hp" aria-hidden="true"><label>Jangan isi ruang ini<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 
-    <button type="submit" id="send">Hantar order</button>
+    <button type="submit" id="send">Hantar</button>
     <p id="msg" role="status" aria-live="polite"></p>
   </form>
 
   <section id="done" hidden>
-    <h2>Order diterima ✅</h2>
-    <p>Terima kasih. Kami akan hubungi anda di WhatsApp untuk sahkan.</p>
+    <h2>Terima kasih ✅</h2>
+    <p>Maklumat anda dah diterima. Kami akan hubungi anda di WhatsApp.</p>
     <p class="muted" id="doneSum"></p>
   </section>
 </main>
