@@ -763,7 +763,6 @@
     <div class="f" data-wajib="bisnes"><label for="bx-bisnes">Nama bisnes / jenama</label><input type="text" id="bx-bisnes" name="bisnes" autocomplete="organization" maxlength="80"><p class="err">Tulis nama bisnes dulu ya.</p></div>
     <fieldset class="f" data-wajib="jenis"><legend>Jenis bisnes</legend><div class="chips"><label class="chip"><input type="radio" name="jenis" value="Makanan"><span>Makanan</span></label><label class="chip"><input type="radio" name="jenis" value="Pakaian"><span>Pakaian</span></label><label class="chip"><input type="radio" name="jenis" value="Kecantikan"><span>Kecantikan</span></label><label class="chip"><input type="radio" name="jenis" value="Servis"><span>Servis</span></label><label class="chip"><input type="radio" name="jenis" value="Sekolah / madrasah"><span>Sekolah / madrasah</span></label><label class="chip"><input type="radio" name="jenis" value="Lain-lain"><span>Lain-lain</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
     <fieldset class="f" data-wajib="buat"><legend>Nak buat apa?</legend><div class="chips"><label class="chip"><input type="radio" name="buat" value="Website katalog + order WhatsApp"><span>Website katalog + order WhatsApp</span></label><label class="chip"><input type="radio" name="buat" value="Sistem pengurusan"><span>Sistem pengurusan</span></label><label class="chip"><input type="radio" name="buat" value="Landing page"><span>Landing page</span></label><label class="chip"><input type="radio" name="buat" value="Belum pasti"><span>Belum pasti</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
-    <fieldset class="f" data-wajib="pakej"><legend>Pakej</legend><div class="chips"><label class="chip"><input type="radio" name="pakej" value="Basic RM150"><span>Basic RM150</span></label><label class="chip"><input type="radio" name="pakej" value="Full RM300"><span>Full RM300</span></label><label class="chip"><input type="radio" name="pakej" value="Website"><span>Website</span></label><label class="chip"><input type="radio" name="pakej" value="Belum pasti"><span>Belum pasti</span></label></div><p class="err">Pilih satu ya.</p></fieldset>
     <details class="bx-more">
       <summary>Tambah maklumat lain <small>(pilihan)</small></summary>
       <div class="bx-more-in">
@@ -806,8 +805,9 @@
   var bx = document.getElementById('borang');
   if (!bx || typeof bx.showModal !== 'function') return; /* browser lama: link WhatsApp biasa */
   var f = bx.querySelector('form'), root = document.documentElement;
+  var pilihPakej = '';
   function buka(pakej) {
-    if (pakej) { var r = f.querySelector('input[name=pakej][value="' + pakej + '"]'); if (r) r.checked = true; }
+    pilihPakej = pakej || '';
     bx.showModal(); root.classList.add('bx-lock');
   }
   function tutup() { bx.close(); }
@@ -847,9 +847,9 @@
       'Hai Aleeyaa Studio! ✨ Saya nak buat website.', '',
       '*Nama:* ' + nilai('nama'),
       '*Bisnes:* ' + nilai('bisnes') + ' (' + nilai('jenis') + ')',
-      '*Nak buat:* ' + nilai('buat'),
-      '*Pakej:* ' + nilai('pakej')
+      '*Nak buat:* ' + nilai('buat')
     ];
+    if (pilihPakej) baris.push('*Pakej:* ' + pilihPakej);
     [['ada', 'Dah ada'], ['bila', 'Bila nak siap'], ['bajet', 'Bajet'], ['contoh', 'Contoh website'], ['nota', 'Nota']].forEach(function (k) {
       var v = nilai(k[0]); if (v) baris.push('*' + k[1] + ':* ' + v);
     });
