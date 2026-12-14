@@ -82,7 +82,7 @@ begin
   values (trim(p_name), v_tel, current_date,
           jsonb_build_array(jsonb_build_object('product', left(v_biz || ' · ' || v_type, 120), 'packs', 1, 'price', 0)),
           0,
-          'Bisnes: ' || v_biz || E'\nJenis: ' || v_type || E'\nPengguna: ' || v_users || E'\nBahagian: ' || coalesce(v_parts, '-') || E'\nKeperluan: ' || v_needs,
+          'Bisnes: ' || v_biz || E'\nJenis: ' || v_type || E'\nPengguna: ' || v_users || E'\nBahagian: ' || coalesce(v_parts, '-') || E'\nMasalah: ' || v_needs,
           v_owner);
   return jsonb_build_object('ok', true);
 end $$;

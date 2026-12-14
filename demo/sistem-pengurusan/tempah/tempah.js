@@ -13,7 +13,7 @@ var MSG = {
   bisnes: 'Isi nama bisnes.',
   jenis: 'Isi jenis bisnes. Contoh: kek, tudung, servis.',
   pengguna: 'Isi berapa orang akan guna sistem.',
-  keperluan: 'Ceritakan keperluan dashboard (sekurang-kurangnya 5 huruf).',
+  keperluan: 'Ceritakan sedikit masalah dalam urus bisnes (sekurang-kurangnya 5 huruf).',
   bahagian: 'Pilihan bahagian tak sah. Muat semula halaman dan cuba lagi.',
   rate: 'Terlalu banyak borang dalam masa singkat. Cuba lagi sejam nanti.',
   owner: 'Sistem belum sedia. Cuba lagi nanti.'
