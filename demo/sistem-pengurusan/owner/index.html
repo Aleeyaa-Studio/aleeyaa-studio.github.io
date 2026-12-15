@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-bEFEn8Oh3bOtBL/3XRFE01kG1Ac9doY8V1CvKW8hyQQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-2OGnOr3vFJNryi0vWNZcouzlM6ZjIsgK624igeCLjxE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -1626,7 +1626,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     $('bgList').innerHTML = G.map(g => {
       const d = new Date(g.created_at);
       let wa = waLink(g.phone);
-      if (wa) wa += '?text=' + encodeURIComponent(`Hai ${g.name || ''}! Saya dari Aleeyaa Studio 😊 Terima kasih sebab isi borang tempahan sistem dashboard${g.biz ? ' untuk ' + g.biz : ''}. Saya nak tanya sikit lagi pasal keperluan awak, boleh?`);
+      if (wa) wa += '?text=' + encodeURIComponent(`Assalamualaikum & Hi! ✨\n\nSaya dari Aleeyaa Studio. Terima kasih kerana melengkapkan borang tempahan kami.\n\nSaya dah semak details dan keperluan sistem dashboard untuk ${g.biz || 'bisnes awak'}. Boleh kita discuss lebih lanjut mengenai sistem tersebut sebelum kita ke step seterusnya? 😊`);
       return `<div class="ocard"><div class="otop"><b>${esc(g.name)}</b><span class="tag">Baru</span></div>`
         + `<div class="osub">${esc(g.phone)} · ${d.getDate()} ${BULAN[d.getMonth()]} ${pad(d.getHours())}:${pad(d.getMinutes())}</div>`
         + `<div class="oitems">${esc(g.biz || '')}${g.want ? ' · ' + esc(g.want) : ''}</div>`
