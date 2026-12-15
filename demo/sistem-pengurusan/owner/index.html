@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-2OGnOr3vFJNryi0vWNZcouzlM6ZjIsgK624igeCLjxE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-b8qQcSF6U83iLTPE12AEO612WyMK6sTA8DamtgfG+UM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -423,6 +423,43 @@ td.acts>*{display:block;width:100%;margin:3px 0;text-align:center}
 .res b{font-size:18px;font-weight:800}
 .res div.hi{background:var(--soft);border-color:var(--accent-2)}
 .hint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.oact2{margin-top:6px}
+html[data-theme] .card.qsum{background:var(--ink);color:var(--paper);border-color:transparent;align-self:start;box-shadow:var(--shadow)}
+html[data-theme] .card.qsum h3{color:var(--paper);margin:0 0 12px}
+.qlines{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:12px;font-size:14px}
+.qline,.qrow,.qtot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qrow{font-size:14px;margin-top:6px;opacity:.9}
+.qtot span{font-size:14px;opacity:.9}.qtot b{font-size:30px;font-weight:800}
+.qsum .btn{background:var(--paper);color:var(--ink);margin-top:16px}
+.qsum .msg.bad{color:#FFB4B4}
+.mdl{position:fixed;inset:0;z-index:80;background:rgba(20,10,14,.55);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.mdl[hidden]{display:none}
+.mbox{background:var(--paper);color:var(--ink);border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
+.mbox h3{margin:0 0 4px}
+.mbox .res{margin:12px 0}
+.mbox .oact{margin-top:14px}
+.mbox .oact .btn{margin:0}
+.doc{background:#fff;color:#1d1417;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;line-height:1.45}
+.doc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px;border-bottom:3px solid var(--accent)}
+.doc-h .bz{display:flex;gap:10px;align-items:center}
+.doc-h img{width:44px;height:44px;border-radius:10px;object-fit:contain}
+.doc-h b{display:block;font-size:15px}
+.doc-h small{color:#6d5960}
+.doc-t{text-align:right}.doc-t h4{margin:0;font-size:22px;letter-spacing:.08em}.doc-t small{display:block;color:#6d5960}
+.doc-b{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:#f6f1f2}
+.doc-b div:last-child{text-align:right}
+.doc-b small{display:block;color:#6d5960;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.doc table{width:100%;border-collapse:collapse}
+.doc th{background:#2b1b20;color:#fff;text-align:left;padding:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.doc td{padding:9px 8px;border-bottom:1px solid #eee}
+.doc th:first-child,.doc td:first-child{padding-left:16px}.doc th:last-child,.doc td:last-child{padding-right:16px}
+.doc th.r,.doc td.r{text-align:right}
+.doc-s{margin:12px 16px 4px auto;max-width:260px;display:grid;gap:4px}
+.doc-s div{display:flex;justify-content:space-between;gap:12px}
+.doc-s .big{font-size:16px;font-weight:800;border-top:1px solid #ddd;padding-top:6px;margin-top:2px}
+.doc-f{padding:10px 16px 16px;color:#6d5960;font-size:12px}
+.doc-f b{color:#23855A}
+@media print{body>*:not(#mdl){display:none!important}#mdl{position:static;display:block;background:none;padding:0;overflow:visible}.mbox{box-shadow:none;max-height:none;overflow:visible;padding:0;max-width:none;background:none}.noprint{display:none!important}.doc{border:0}}
 html[data-theme=malam] .notice,html[data-theme=malam] .scard.low{background:var(--soft);color:var(--ink)}
 @media (max-width:600px){
   .irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
@@ -596,7 +633,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     <div class="grp">Kewangan</div>
     <button class="nav" data-tab="jualan"><svg class="i"><use href="#ic-sale"/></svg>Jualan</button>
     <button class="nav" data-tab="belanja"><svg class="i"><use href="#ic-exp"/></svg>Belanja</button>
-    <button class="nav" data-tab="kos"><svg class="i"><use href="#ic-calc"/></svg>Kira Kos</button>
+    <button class="nav" data-tab="kos"><svg class="i"><use href="#ic-calc"/></svg>Kalkulator</button>
     <div class="grp">Kedai</div>
     <button class="nav" data-tab="menu"><svg class="i"><use href="#ic-menu"/></svg>Produk</button>
     <button class="nav" data-tab="stok" hidden><svg class="i"><use href="#ic-box"/></svg>Stok</button>
@@ -713,7 +750,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     <section data-panel="order" hidden>
       <div class="grid2">
         <form class="card" id="ordForm" novalidate>
-          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-order"/></svg></span><h3>Order baru</h3></div>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-order"/></svg></span><h3 id="oTitle">Order baru</h3></div>
           <div><div><label class="f" for="oName">Nama pelanggan</label><input class="in" id="oName" list="custList" maxlength="60" autocomplete="off" required></div></div>
           <div class="row2">
             <div><label class="f" for="oPhone">No. telefon (Pilihan)</label><input class="in" id="oPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx"></div>
@@ -731,6 +768,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
           <label class="chk"><input type="checkbox" id="oPaid"> Dah bayar</label>
           <label class="f" for="oNote">Nota (pilihan)</label><input class="in" id="oNote" maxlength="160" placeholder="cth. emel, warna ikut logo">
           <button class="btn full">Simpan order</button>
+          <button type="button" class="btn ghost full" id="oCancel" hidden>Batal ubah</button>
           <p class="msg" id="ordMsg" role="status"></p>
         </form>
         <div class="card"><h3>Order bulan ini</h3>
@@ -761,28 +799,30 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       </div>
     </section>
 
-    <!-- Kira Kos -->
+    <!-- Kalkulator jualan -->
     <section data-panel="kos" hidden>
       <div class="grid2">
-        <form class="card" id="kosForm" novalidate>
-          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-calc"/></svg></span><h3>Kira kos seunit</h3></div>
-          <label class="f" for="cProd">Produk</label><select class="in" id="cProd"></select>
-          <label class="f" for="cBatch">Anggaran berapa unit akan terjual?</label><input class="in num" id="cBatch" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="cth. 20">
-          <span class="f">Kos untuk buat produk ni</span>
-          <div class="items" id="cItems"></div>
-          <button type="button" class="btn ghost sm" id="cAdd">+ Tambah kos</button>
-          <button class="btn full">Simpan kos ke Produk</button>
-          <p class="msg" id="kosMsg" role="status"></p>
-        </form>
-        <div class="card"><h3>Keputusan</h3>
-          <div class="res">
-            <div><span>Jumlah kos</span><b class="num" id="cTotal">RM0.00</b></div>
-            <div><span>Kos seunit</span><b class="num" id="cPer">RM0.00</b></div>
-            <div><span>Harga jual seunit</span><b class="num" id="cSell">RM0.00</b></div>
-            <div class="hi"><span>Untung seunit</span><b class="num" id="cGain">RM0.00</b></div>
-            <div><span>Margin untung</span><b class="num" id="cMargin">0%</b></div>
+        <form class="card" id="qForm" novalidate>
+          <div class="form-head"><span class="ico"><svg class="i"><use href="#ic-calc"/></svg></span><h3>Kalkulator jualan</h3></div>
+          <p class="muted" style="margin:0;font-size:14px">Kira sebut harga untuk pelanggan dalam beberapa saat.</p>
+          <label class="f" for="qProd">Produk</label><select class="in" id="qProd"></select>
+          <div class="row2">
+            <div><label class="f" for="qQty">Bilangan unit</label><input class="in num" id="qQty" type="number" min="1" max="1000" step="1" inputmode="numeric" value="1"></div>
+            <div><label class="f" for="qPrice">Harga seunit (RM)</label><input class="in num" id="qPrice" type="number" min="0" max="10000" step="0.01" inputmode="decimal"></div>
           </div>
-          <p class="hint">Harga jual diambil dari tab Produk. Tukar harga di sana.</p>
+          <span class="f">Tambahan (pilihan)</span>
+          <div class="items" id="qAdds"></div>
+          <button type="button" class="btn ghost sm" id="qAdd">+ Tambah tambahan</button>
+          <label class="f" for="qDep">Deposit (%)</label><input class="in num" id="qDep" type="number" min="0" max="100" step="1" inputmode="numeric" value="50">
+        </form>
+        <div class="card qsum">
+          <h3>Ringkasan sebut harga</h3>
+          <div class="qlines" id="qLines"></div>
+          <div class="qtot"><span>Jumlah</span><b class="num" id="qTotal">RM0.00</b></div>
+          <div class="qrow"><span id="qDepL">Deposit (50%)</span><b class="num" id="qDepA">RM0.00</b></div>
+          <div class="qrow"><span>Baki</span><b class="num" id="qBal">RM0.00</b></div>
+          <button type="button" class="btn full" id="qMake">Cipta order dari sebut harga</button>
+          <p class="msg" id="qMsg" role="status"></p>
         </div>
       </div>
     </section>
@@ -893,6 +933,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   </main>
 </div>
 
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" hidden><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -941,7 +982,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     tema: ['Tema', 'Tukar warna sistem.'],
     order: ['Order', 'Rekod dan jejak order pelanggan.'],
     kalendar: ['Kalendar', 'Order ikut tarikh siap.'],
-    kos: ['Kira Kos', 'Kira kos dan untung seunit.'],
+    kos: ['Kalkulator', 'Kira sebut harga, deposit dan baki.'],
     menu: ['Produk', 'Senarai produk digital dan harga.'],
     stok: ['Stok', 'Baki unit dalam stok.'],
     pelanggan: ['Pelanggan', 'Senarai pelanggan dan jumlah belian.'],
@@ -1272,7 +1313,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   });
 
   // ---------- tab baru: Order, Kalendar, Kira Kos, Menu, Stok, Pelanggan ----------
-  let P = [], C = [], O = [], M = [], editProd = null, editCust = null, calSel = '', kosFor = null;
+  let P = [], C = [], O = [], M = [], editProd = null, editCust = null, editOrd = null, calSel = '';
   const DEF_PROD = ['Template Canva'];
   // Jenis belanja: nilai dalam pangkalan data kekal, label ikut kedai digital
   const CATL = { 'Bahan mentah': 'Software & langganan', 'Pembungkusan': 'Aset (font, mockup)', 'Minyak & gas': 'Iklan & promosi', 'Pengangkutan': 'Internet & peralatan', 'Lain-lain': 'Lain-lain' };
@@ -1281,6 +1322,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   const priceOf = n => { const p = P.find(x => x.name === n); return p ? Number(p.price) : null; };
   const opts = (list, sel) => list.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
   const r2 = n => Math.round(n * 100) / 100;
+  const BIZ = { name: 'Aleeyaa Studio', wa: '013-930 7238' }, DEP_PCT = 50;
+  const effPaid = o => o.paid ? Number(o.total) : Math.min(Number(o.paid_amount) || 0, Number(o.total));
+  const hasPA = o => DEMO || 'paid_amount' in o;
   const waLink = ph => { let d = String(ph || '').replace(/\D/g, ''); if (d.length < 8) return ''; if (d[0] === '0') d = '6' + d; return 'https://wa.me/' + d; };
   const setupBad = msg => { msg.className = 'msg bad'; msg.textContent = 'Jalankan SQL bahagian 2 dalam Supabase dulu.'; };
   const saveErr = (msg, err, what) => { if (err && err.expired) return; msg.className = 'msg bad'; msg.textContent = err && err.code === '23505' ? 'Nama ni dah ada dalam senarai.' : errText(err, what); };
@@ -1298,6 +1342,11 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     $('oTotal').textContent = rm(t); return t;
   }
   function resetOrder() { $('oItems').innerHTML = ''; $('oItems').append(itemRow()); ordTotal(); }
+  function resetOrderForm() {
+    if (editOrd) $('oDue').value = ''; editOrd = null; $('oName').value = ''; $('oPhone').value = ''; $('oEmail').value = ''; $('oNote').value = ''; $('oPaid').checked = false;
+    $('oTitle').textContent = 'Order baru'; $('oCancel').hidden = true; $('ordMsg').textContent = ''; resetOrder();
+  }
+  $('oCancel').addEventListener('click', resetOrderForm);
   function refreshItemSelects() {
     const names = prodNames();
     $('oItems').querySelectorAll('.iprod').forEach(s => {
@@ -1342,25 +1391,35 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         cust = r.data; C.push(cust);
       }
       const row = { customer_id: cust.id, customer_name: name, phone: phone || cust.phone || null, due_on: $('oDue').value, method: document.querySelector('input[name=oHow]:checked').value, paid: $('oPaid').checked, items, total: r2(items.reduce((a, i) => a + i.packs * i.price, 0)), note: $('oNote').value.trim() || null };
-      if (email) row.email = email;
-      const { error } = await run(() => sb.from('orders').insert(row));
+      if (email) row.email = email; else if (editOrd) row.email = null;
+      const eo = editOrd && O.find(x => x.id === editOrd);
+      if (eo && hasPA(eo)) {
+        let pa = row.paid ? row.total : (eo.paid ? 0 : Math.min(Number(eo.paid_amount) || 0, row.total));
+        if (!row.paid && row.total > 0 && pa >= row.total) row.paid = true;
+        row.paid_amount = row.paid ? row.total : pa;
+      }
+      const { error } = await run(() => editOrd ? sb.from('orders').update(row).eq('id', editOrd) : sb.from('orders').insert(row));
       if (error) return saveErr(msg, error, 'simpan order');
-      msg.textContent = ''; $('oName').value = ''; $('oPhone').value = ''; $('oEmail').value = ''; $('oNote').value = ''; $('oPaid').checked = false; resetOrder();
-      toast('Order disimpan 📦'); load();
+      const was = editOrd; resetOrderForm();
+      toast(was ? 'Order dikemas kini ✅' : 'Order disimpan 📦'); load();
     } finally { if (btn) btn.disabled = false; }
   });
 
   function ordCard(o) {
     const items = (Array.isArray(o.items) ? o.items : []).map(i => `${esc(i.product)} ×${Number(i.packs) || 0}`).join(', ');
-    const wa = waLink(o.phone);
+    const wa = waLink(o.phone), tot = Number(o.total), pd = effPaid(o);
+    const payl = !o.paid && pd > 0 ? `<div class="osub">Dibayar ${rm(pd)} · Baki <b class="num">${rm(r2(tot - pd))}</b></div>` : '';
     return `<div class="ocard" data-st="${esc(o.status)}"><div class="otop"><b>${esc(o.customer_name)}</b><span class="tag">${esc(o.status)}</span></div>`
-      + `<div class="osub">${fmtD(o.due_on)} · <b class="num">${rm(Number(o.total))}</b></div>`
+      + `<div class="osub">${fmtD(o.due_on)} · <b class="num">${rm(tot)}</b></div>` + payl
       + (o.phone || o.email ? `<div class="osub" style="overflow-wrap:anywhere">${[o.phone ? esc(o.phone) : '', o.email ? `<a style="color:inherit" href="mailto:${esc(encodeURIComponent(o.email).replace('%40', '@'))}">${esc(o.email)}</a>` : ''].filter(Boolean).join(' · ')}</div>` : '')
       + (o.details ? `<div class="osub bgdet">${esc(o.details)}</div>` : '')
       + `<div class="oitems">${items}</div>${o.note ? `<div class="osub">${esc(o.note)}</div>` : ''}`
       + `<div class="oact"><select class="in ostat" data-id="${esc(o.id)}" aria-label="Status order">${opts(STATUS, o.status)}</select>`
       + `<button class="paybtn${o.paid ? ' on' : ''}" data-id="${esc(o.id)}">${o.paid ? 'Dah bayar' : 'Belum bayar'}</button>`
-      + `${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="del" data-t="orders" data-id="${esc(o.id)}">Padam</button></div></div>`;
+      + `<button class="del" data-t="orders" data-id="${esc(o.id)}">Padam</button></div>`
+      + `<div class="oact oact2"><button class="mini opay" data-id="${esc(o.id)}">Rekod bayaran</button><button class="mini oedit" data-id="${esc(o.id)}">Ubah</button>`
+      + `${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}`
+      + `<button class="mini odoc" data-k="qt" data-id="${esc(o.id)}">Sebut harga</button><button class="mini odoc" data-k="inv" data-id="${esc(o.id)}">Invois</button></div></div>`;
   }
   function renderOrders(m) {
     const list = O.filter(o => o.due_on.startsWith(m)).sort((a, b) => a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : 0);
@@ -1477,62 +1536,55 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     msg.textContent = ''; $('stQty').value = ''; $('stNote').value = ''; toast('Stok dikemas kini 📦'); load();
   });
 
-  // --- kira kos ---
-  function costRow(name, cost) {
+  // --- kalkulator jualan ---
+  function qRow(name, price) {
     const d = document.createElement('div'); d.className = 'irow cost';
-    d.innerHTML = `<input class="in iname" maxlength="40" placeholder="cth. lesen font" value="${esc(name || '')}" aria-label="Kos"><input class="in num icost" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="RM" value="${esc(cost ?? '')}" aria-label="Kos (RM)"><button type="button" class="ix" aria-label="Buang bahan">×</button>`;
+    d.innerHTML = `<input class="in qn" maxlength="40" placeholder="cth. Tab menu" value="${esc(name || '')}" aria-label="Nama tambahan"><input class="in num qp" type="number" min="0" max="10000" step="0.01" inputmode="decimal" placeholder="RM" value="${esc(price ?? '')}" aria-label="Harga tambahan (RM)"><button type="button" class="ix" aria-label="Buang tambahan">×</button>`;
     return d;
   }
-  function loadKos() {
-    const p = P.find(x => x.id === $('cProd').value); kosFor = p ? p.id : null;
-    $('cItems').innerHTML = '';
-    const items = p && Array.isArray(p.cost_items) && p.cost_items.length ? p.cost_items : [{}, {}, {}];
-    items.forEach(i => $('cItems').append(costRow(i.name, i.cost)));
-    $('cBatch').value = (p && p.batch_packs) || ''; $('kosMsg').textContent = '';
-    calcKos();
-  }
-  function calcKos() {
-    const p = P.find(x => x.id === $('cProd').value);
-    let t = 0; $('cItems').querySelectorAll('.icost').forEach(i => { t += parseFloat(i.value) || 0; });
-    const b = parseInt($('cBatch').value, 10) || 0, per = b ? t / b : 0, sell = p ? Number(p.price) : 0, gain = sell - per;
-    $('cTotal').textContent = rm(t); $('cPer').textContent = rm(per); $('cSell').textContent = rm(sell);
-    $('cGain').textContent = rm(gain); $('cGain').className = 'num ' + (gain >= 0 ? 'pos' : 'neg');
-    $('cMargin').textContent = sell ? Math.round(gain / sell * 100) + '%' : '–';
-    return { t, b, per };
+  function qCalc() {
+    const qty = Math.max(0, parseInt($('qQty').value, 10) || 0), price = parseFloat($('qPrice').value) || 0;
+    const lines = [{ n: $('qProd').value || 'Produk', q: qty, p: price }];
+    $('qAdds').querySelectorAll('.irow').forEach(r => {
+      const n = r.querySelector('.qn').value.trim(), p = parseFloat(r.querySelector('.qp').value);
+      if (n && p >= 0) lines.push({ n, q: 1, p });
+    });
+    const total = r2(lines.reduce((a, l) => a + l.q * l.p, 0));
+    const pct = Math.min(100, Math.max(0, parseFloat($('qDep').value) || 0)), dep = r2(total * pct / 100);
+    $('qLines').innerHTML = lines.map(l => `<div class="qline"><span>${esc(l.n)}${l.q > 1 ? ' ×' + l.q : ''}</span><b class="num">${rm(r2(l.q * l.p))}</b></div>`).join('');
+    $('qTotal').textContent = rm(total); $('qDepL').textContent = `Deposit (${pct}%)`;
+    $('qDepA').textContent = rm(dep); $('qBal').textContent = rm(r2(total - dep));
+    return { lines, total };
   }
   function renderKos() {
-    const cur = $('cProd').value;
-    $('cProd').innerHTML = P.map(p => `<option value="${esc(p.id)}"${p.id === cur ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
-    if ($('cProd').value !== kosFor) loadKos(); else calcKos();
-  }
-  $('cProd').addEventListener('change', loadKos);
-  $('cBatch').addEventListener('input', calcKos);
-  $('cItems').addEventListener('input', calcKos);
-  $('cItems').addEventListener('click', e => { if (e.target.closest('.ix') && $('cItems').children.length > 1) { e.target.closest('.irow').remove(); calcKos(); } });
-  $('cAdd').addEventListener('click', () => { if ($('cItems').children.length < 40) $('cItems').append(costRow()); });
-  $('kosForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = $('kosMsg'); msg.className = 'msg';
-    const bad = t => { msg.className = 'msg bad'; msg.textContent = t; };
-    if (needSetup) return setupBad(msg);
-    if (!$('cProd').value) return bad('Tambah produk dalam tab Produk dulu.');
-    const items = [];
-    for (const r of $('cItems').querySelectorAll('.irow')) {
-      const name = r.querySelector('.iname').value.trim(), raw = r.querySelector('.icost').value;
-      if (!name && raw === '') continue;
-      const cost = parseFloat(raw);
-      if (!name || !(cost >= 0 && cost <= 100000)) return bad('Setiap bahan perlu nama dan kos.');
-      items.push({ name, cost: r2(cost) });
+    const cur = $('qProd').value, names = prodNames();
+    $('qProd').innerHTML = opts(names, names.includes(cur) ? cur : names[0]);
+    if ($('qPrice').value === '' || $('qProd').dataset.p !== $('qProd').value) {
+      const pr = priceOf($('qProd').value); if (pr != null) $('qPrice').value = pr;
+      $('qProd').dataset.p = $('qProd').value;
     }
-    const { b, per } = calcKos();
-    if (!items.length) return bad('Isi sekurang-kurangnya satu bahan.');
-    if (!(b >= 1 && b <= 10000)) return bad('Isi anggaran unit terjual.');
-    if (per > 10000) return bad('Kos seunit terlalu tinggi. Semak nombor.');
-    const btn = e.submitter; if (btn) btn.disabled = true;
-    const { error } = await run(() => sb.from('products').update({ cost_items: items, batch_packs: b, cost_per_pack: r2(per) }).eq('id', $('cProd').value));
-    if (btn) btn.disabled = false;
-    if (error) return saveErr(msg, error, 'simpan');
-    msg.textContent = ''; toast('Kos disimpan ke Produk ✅'); load();
+    qCalc();
+  }
+  $('qAdds').append(qRow());
+  $('qProd').addEventListener('change', () => { const pr = priceOf($('qProd').value); if (pr != null) $('qPrice').value = pr; $('qProd').dataset.p = $('qProd').value; qCalc(); });
+  $('qForm').addEventListener('input', qCalc);
+  $('qForm').addEventListener('submit', e => e.preventDefault());
+  $('qAdd').addEventListener('click', () => { if ($('qAdds').children.length < 10) $('qAdds').append(qRow()); });
+  $('qAdds').addEventListener('click', e => {
+    if (!e.target.closest('.ix')) return;
+    if ($('qAdds').children.length > 1) e.target.closest('.irow').remove(); else $('qAdds').querySelectorAll('input').forEach(i => { i.value = ''; });
+    qCalc();
+  });
+  $('qMake').addEventListener('click', () => {
+    const msg = $('qMsg'); msg.className = 'msg';
+    const { lines, total } = qCalc();
+    if (!(lines[0].q >= 1 && lines[0].q <= 1000)) { msg.className = 'msg bad'; msg.textContent = 'Isi bilangan unit (1 hingga 1000).'; return; }
+    if (!(total > 0)) { msg.className = 'msg bad'; msg.textContent = 'Jumlah masih RM0. Semak harga.'; return; }
+    msg.textContent = '';
+    resetOrderForm(); $('oItems').innerHTML = '';
+    lines.forEach(l => $('oItems').append(itemRow(l.n, l.q, l.p)));
+    ordTotal(); go('order'); $('oName').focus();
+    toast('Isi nama pelanggan dan tarikh siap, kemudian simpan 📦');
   });
 
   // --- pelanggan ---
@@ -1572,7 +1624,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     if (pay) {
       const o = O.find(x => x.id === pay.dataset.id); if (!o) return;
       pay.disabled = true;
-      const { error } = await run(() => sb.from('orders').update({ paid: !o.paid }).eq('id', o.id));
+      const upd = { paid: !o.paid }; if (hasPA(o)) upd.paid_amount = o.paid ? 0 : Number(o.total);
+      const { error } = await run(() => sb.from('orders').update(upd).eq('id', o.id));
       pay.disabled = false;
       if (error) { if (!error.expired) toast(errText(error, 'kemas kini')); return; }
       toast(o.paid ? 'Ditanda belum bayar.' : 'Ditanda dah bayar 💰'); load(); return;
@@ -1590,6 +1643,83 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       $('custTitle').textContent = 'Ubah pelanggan'; $('custCancel').hidden = false; $('cuName').focus(); window.scrollTo(0, 0);
     }
   });
+
+  // --- order: rekod bayaran, ubah, sebut harga, invois ---
+  let modalFocus = null;
+  function openModal(html) { modalFocus = document.activeElement; $('mbox').innerHTML = html; $('mdl').hidden = false; const f = $('mbox').querySelector('input,button'); if (f) f.focus(); }
+  function closeModal() { $('mdl').hidden = true; $('mbox').innerHTML = ''; if (modalFocus && modalFocus.focus) modalFocus.focus(); }
+  const docNo = (k, o) => (k === 'qt' ? 'QT-' : 'INV-') + String(o.id).replace(/-/g, '').slice(0, 6).toUpperCase();
+  const docMeta = (k, o) => {
+    const tot = Number(o.total), pd = effPaid(o), bal = r2(tot - pd), dep = r2(tot * DEP_PCT / 100);
+    const title = k === 'qt' ? 'SEBUT HARGA' : (tot > 0 && bal <= 0 ? 'RESIT' : 'INVOIS');
+    return { tot, pd, bal, dep, title, no: docNo(k, o) };
+  };
+  function docHtml(k, o) {
+    const m = docMeta(k, o), d = new Date();
+    const rows = (Array.isArray(o.items) ? o.items : []).map(i => { const q = Number(i.packs) || 0, p = Number(i.price) || 0; return `<tr><td>${esc(i.product)}</td><td class="r">${q}</td><td class="r">${rm(p)}</td><td class="r">${rm(r2(q * p))}</td></tr>`; }).join('');
+    const sum = k === 'qt'
+      ? `<div><span>Jumlah</span><b>${rm(m.tot)}</b></div><div><span>Deposit (${DEP_PCT}%)</span><b>${rm(m.dep)}</b></div><div class="big"><span>Baki selepas deposit</span><b>${rm(r2(m.tot - m.dep))}</b></div>`
+      : `<div><span>Jumlah</span><b>${rm(m.tot)}</b></div><div><span>Dibayar</span><b>${rm(m.pd)}</b></div><div class="big"><span>Baki</span><b>${rm(Math.max(0, m.bal))}</b></div>`;
+    const foot = k === 'qt' ? `Sebut harga ini sah selama 14 hari. Kerja bermula selepas deposit diterima.` : (m.tot > 0 && m.bal <= 0 ? '<b>Telah dibayar penuh.</b> Terima kasih!' : 'Sila jelaskan baki bagi meneruskan kerja.');
+    return `<div class="doc"><div class="doc-h"><div class="bz"><img src="logo.png" alt=""><div><b>${esc(BIZ.name)}</b><small>WhatsApp ${esc(BIZ.wa)}</small></div></div>`
+      + `<div class="doc-t"><h4>${m.title}</h4><small>No. ${esc(m.no)}</small><small>Tarikh ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}</small></div></div>`
+      + `<div class="doc-b"><div><small>Kepada</small><b>${esc(o.customer_name)}</b>${o.phone ? `<br>${esc(o.phone)}` : ''}${o.email ? `<br>${esc(o.email)}` : ''}</div><div><small>Tarikh siap</small><b>${fmtD(o.due_on)}</b></div></div>`
+      + `<table><thead><tr><th>Perkara</th><th class="r">Unit</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>`
+      + `<div class="doc-s">${sum}</div><div class="doc-f">${foot}</div></div>`;
+  }
+  function docWa(k, o) {
+    const m = docMeta(k, o);
+    const t = k === 'qt'
+      ? `Hai ${o.customer_name}! Ini sebut harga ${m.no} dari ${BIZ.name}.\nJumlah: ${rm(m.tot)}\nDeposit (${DEP_PCT}%): ${rm(m.dep)}\nBaki: ${rm(r2(m.tot - m.dep))}\nTerima kasih! 😊`
+      : `Hai ${o.customer_name}! Ini ${m.title.toLowerCase()} ${m.no} dari ${BIZ.name}.\nJumlah: ${rm(m.tot)}\nDibayar: ${rm(m.pd)}\nBaki: ${rm(Math.max(0, m.bal))}\nTerima kasih! 😊`;
+    return (waLink(o.phone) || 'https://wa.me/') + '?text=' + encodeURIComponent(t);
+  }
+  function openDoc(k, o) {
+    openModal(docHtml(k, o) + `<div class="oact noprint"><button class="btn sm" data-md="print">Cetak / Simpan PDF</button><a class="btn ghost sm" href="${esc(docWa(k, o))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost sm" data-md="close">Tutup</button></div>`);
+  }
+  function openPay(o) {
+    const tot = Number(o.total), pd = effPaid(o), bal = r2(tot - pd);
+    openModal(`<h3>Rekod bayaran</h3><p class="muted" style="margin:0">${esc(o.customer_name)}</p>`
+      + `<div class="res"><div><span>Jumlah</span><b class="num">${rm(tot)}</b></div><div><span>Sudah dibayar</span><b class="num">${rm(pd)}</b></div><div class="hi"><span>Baki</span><b class="num">${rm(Math.max(0, bal))}</b></div></div>`
+      + `<label class="f" for="mAmt">Jumlah bayaran sekarang (RM)</label><input class="in num" id="mAmt" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" value="${bal > 0 ? bal : ''}">`
+      + `<div class="oact"><button class="btn sm" data-md="paysave" data-id="${esc(o.id)}">Simpan bayaran</button><button class="btn ghost sm" data-md="close">Batal</button></div><p class="msg" id="mMsg" role="status"></p>`);
+  }
+  function editOrder(o) {
+    if (o.sales_done) { toast('Order dah masuk Jualan. Tukar status dulu kalau nak ubah.'); return; }
+    editOrd = o.id; go('order');
+    $('oName').value = o.customer_name; $('oPhone').value = o.phone || ''; $('oEmail').value = o.email || ''; $('oDue').value = o.due_on; $('oNote').value = o.note || ''; $('oPaid').checked = !!o.paid;
+    $('oItems').innerHTML = ''; (Array.isArray(o.items) ? o.items : []).forEach(i => $('oItems').append(itemRow(i.product, i.packs, i.price))); ordTotal();
+    $('oTitle').textContent = 'Ubah order'; $('oCancel').hidden = false; $('ordMsg').textContent = ''; $('oName').focus();
+  }
+  document.addEventListener('click', async e => {
+    const pay = e.target.closest('.opay'), ed = e.target.closest('.oedit'), dc = e.target.closest('.odoc');
+    if (pay || ed || dc) {
+      const o = O.find(x => x.id === (pay || ed || dc).dataset.id); if (!o) return;
+      if (pay) openPay(o); else if (ed) editOrder(o); else openDoc(dc.dataset.k, o);
+      return;
+    }
+    const md = e.target.closest('[data-md]');
+    if (md) {
+      if (md.dataset.md === 'close') return closeModal();
+      if (md.dataset.md === 'print') return window.print();
+      if (md.dataset.md === 'paysave') {
+        const o = O.find(x => x.id === md.dataset.id); if (!o) return;
+        const msg = $('mMsg'); msg.className = 'msg';
+        const amt = parseFloat($('mAmt').value), tot = Number(o.total), pd = effPaid(o);
+        if (!(amt > 0) || amt > r2(tot - pd) + 0.005) { msg.className = 'msg bad'; msg.textContent = 'Isi jumlah bayaran, tak boleh lebih dari baki.'; return; }
+        if (!hasPA(o)) { msg.className = 'msg bad'; msg.textContent = 'Jalankan SQL bayaran dalam Supabase dulu.'; return; }
+        const np = Math.min(tot, r2(pd + amt));
+        md.disabled = true;
+        const { error } = await run(() => sb.from('orders').update({ paid_amount: np, paid: np >= tot }).eq('id', o.id));
+        md.disabled = false;
+        if (error) { if (!error.expired) { msg.className = 'msg bad'; msg.textContent = errText(error, 'simpan bayaran'); } else closeModal(); return; }
+        closeModal(); toast(np >= tot ? 'Dah bayar penuh 💰' : 'Bayaran direkod 💰'); load();
+      }
+      return;
+    }
+    if (e.target === $('mdl')) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mdl').hidden) closeModal(); });
 
   // Jualan: senarai produk ikut Menu, harga automatik
   function fillSaleProd() {
@@ -1787,8 +1917,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
            { id: 'p3', name: 'Planner Digital 2027', unit: 'PDF (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
       C = [{ id: 'c1', name: 'Nurul (contoh)', phone: '012-345 6789', address: null, note: 'kedai kek' }, { id: 'c2', name: 'Hafiz (contoh)', phone: '019-876 5432', address: null, note: 'suka warna pastel' }];
       O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Template Canva Feed IG', packs: 1, price: 25 }], total: 25, note: 'tukar warna ikut logo', sales_done: false },
-           { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, email: 'hafiz@contoh.com', note: 'hantar ke emel', sales_done: false },
-           { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
+           { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, paid_amount: 0, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, email: 'hafiz@contoh.com', note: 'hantar ke emel', sales_done: false },
+           { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, paid_amount: 8, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
       M = [];
       renderExtra($('month').value);
       go(location.hash.slice(1));
