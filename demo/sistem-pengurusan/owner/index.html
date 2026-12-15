@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-b8qQcSF6U83iLTPE12AEO612WyMK6sTA8DamtgfG+UM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-Xabi380gSd5zZrju75Nb/dt5SnVsdlmQfoKKgz2HQc0='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -780,6 +780,11 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 
     <!-- Borang -->
     <section data-panel="borang" hidden>
+      <div class="card" id="pushCard"><h3>Notis telefon</h3>
+        <p class="muted" style="margin:0 0 12px;font-size:14px">Telefon akan bunyi notis bila ada borang baru masuk. Di iPhone, buka app dari ikon Home Screen dulu.</p>
+        <button class="btn" id="pushBtn" type="button">Hidupkan notis</button>
+        <p class="muted" id="pushMsg" style="margin:10px 0 0;font-size:13px"></p>
+      </div>
       <div class="card"><h3>Borang baru</h3>
         <p class="muted" style="margin:0 0 12px;font-size:14px">Borang yang client isi di website. Tekan <b>Masuk jadual</b> untuk pindah ke Order.</p>
         <div class="olist" id="bgList"></div>
@@ -1934,6 +1939,44 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     }
     return;
   }
+
+  // ---------- notis telefon (Web Push) ----------
+  const PUSH_KEY = 'BF6VcBHcXc_Xk_uPzLYaAP5O4Z6G01mfYpK5vk4b5BnoNu2K9WC6eFI2fNoDGpIYwSFC8Dn0FV6yb0Slk-M7ISw';
+  function keyU8(s) {
+    const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(b, c => c.charCodeAt(0));
+  }
+  function pushOn(btn, msg) { btn.textContent = 'Notis dah aktif ✓'; btn.disabled = true; msg.textContent = ''; }
+  async function setupPush() {
+    const btn = $('pushBtn'), msg = $('pushMsg');
+    if (DEMO) { $('pushCard').hidden = true; return; }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+      btn.hidden = true;
+      msg.textContent = 'Telefon ni tak sokong notis. Di iPhone, buka dari ikon Home Screen (iOS 16.4 ke atas).';
+      return;
+    }
+    try { await navigator.serviceWorker.register('sw.js'); } catch (e) { msg.textContent = 'Gagal daftar notis.'; return; }
+    const reg = await navigator.serviceWorker.ready;
+    if (await reg.pushManager.getSubscription()) pushOn(btn, msg);
+  }
+  $('pushBtn').addEventListener('click', async () => {
+    const btn = $('pushBtn'), msg = $('pushMsg');
+    btn.disabled = true; msg.textContent = 'Sedang aktifkan...';
+    try {
+      if ((await Notification.requestPermission()) !== 'granted') {
+        btn.disabled = false; msg.textContent = 'Kebenaran notis tak diberi. Benarkan dalam Tetapan telefon, kemudian cuba lagi.'; return;
+      }
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyU8(PUSH_KEY) });
+      const j = sub.toJSON();
+      const { error } = await sb.from('push_subs').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, { onConflict: 'endpoint' });
+      if (error) throw error;
+      pushOn(btn, msg); msg.textContent = 'Siap. Notis akan sampai bila ada borang baru.';
+    } catch (e) {
+      btn.disabled = false; msg.textContent = 'Gagal aktifkan notis. ' + (e.message || '');
+    }
+  });
+  setupPush();
 
   // ---------- mula ----------
   sb.auth.onAuthStateChange((ev, session) => {
