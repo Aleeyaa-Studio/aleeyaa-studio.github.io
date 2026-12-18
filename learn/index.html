@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; media-src https://lxcwvczerbgasufuwqzw.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#F7E5EB">
+<title>Your little learning room · Aleeyaa Studio</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="Aleeyaa Studio"><img src="../img/logo.png" alt="Aleeyaa Studio"></a>
+  <span class="coll">Made by Curiosity.</span>
+</header>
+
+<main class="wrap">
+  <p class="demo" id="demoBar" hidden>Pratonton demo: kandungan contoh sahaja. Bahan sebenar hanya untuk pembeli.</p>
+
+  <section class="state" id="vLoad" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <p>Membuka learning room awak...</p>
+  </section>
+
+  <section class="state" id="vDeny" hidden>
+    <h1>Link ni tak dapat dibuka.</h1>
+    <p>Mungkin link tak lengkap, dah ditukar baru, atau akses dah tamat. Mesej kami, kami bantu semak.</p>
+    <a class="btn" id="waHelp" href="#" target="_blank" rel="noopener">WhatsApp Aleeyaa Studio</a>
+  </section>
+
+  <section class="state" id="vErr" hidden>
+    <h1>Ada masalah sambungan.</h1>
+    <p>Semak internet, kemudian cuba lagi.</p>
+    <button class="btn" type="button" id="retry">Cuba lagi</button>
+  </section>
+
+  <div id="vRoom" hidden>
+    <section class="hero">
+      <img class="cover" id="cover" alt="" hidden>
+      <div>
+        <h1>Your little learning room.</h1>
+        <p class="prod" id="title">Make It Move.</p>
+        <p class="sub" id="subtitle"></p>
+        <span class="chip" id="edition" hidden></span>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="no" aria-hidden="true">1</span>
+      <div class="body">
+        <h2>Read it.</h2>
+        <p>Panduan visual ringkas. Baca dulu sebelum mula.</p>
+        <div class="row" id="pdfBtns">
+          <a class="btn" id="pdfView" href="#" target="_blank" rel="noopener">Lihat ebook</a>
+          <a class="btn ghost" id="pdfDl" href="#">Muat turun PDF</a>
+        </div>
+        <p class="muted" id="pdfNone" hidden>Ebook belum tersedia. Kami akan maklumkan bila siap.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="no" aria-hidden="true">2</span>
+      <div class="body">
+        <h2>Watch it.</h2>
+        <p>Tengok cara buat dari mula sampai siap.</p>
+        <video id="video" controls playsinline preload="metadata" hidden></video>
+        <p class="muted" id="videoNone" hidden>Video tutorial akan datang. Link yang sama akan dapat video bila siap.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <span class="no" aria-hidden="true">3</span>
+      <div class="body">
+        <h2>Try it.</h2>
+        <p>Salin master prompt, tampal dalam Claude, dan ikut langkah demi langkah.</p>
+        <div class="row">
+          <button class="btn" type="button" id="copy">Salin master prompt</button>
+          <span class="ok" id="copyOk" role="status" hidden>Disalin ✓</span>
+        </div>
+        <p class="muted" id="copyFail" role="status" hidden>Tak dapat salin automatik. Teks dah dipilih di bawah, tekan Salin pada telefon.</p>
+        <details id="pBox">
+          <summary>Lihat prompt</summary>
+          <pre id="prompt" tabindex="0"></pre>
+        </details>
+      </div>
+    </section>
+
+    <p class="note">Sediakan reference dengan subtitles yang jelas, audio yang dibenarkan dan watermark sendiri. Semak kemampuan Claude sebelum render.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><b>Stay curious. Make cool stuff.</b></p>
+  <p>Aleeyaa Studio</p>
+</footer>
+<script src="learn.js"></script>
+</body>
+</html>

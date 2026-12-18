@@ -485,6 +485,31 @@
     .cta .doodle.heart2 { width: 32px; left: 4%; bottom: 24px; }
     .foot { padding: 22px 0 76px; }
   }
+
+  /* ---------- Made by Curiosity (produk digital; data dari learn_catalog) ---------- */
+  .curio { padding: 100px 0 110px; background: var(--pink-2); }
+  .curio .sec-head { text-align: center; margin: 0 auto 56px; max-width: 760px; }
+  .curio .sec-head p { margin-inline: auto; }
+  .curio .eyebrow { background: var(--paper); } .curio .eyebrow::after { border-top-color: var(--paper); }
+  .curio-list { display: grid; gap: 40px; justify-items: center; }
+  .curio-card { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: center; width: min(100%, 900px); background: var(--paper); border-radius: 30px; padding: 34px; box-shadow: 0 16px 34px rgba(142,27,58,.12); }
+  .curio-cover img { width: 100%; border-radius: 14px; box-shadow: 0 14px 30px rgba(142,27,58,.2); transform: rotate(-2deg); }
+  .curio-body .eyebrow { background: var(--pink); font-size: 11.5px; } .curio-body .eyebrow::after { border-top-color: var(--pink); }
+  .curio-body h3 { margin: 18px 0 2px; font-family: var(--serif); font-size: clamp(38px, 4.4vw, 54px); line-height: 1; color: var(--cherry); }
+  .curio-sub { margin: 0 0 14px; font-weight: 700; color: var(--cherry); }
+  .curio-body > p { margin: 0 0 14px; color: var(--ink-80); }
+  .curio-body ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .curio-body li { position: relative; padding-left: 22px; font-weight: 600; }
+  .curio-body li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--pink-d); }
+  .curio-note { font-size: 14px; color: var(--ink-80); background: var(--cream); border-radius: 14px; padding: 10px 14px; }
+  .curio-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 6px; }
+  .curio-buy b { font-family: var(--chunky); font-weight: 400; font-size: 30px; color: var(--cherry); }
+  .curio-buy small { display: block; font-size: 13px; color: var(--ink-80); }
+  @media (max-width: 760px) {
+    .curio { padding: 80px 0 90px; }
+    .curio-card { grid-template-columns: 1fr; gap: 26px; padding: 24px; }
+    .curio-cover { width: min(70%, 260px); justify-self: center; }
+  }
 </style>
 </head>
 <body class="theme-candy">
@@ -698,6 +723,17 @@
   </div>
 </section>
 
+<section id="curiosity" class="curio" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Made by Curiosity.</span>
+      <h2>Stay curious. Make cool stuff.</h2>
+      <p>Panduan digital ringkas dari Aleeyaa Studio. Bayar sekali, kemudian buka bahan melalui link peribadi awak.</p>
+    </div>
+    <div class="curio-list" id="curioList"></div>
+  </div>
+</section>
+
 <section id="playground" class="play">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -856,6 +892,48 @@
       btn.disabled = false; btn.textContent = 'Hantar borang';
     });
   });
+})();
+</script>
+<script>
+/* Made by Curiosity: senarai produk digital yang diterbitkan (maklumat awam sahaja). Seksyen kekal tersembunyi kalau kosong. */
+(function () {
+  var box = document.getElementById('curiosity'), list = document.getElementById('curioList');
+  if (!box || !window.fetch) return;
+  var SB_URL = 'https://lxcwvczerbgasufuwqzw.supabase.co', SB_KEY = 'sb_publishable_7hLw_D4WuQiWDZGTAvwXHg_Yj0Zw1Lz';
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function rm(n) { n = Number(n) || 0; return 'RM' + (n % 1 ? n.toFixed(2) : String(n)); }
+  function card(p) {
+    var a = el('article', 'curio-card');
+    if (p.cover_url && /^\/[A-Za-z0-9\/_.-]+$/.test(p.cover_url)) {
+      var c = el('div', 'curio-cover'), img = el('img');
+      img.src = p.cover_url.slice(1); img.alt = 'Kulit ebook ' + p.title; img.loading = 'lazy';
+      c.appendChild(img); a.appendChild(c);
+    }
+    var b = el('div', 'curio-body');
+    if (p.edition) b.appendChild(el('span', 'eyebrow', p.edition));
+    b.appendChild(el('h3', '', p.title));
+    if (p.subtitle) b.appendChild(el('p', 'curio-sub', p.subtitle));
+    if (p.blurb) b.appendChild(el('p', '', p.blurb));
+    var inc = String(p.includes || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (inc.length) { var ul = el('ul'); inc.forEach(function (s) { ul.appendChild(el('li', '', s)); }); b.appendChild(ul); }
+    if (p.note) b.appendChild(el('p', 'curio-note', p.note));
+    var buy = el('div', 'curio-buy'), pr = el('div');
+    pr.appendChild(el('b', '', rm(p.price))); pr.appendChild(el('small', '', 'Bayar sekali'));
+    var btn = el('a', 'btn btn-main', 'Beli melalui WhatsApp');
+    btn.href = 'https://wa.me/60139307238?text=' + encodeURIComponent('Hai Aleeyaa Studio! Saya nak beli ' + p.title + ' (' + rm(p.price) + ').');
+    btn.target = '_blank'; btn.rel = 'noopener';
+    buy.appendChild(pr); buy.appendChild(btn); b.appendChild(buy);
+    a.appendChild(b);
+    return a;
+  }
+  fetch(SB_URL + '/rest/v1/rpc/learn_catalog', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) return;
+      rows.forEach(function (p) { list.appendChild(card(p)); });
+      box.hidden = false;
+    })
+    .catch(function () { /* senyap: seksyen kekal tersembunyi */ });
 })();
 </script>
 <script data-goatcounter="https://aleeyaastudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

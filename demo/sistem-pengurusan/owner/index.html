@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-Xabi380gSd5zZrju75Nb/dt5SnVsdlmQfoKKgz2HQc0='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-MZCMMqmJ/62noI5LwWSH1rNzAZyNcLlozep5AhhQxR0='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -424,6 +424,19 @@ td.acts>*{display:block;width:100%;margin:3px 0;text-align:center}
 .res div.hi{background:var(--soft);border-color:var(--accent-2)}
 .hint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
 .oact2{margin-top:6px}
+.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.lst{flex:1 1 100%;font-size:13px;font-weight:600;color:var(--mute)}
+.lst.on{color:#23855A}
+.lcard{margin-top:16px}
+.lpi{padding:12px 0;border-top:1px solid var(--line)}
+.lpi:first-child{border-top:0;padding-top:0}
+.lpi-t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lchk{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0 2px;font-size:12.5px;font-weight:600}
+.lok{color:#23855A}.lno{color:var(--mute)}
+.lpform{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.lpform textarea.in{resize:vertical;min-height:70px;line-height:1.5;font-family:inherit}
+#lpPrompt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.lpform input[type=file].in{padding:9px 10px}
 html[data-theme] .card.qsum{background:var(--ink);color:var(--paper);border-color:transparent;align-self:start;box-shadow:var(--shadow)}
 html[data-theme] .card.qsum h3{color:var(--paper);margin:0 0 12px}
 .qlines{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:12px;font-size:14px}
@@ -852,6 +865,41 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
           <p class="empty" id="prodEmpty" hidden>Belum ada produk. Tambah produk pertama awak.</p>
         </div>
       </div>
+      <div class="card lcard" id="lpCard">
+        <div class="today-head"><h3>Produk digital · Learning Room</h3><button type="button" class="mini" id="lpNew">+ Tambah</button></div>
+        <p class="muted" style="margin:0 0 12px;font-size:14px">Ebook, video dan prompt untuk pembeli. Bahan berbayar hanya dibuka selepas order dibayar penuh dan awak tekan <b>Beri akses</b> pada order.</p>
+        <p class="notice" id="lpSetup" hidden>Jalankan SQL bahagian 7 (Learning Room) dalam Supabase dulu, kemudian muat semula halaman.</p>
+        <div id="lpList"></div>
+        <p class="empty" id="lpEmpty" hidden>Belum ada produk digital.</p>
+        <form id="lpForm" class="lpform" novalidate hidden>
+          <h3 id="lpTitleH">Tambah produk digital</h3>
+          <div class="row2">
+            <div><label class="f" for="lpProd">Produk (harga ikut produk ni)</label><select class="in" id="lpProd"></select></div>
+            <div><label class="f" for="lpSlug">Slug link</label><input class="in" id="lpSlug" maxlength="60" placeholder="cth. make-it-move" autocapitalize="off" spellcheck="false"></div>
+          </div>
+          <div class="row2">
+            <div><label class="f" for="lpTitle">Tajuk</label><input class="in" id="lpTitle" maxlength="80" placeholder="cth. Make It Move."></div>
+            <div><label class="f" for="lpSub">Subtajuk</label><input class="in" id="lpSub" maxlength="120"></div>
+          </div>
+          <div class="row2">
+            <div><label class="f" for="lpColl">Koleksi</label><input class="in" id="lpColl" maxlength="60" placeholder="cth. Made by Curiosity."></div>
+            <div><label class="f" for="lpEd">Edisi</label><input class="in" id="lpEd" maxlength="80"></div>
+          </div>
+          <label class="f" for="lpBlurb">Deskripsi (awam)</label><textarea class="in" id="lpBlurb" rows="3" maxlength="600"></textarea>
+          <label class="f" for="lpInc">Apa yang dapat (satu baris satu item, awam)</label><textarea class="in" id="lpInc" rows="3" maxlength="600"></textarea>
+          <label class="f" for="lpNote">Nota had (awam)</label><textarea class="in" id="lpNote" rows="2" maxlength="400"></textarea>
+          <label class="f" for="lpCover">Gambar cover (laluan awam)</label><input class="in" id="lpCover" maxlength="200" placeholder="/img/nama-fail.png">
+          <div class="row2">
+            <div><label class="f" for="lpPdf">Ebook PDF (peribadi, maks 50MB)</label><input class="in" id="lpPdf" type="file" accept="application/pdf"><small class="muted" id="lpPdfCur"></small></div>
+            <div><label class="f" for="lpVid">Video tutorial MP4 (peribadi, maks 50MB)</label><input class="in" id="lpVid" type="file" accept="video/mp4,video/quicktime"><small class="muted" id="lpVidCur"></small></div>
+          </div>
+          <label class="f" for="lpPrompt">Master prompt (peribadi, disimpan tepat seperti ditampal)</label><textarea class="in" id="lpPrompt" rows="6" maxlength="20000" spellcheck="false"></textarea>
+          <label class="chk"><input type="checkbox" id="lpPub"> Terbit (keluar di website dan boleh dibuka pembeli)</label>
+          <button class="btn full" id="lpSave">Simpan produk digital</button>
+          <button type="button" class="linkbtn" id="lpCancel">Batal</button>
+          <p class="msg" id="lpMsg" role="status"></p>
+        </form>
+      </div>
     </section>
 
     <!-- Stok -->
@@ -1222,14 +1270,18 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const from = `${monthStr(new Date(y, mo - 6, 1))}-01`;
     const to = `${monthStr(new Date(y, mo, 1))}-01`;
     if (!(await ensureSession())) { expired(); return; }
-    const [s, e, p, c, o, mv] = await Promise.all([
+    const [s, e, p, c, o, mv, lpr, lar] = await Promise.all([
       sb.from('sales').select('id,sold_on,product,packs,price_per_pack,method,note').gte('sold_on', from).lt('sold_on', to).order('sold_on', { ascending: false }).order('created_at', { ascending: false }),
       sb.from('expenses').select('id,spent_on,category,amount,note').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }).order('created_at', { ascending: false }),
       sb.from('products').select('id,name,unit,price,active,batch_packs,cost_items,cost_per_pack').order('name'),
       sb.from('customers').select('id,name,phone,address,note').order('name'),
       sb.from('orders').select('*').order('due_on', { ascending: false }).order('created_at', { ascending: false }).limit(3000),
-      sb.from('stock_moves').select('id,product_id,moved_on,qty,reason,note').order('moved_on', { ascending: false }).order('created_at', { ascending: false }).limit(5000)
+      sb.from('stock_moves').select('id,product_id,moved_on,qty,reason,note').order('moved_on', { ascending: false }).order('created_at', { ascending: false }).limit(5000),
+      sb.from('learn_products').select('*').order('created_at'),
+      sb.from('learn_access').select('id,order_id,learn_product_id,status,created_at,last_used_at,use_count').limit(5000)
     ]);
+    // Learning Room (SQL bahagian 7). Kalau belum dijalankan, ciri ni disembunyikan sahaja.
+    lpOk = !lpr.error && !lar.error; LP = lpOk ? lpr.data || [] : []; LA = lpOk ? lar.data || [] : [];
     const extra = [p, c, o, mv];
     if ([s, e, ...extra].some(r => authErr(r.error))) { expired(); return; }
     if (s.error || e.error) { toast('Tak dapat muat data. Cuba muat semula halaman.'); return; }
@@ -1319,6 +1371,12 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 
   // ---------- tab baru: Order, Kalendar, Kira Kos, Menu, Stok, Pelanggan ----------
   let P = [], C = [], O = [], M = [], editProd = null, editCust = null, editOrd = null, calSel = '';
+  // Produk digital / Learning Room
+  let LP = [], LA = [], lpOk = false, editLP = null;
+  const lpOfName = n => { const p = P.find(x => x.name === n); return p ? LP.find(l => l.product_id === p.id) : null; };
+  const isDigital = id => LP.some(l => l.product_id === id);
+  const ordLP = o => [...new Set((Array.isArray(o.items) ? o.items : []).map(i => lpOfName(i.product)).filter(Boolean))];
+  const learnLink = (l, tok) => DEMO ? `${location.origin}/learn/?demo=1#${l.slug}` : `${location.origin}/learn/#${l.slug}.${tok}`;
   const DEF_PROD = ['Template Canva'];
   // Jenis belanja: nilai dalam pangkalan data kekal, label ikut kedai digital
   const CATL = { 'Bahan mentah': 'Software & langganan', 'Pembungkusan': 'Aset (font, mockup)', 'Minyak & gas': 'Iklan & promosi', 'Pengangkutan': 'Internet & peralatan', 'Lain-lain': 'Lain-lain' };
@@ -1395,7 +1453,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         if (r.error) return saveErr(msg, r.error, 'simpan pelanggan');
         cust = r.data; C.push(cust);
       }
-      const row = { customer_id: cust.id, customer_name: name, phone: phone || cust.phone || null, due_on: $('oDue').value, method: document.querySelector('input[name=oHow]:checked').value, paid: $('oPaid').checked, items, total: r2(items.reduce((a, i) => a + i.packs * i.price, 0)), note: $('oNote').value.trim() || null };
+      const allDig = lpOk && items.every(i => lpOfName(i.product));
+      const row = { customer_id: cust.id, customer_name: name, phone: phone || cust.phone || null, due_on: $('oDue').value, method: allDig ? 'Digital' : document.querySelector('input[name=oHow]:checked').value, paid: $('oPaid').checked, items, total: r2(items.reduce((a, i) => a + i.packs * i.price, 0)), note: $('oNote').value.trim() || null };
       if (email) row.email = email; else if (editOrd) row.email = null;
       const eo = editOrd && O.find(x => x.id === editOrd);
       if (eo && hasPA(eo)) {
@@ -1424,7 +1483,19 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       + `<button class="del" data-t="orders" data-id="${esc(o.id)}">Padam</button></div>`
       + `<div class="oact oact2"><button class="mini opay" data-id="${esc(o.id)}">Rekod bayaran</button><button class="mini oedit" data-id="${esc(o.id)}">Ubah</button>`
       + `${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}`
-      + `<button class="mini odoc" data-k="qt" data-id="${esc(o.id)}">Sebut harga</button><button class="mini odoc" data-k="inv" data-id="${esc(o.id)}">Invois</button></div></div>`;
+      + `<button class="mini odoc" data-k="qt" data-id="${esc(o.id)}">Sebut harga</button><button class="mini odoc" data-k="inv" data-id="${esc(o.id)}">Invois</button></div>${learnRow(o)}</div>`;
+  }
+  // Learning Room pada kad order: butang hanya keluar bila order dah dibayar penuh (server pun semak)
+  function learnRow(o) {
+    const list = lpOk ? ordLP(o) : [];
+    if (!list.length) return '';
+    return `<div class="lrow">` + list.map(l => {
+      const a = LA.find(x => x.order_id === o.id && x.learn_product_id === l.id), t = esc(l.title);
+      if (o.status === 'Batal' || !o.paid) return `<div class="lst">🔒 ${t}: akses dibuka selepas bayar penuh</div>`;
+      if (!a || a.status !== 'aktif') return `<div class="lst">${t}${a ? ' · akses ditarik' : ''}</div><button class="mini lgrant" data-o="${esc(o.id)}" data-l="${esc(l.id)}">Beri akses</button>`;
+      return `<div class="lst on">✓ ${t}: akses aktif${a.use_count ? ` · dibuka ${Number(a.use_count)}x` : ''}</div>`
+        + `<button class="mini lgrant" data-o="${esc(o.id)}" data-l="${esc(l.id)}" data-rot="1">Link baru</button><button class="mini lrev" data-a="${esc(a.id)}">Tarik akses</button>`;
+    }).join('') + `</div>`;
   }
   function renderOrders(m) {
     const list = O.filter(o => o.due_on.startsWith(m)).sort((a, b) => a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : 0);
@@ -1509,9 +1580,79 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     toast(editProd ? 'Produk dikemas kini ✅' : 'Produk ditambah 🛍️'); resetProd(); load();
   });
 
+  // --- produk digital (Learning Room) ---
+  const MAX_UP = 50 * 1024 * 1024;
+  function renderLearn() {
+    $('lpSetup').hidden = lpOk || DEMO; $('lpNew').hidden = !lpOk;
+    $('lpList').innerHTML = LP.map(l => {
+      const p = P.find(x => x.id === l.product_id);
+      const sold = LA.filter(a => a.learn_product_id === l.id && a.status === 'aktif').length;
+      const ck = (ok, t) => `<span class="${ok ? 'lok' : 'lno'}">${ok ? '✓' : '–'} ${t}</span>`;
+      return `<div class="lpi"><div class="lpi-t"><b>${esc(l.title)}</b><span class="tag">${l.published ? 'Terbit' : 'Draf'}</span></div>`
+        + `<div class="osub">${p ? `${esc(p.name)} · <b class="num">${rm(Number(p.price))}</b>` : 'Produk tak dijumpai'} · /learn/#${esc(l.slug)} · ${sold} akses aktif</div>`
+        + `<div class="lchk">${ck(l.pdf_path, 'Ebook')}${ck(l.video_path, 'Video')}${ck(l.prompt, 'Prompt')}${ck(l.cover_url, 'Cover')}</div>`
+        + `<div class="oact"><button class="mini lpedit" data-id="${esc(l.id)}">Ubah</button></div></div>`;
+    }).join('');
+    $('lpEmpty').hidden = !lpOk || LP.length > 0;
+  }
+  function lpFill(l) {
+    editLP = l ? l.id : null;
+    const used = new Set(LP.filter(x => !l || x.id !== l.id).map(x => x.product_id));
+    $('lpProd').innerHTML = P.filter(p => !used.has(p.id)).map(p => `<option value="${esc(p.id)}"${l && l.product_id === p.id ? ' selected' : ''}>${esc(p.name)} · ${rm(Number(p.price))}</option>`).join('');
+    const v = (id, x) => { $(id).value = x || ''; };
+    v('lpSlug', l && l.slug); v('lpTitle', l && l.title); v('lpSub', l && l.subtitle); v('lpColl', l ? l.collection : 'Made by Curiosity.');
+    v('lpEd', l && l.edition); v('lpBlurb', l && l.blurb); v('lpInc', l && l.includes); v('lpNote', l && l.note); v('lpCover', l && l.cover_url); v('lpPrompt', l && l.prompt);
+    $('lpPdf').value = ''; $('lpVid').value = ''; $('lpPub').checked = !!(l && l.published);
+    $('lpPdfCur').textContent = l && l.pdf_path ? 'Ada fail. Pilih fail baru untuk ganti.' : 'Belum ada fail.';
+    $('lpVidCur').textContent = l && l.video_path ? 'Ada fail. Pilih fail baru untuk ganti.' : 'Belum ada video. Learning Room akan tunjuk "akan datang".';
+    $('lpTitleH').textContent = l ? 'Ubah produk digital' : 'Tambah produk digital';
+    $('lpMsg').textContent = ''; $('lpForm').hidden = false; $('lpTitle').focus();
+  }
+  $('lpNew').addEventListener('click', () => {
+    if (!P.length) { toast('Tambah produk dulu (nama dan harga), kemudian pautkan di sini.'); return; }
+    lpFill(null);
+  });
+  $('lpCancel').addEventListener('click', () => { editLP = null; $('lpForm').hidden = true; });
+  $('lpList').addEventListener('click', e => { const b = e.target.closest('.lpedit'); if (b) lpFill(LP.find(x => x.id === b.dataset.id)); });
+  async function lpUpload(file, path, kind) {
+    if (file.size > MAX_UP) throw new Error(`${kind} lebih 50MB. Kecilkan fail dulu.`);
+    const { error } = await sb.storage.from('learn-private').upload(path, file, { upsert: true, contentType: file.type || (kind === 'Ebook' ? 'application/pdf' : 'video/mp4'), cacheControl: '0' });
+    if (error) throw new Error(`${kind} gagal dimuat naik. ${error.message || ''}`);
+    return path;
+  }
+  $('lpForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('lpMsg'); msg.className = 'msg';
+    const bad = t => { msg.className = 'msg bad'; msg.textContent = t; };
+    if (DEMO) { toast('Ini demo sahaja. Data tak disimpan.'); return; }
+    if (!lpOk) return bad('Jalankan SQL bahagian 7 dulu.');
+    const slug = $('lpSlug').value.trim().toLowerCase(), title = $('lpTitle').value.trim(), cover = $('lpCover').value.trim();
+    if (!$('lpProd').value) return bad('Pilih produk.');
+    if (!/^[a-z0-9-]{2,60}$/.test(slug)) return bad('Slug hanya huruf kecil, nombor dan tanda sengkang (cth. make-it-move).');
+    if (!title) return bad('Isi tajuk.');
+    if (cover && !/^\/[A-Za-z0-9/_.-]+$/.test(cover)) return bad('Laluan cover mesti bermula dengan / (cth. /img/cover.png).');
+    const old = editLP && LP.find(x => x.id === editLP);
+    const row = { product_id: $('lpProd').value, slug, title, subtitle: $('lpSub').value.trim() || null, collection: $('lpColl').value.trim() || null,
+      edition: $('lpEd').value.trim() || null, blurb: $('lpBlurb').value.trim() || null, includes: $('lpInc').value.trim() || null,
+      note: $('lpNote').value.trim() || null, cover_url: cover || null, prompt: $('lpPrompt').value || null, published: $('lpPub').checked };
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    try {
+      if (!(await ensureSession())) { expired(); return; }
+      const pf = $('lpPdf').files[0], vf = $('lpVid').files[0];
+      if (pf || vf) msg.textContent = 'Sedang muat naik fail...';
+      if (pf) row.pdf_path = await lpUpload(pf, `${slug}/ebook.pdf`, 'Ebook');
+      if (vf) row.video_path = await lpUpload(vf, `${slug}/video.${/quicktime/.test(vf.type) ? 'mov' : 'mp4'}`, 'Video');
+      if (old && old.slug !== slug && !pf && old.pdf_path) row.pdf_path = old.pdf_path;
+      const { error } = await run(() => old ? sb.from('learn_products').update(row).eq('id', old.id) : sb.from('learn_products').insert(row));
+      if (error) { if (!error.expired) bad(error.code === '23505' ? 'Slug atau produk ni dah digunakan.' : errText(error, 'simpan')); return; }
+      editLP = null; $('lpForm').hidden = true; toast('Produk digital disimpan ✨'); load();
+    } catch (er) { bad(er.message); }
+    finally { if (btn) btn.disabled = false; }
+  });
+
   // --- stok ---
   function renderStock(m) {
-    const act = P.filter(p => p.active);
+    const act = P.filter(p => p.active && !isDigital(p.id));   // produk digital tiada stok
     $('stockCards').innerHTML = act.map(p => {
       const n = M.filter(x => x.product_id === p.id).reduce((a, x) => a + x.qty, 0);
       return `<div class="scard${n <= 5 ? ' low' : ''}"><span>${esc(p.name)}</span><b class="num">${n}</b><small>${n <= 5 ? 'Stok rendah' : 'unit dalam stok'}</small></div>`;
@@ -1696,7 +1837,41 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     $('oItems').innerHTML = ''; (Array.isArray(o.items) ? o.items : []).forEach(i => $('oItems').append(itemRow(i.product, i.packs, i.price))); ordTotal();
     $('oTitle').textContent = 'Ubah order'; $('oCancel').hidden = false; $('ordMsg').textContent = ''; $('oName').focus();
   }
+  // --- Learning Room: beri / tukar / tarik akses ---
+  const LERR = { belum_bayar: 'Order belum dibayar penuh, atau dah Batal.', dah_aktif: 'Akses dah aktif. Tekan Link baru kalau nak hantar semula.', bukan_dalam_order: 'Produk ni tiada dalam order.', produk_tiada: 'Produk digital tak dijumpai.', order_tiada: 'Order tak dijumpai.' };
+  const lerr = er => { const k = Object.keys(LERR).find(x => String(er && er.message || '').includes(x)); return k ? LERR[k] : errText(er, 'beri akses'); };
+  const learnWa = (o, link) => (waLink(o.phone) || 'https://wa.me/') + '?text=' + encodeURIComponent(
+    `Hi! Terima kasih kerana mendapatkan ${ordLP(o).map(l => l.title).join(', ')} by Aleeyaa Studio 💗\n\nEbook, video tutorial dan master prompt korang boleh diakses melalui link ini:\n${link}\n\nSimpan link ini untuk rujukan. Selamat explore dan mencuba!\n\nStay curious. Make cool stuff.`);
+  async function learnGrant(b) {
+    const o = O.find(x => x.id === b.dataset.o), l = LP.find(x => x.id === b.dataset.l); if (!o || !l) return;
+    const rot = b.dataset.rot === '1';
+    if (rot && !confirm('Buat link baru? Link lama akan terus tak boleh dibuka.')) return;
+    let tok = '';
+    if (!DEMO) {
+      b.disabled = true;
+      const { data, error } = await run(() => sb.rpc('learn_grant', { p_order: o.id, p_lp: l.id, p_rotate: rot }));
+      b.disabled = false;
+      if (error) { if (!error.expired) toast(lerr(error)); return; }
+      tok = data;
+    }
+    const link = learnLink(l, tok);
+    openModal(`<h3>${rot ? 'Link baru' : 'Akses dibuka'} ✨</h3><p class="muted" style="margin:0 0 12px">${esc(o.customer_name)} · ${esc(l.title)}${DEMO ? ' (contoh)' : ''}</p>`
+      + `<label class="f" for="lLink">Link Learning Room</label><input class="in" id="lLink" readonly value="${esc(link)}">`
+      + `<p class="hint" style="margin:8px 0 0">Simpan atau hantar link ni sekarang. Untuk keselamatan, link penuh hanya ditunjuk sekali. Kalau hilang, tekan <b>Link baru</b> (link lama akan mati).</p>`
+      + `<div class="oact"><button class="btn sm" data-md="lcopy">Salin link</button><a class="btn ghost sm" href="${esc(learnWa(o, link))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost sm" data-md="close">Tutup</button></div>`);
+    if (!DEMO) load();
+  }
+  async function learnRevoke(b) {
+    if (!confirm('Tarik akses? Pembeli tak boleh buka Learning Room lagi. Fail yang dah dimuat turun tak boleh ditarik balik.')) return;
+    const { error } = await run(() => sb.rpc('learn_revoke', { p_id: b.dataset.a }));
+    if (error) { if (!error.expired) toast(errText(error, 'tarik akses')); return; }
+    toast('Akses ditarik.'); load();
+  }
+
   document.addEventListener('click', async e => {
+    const lg = e.target.closest('.lgrant'), lr = e.target.closest('.lrev');
+    if (lg) return learnGrant(lg);
+    if (lr) return learnRevoke(lr);
     const pay = e.target.closest('.opay'), ed = e.target.closest('.oedit'), dc = e.target.closest('.odoc');
     if (pay || ed || dc) {
       const o = O.find(x => x.id === (pay || ed || dc).dataset.id); if (!o) return;
@@ -1707,6 +1882,12 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     if (md) {
       if (md.dataset.md === 'close') return closeModal();
       if (md.dataset.md === 'print') return window.print();
+      if (md.dataset.md === 'lcopy') {
+        const inp = $('lLink');
+        try { await navigator.clipboard.writeText(inp.value); toast('Link disalin ✓'); }
+        catch (er) { inp.focus(); inp.select(); toast('Pilih link dan salin secara manual.'); }
+        return;
+      }
       if (md.dataset.md === 'paysave') {
         const o = O.find(x => x.id === md.dataset.id); if (!o) return;
         const msg = $('mMsg'); msg.className = 'msg';
@@ -1788,7 +1969,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 
   function renderExtra(m) {
     fillSaleProd(); refreshItemSelects(); renderToday();
-    renderOrders(m); renderCal(m); renderMenu(); renderStock(m); renderKos(); renderCust(); loadBorang();
+    renderOrders(m); renderCal(m); renderMenu(); renderLearn(); renderStock(m); renderKos(); renderCust(); loadBorang();
     $('setupNote').hidden = !(needSetup && NEW_TABS.includes(curTab));
   }
   resetOrder();
@@ -1919,11 +2100,19 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       const f = n => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
       P = [{ id: 'p1', name: 'Template Canva Feed IG', unit: 'Canva, 30 reka bentuk (contoh)', price: 25, active: true, batch_packs: 50, cost_items: [{ name: 'Canva Pro', cost: 50 }, { name: 'Lesen font', cost: 30 }, { name: 'Mockup', cost: 20 }], cost_per_pack: 2 },
            { id: 'p2', name: 'Sticker Pack GoodNotes', unit: 'PNG, 120 sticker (contoh)', price: 12, active: true, batch_packs: null, cost_items: [], cost_per_pack: null },
-           { id: 'p3', name: 'Planner Digital 2027', unit: 'PDF (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
+           { id: 'p3', name: 'Planner Digital 2027', unit: 'PDF (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null },
+           { id: 'p4', name: 'Make It Move.', unit: 'Ebook + video + prompt (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
+      lpOk = true;
+      LP = [{ id: 'lp1', slug: 'make-it-move', product_id: 'p4', collection: 'Made by Curiosity.', title: 'Make It Move.', subtitle: 'The Visual Quick-Start Guide.', edition: 'Issue 001 · The Animation Edition',
+        blurb: 'contoh', includes: 'contoh', note: 'contoh', cover_url: '/img/make-it-move-cover.png', pdf_path: 'make-it-move/ebook.pdf', video_path: null, prompt: '(contoh)', published: true }];
+      LA = [{ id: 'la1', order_id: 'o4', learn_product_id: 'lp1', status: 'aktif', use_count: 3 }];
       C = [{ id: 'c1', name: 'Nurul (contoh)', phone: '012-345 6789', address: null, note: 'kedai kek' }, { id: 'c2', name: 'Hafiz (contoh)', phone: '019-876 5432', address: null, note: 'suka warna pastel' }];
       O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Template Canva Feed IG', packs: 1, price: 25 }], total: 25, note: 'tukar warna ikut logo', sales_done: false },
            { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, paid_amount: 0, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, email: 'hafiz@contoh.com', note: 'hantar ke emel', sales_done: false },
-           { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, paid_amount: 8, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
+           { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, paid_amount: 8, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false },
+           { id: 'o4', customer_id: 'c2', customer_name: 'Aina (contoh)', phone: '011-222 3333', due_on: f(0), method: 'Digital', status: 'Siap', paid: true, paid_amount: 19, items: [{ product: 'Make It Move.', packs: 1, price: 19 }], total: 19, note: null, sales_done: false },
+           { id: 'o5', customer_id: 'c1', customer_name: 'Siti (contoh)', phone: '013-444 5555', due_on: f(1), method: 'Digital', status: 'Baru', paid: false, paid_amount: 0, items: [{ product: 'Make It Move.', packs: 1, price: 19 }], total: 19, note: null, sales_done: false },
+           { id: 'o6', customer_id: 'c2', customer_name: 'Farah (contoh)', phone: '017-666 7777', due_on: f(1), method: 'Digital', status: 'Siap', paid: true, paid_amount: 19, items: [{ product: 'Make It Move.', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
       M = [];
       renderExtra($('month').value);
       go(location.hash.slice(1));
