@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-0NLin1XSeVWKn3s4jZRZEMX6Yd/z4Je7jOKAs2PpuTk='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-MZCMMqmJ/62noI5LwWSH1rNzAZyNcLlozep5AhhQxR0='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -2101,7 +2101,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       P = [{ id: 'p1', name: 'Template Canva Feed IG', unit: 'Canva, 30 reka bentuk (contoh)', price: 25, active: true, batch_packs: 50, cost_items: [{ name: 'Canva Pro', cost: 50 }, { name: 'Lesen font', cost: 30 }, { name: 'Mockup', cost: 20 }], cost_per_pack: 2 },
            { id: 'p2', name: 'Sticker Pack GoodNotes', unit: 'PNG, 120 sticker (contoh)', price: 12, active: true, batch_packs: null, cost_items: [], cost_per_pack: null },
            { id: 'p3', name: 'Planner Digital 2027', unit: 'PDF (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null },
-           { id: 'p4', name: 'Make It Move.', unit: 'Ebook + video + prompt (contoh)', price: 29, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
+           { id: 'p4', name: 'Make It Move.', unit: 'Ebook + video + prompt (contoh)', price: 19, active: true, batch_packs: null, cost_items: [], cost_per_pack: null }];
       lpOk = true;
       LP = [{ id: 'lp1', slug: 'make-it-move', product_id: 'p4', collection: 'Made by Curiosity.', title: 'Make It Move.', subtitle: 'The Visual Quick-Start Guide.', edition: 'Issue 001 · The Animation Edition',
         blurb: 'contoh', includes: 'contoh', note: 'contoh', cover_url: '/img/make-it-move-cover.png', pdf_path: 'make-it-move/ebook.pdf', video_path: null, prompt: '(contoh)', published: true }];
@@ -2110,9 +2110,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       O = [{ id: 'o1', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(0), method: 'COD', status: 'Siap', paid: true, items: [{ product: 'Template Canva Feed IG', packs: 1, price: 25 }], total: 25, note: 'tukar warna ikut logo', sales_done: false },
            { id: 'o2', customer_id: 'c2', customer_name: 'Hafiz (contoh)', phone: '019-876 5432', due_on: f(2), method: 'COD', status: 'Baru', paid: false, paid_amount: 0, items: [{ product: 'Sticker Pack GoodNotes', packs: 2, price: 12 }, { product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 43, email: 'hafiz@contoh.com', note: 'hantar ke emel', sales_done: false },
            { id: 'o3', customer_id: 'c1', customer_name: 'Nurul (contoh)', phone: '012-345 6789', due_on: f(2), method: 'COD', status: 'Dalam proses', paid: false, paid_amount: 8, items: [{ product: 'Planner Digital 2027', packs: 1, price: 19 }], total: 19, note: null, sales_done: false },
-           { id: 'o4', customer_id: 'c2', customer_name: 'Aina (contoh)', phone: '011-222 3333', due_on: f(0), method: 'Digital', status: 'Siap', paid: true, paid_amount: 29, items: [{ product: 'Make It Move.', packs: 1, price: 29 }], total: 29, note: null, sales_done: false },
-           { id: 'o5', customer_id: 'c1', customer_name: 'Siti (contoh)', phone: '013-444 5555', due_on: f(1), method: 'Digital', status: 'Baru', paid: false, paid_amount: 0, items: [{ product: 'Make It Move.', packs: 1, price: 29 }], total: 29, note: null, sales_done: false },
-           { id: 'o6', customer_id: 'c2', customer_name: 'Farah (contoh)', phone: '017-666 7777', due_on: f(1), method: 'Digital', status: 'Siap', paid: true, paid_amount: 29, items: [{ product: 'Make It Move.', packs: 1, price: 29 }], total: 29, note: null, sales_done: false }];
+           { id: 'o4', customer_id: 'c2', customer_name: 'Aina (contoh)', phone: '011-222 3333', due_on: f(0), method: 'Digital', status: 'Siap', paid: true, paid_amount: 19, items: [{ product: 'Make It Move.', packs: 1, price: 19 }], total: 19, note: null, sales_done: false },
+           { id: 'o5', customer_id: 'c1', customer_name: 'Siti (contoh)', phone: '013-444 5555', due_on: f(1), method: 'Digital', status: 'Baru', paid: false, paid_amount: 0, items: [{ product: 'Make It Move.', packs: 1, price: 19 }], total: 19, note: null, sales_done: false },
+           { id: 'o6', customer_id: 'c2', customer_name: 'Farah (contoh)', phone: '017-666 7777', due_on: f(1), method: 'Digital', status: 'Siap', paid: true, paid_amount: 19, items: [{ product: 'Make It Move.', packs: 1, price: 19 }], total: 19, note: null, sales_done: false }];
       M = [];
       renderExtra($('month').value);
       go(location.hash.slice(1));
