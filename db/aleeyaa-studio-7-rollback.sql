@@ -49,3 +49,6 @@ grant execute on function public.complete_order(uuid) to authenticated;
 update public.orders set method = 'COD' where method = 'Digital';
 alter table public.orders drop constraint if exists orders_method_check;
 alter table public.orders add constraint orders_method_check check (method in ('COD', 'Ambil sendiri'));
+update public.sales set method = 'COD' where method = 'Digital';
+alter table public.sales drop constraint if exists sales_method_check;
+alter table public.sales add constraint sales_method_check check (method in ('COD', 'Ambil sendiri'));

@@ -14,6 +14,10 @@
 alter table public.orders drop constraint if exists orders_method_check;
 alter table public.orders add constraint orders_method_check
   check (method in ('COD', 'Ambil sendiri', 'Digital'));
+-- complete_order salin method order ke Jualan, jadi Jualan juga mesti terima 'Digital'
+alter table public.sales drop constraint if exists sales_method_check;
+alter table public.sales add constraint sales_method_check
+  check (method in ('COD', 'Ambil sendiri', 'Digital'));
 
 -- 2. Produk digital (satu baris = satu ebook; dipaut ke produk sedia ada) ------
 create table if not exists public.learn_products (
