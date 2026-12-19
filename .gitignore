@@ -1,0 +1,16 @@
+# Rahsia: jangan sekali-kali commit
+.env
+.env.*
+!.env.example
+PUSH-RAHSIA*
+*.pem
+*.key
+
+# Fail sementara alat
+supabase/.temp/
+node_modules/
+*.log
+
+# Sistem
+.DS_Store
+Thumbs.db
