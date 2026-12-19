@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-2fDdeC4j+INmcpA7ch0XtiZ9vVOJna7Ccu9w07DrIuM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-7MUmUKsOk88MaIG2KcfO0JhG/+8tfixLH54qbtB8IVY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -596,6 +596,37 @@ html[data-theme=gula] .solo .login-card .in{background:var(--in-bg);border-color
 html[data-theme=gula] .solo .login-card .btn{background:var(--accent);box-shadow:0 10px 22px -12px var(--accent)}
 html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 html[data-theme=gula] .forgot,html[data-theme=gula] .solo .login-card .linkbtn{color:var(--accent-h)}
+/* invois & resit */
+.odoc{background:var(--soft);color:var(--accent-h)}
+.mdl{position:fixed;inset:0;z-index:80;background:rgba(40,22,12,.5);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.mdl[hidden]{display:none}
+.mbox{background:var(--paper);color:var(--ink);border-radius:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto;padding:16px;box-shadow:0 24px 60px -24px rgba(40,22,12,.6)}
+.mbox .oact{margin-top:14px;justify-content:center}
+.mbox .oact .btn{margin:0}
+.mbox a.btn{text-decoration:none}
+.doc{background:#FFFDF8;color:#4A2A1A;border:1px solid #EEDFCB;border-radius:16px;overflow:hidden;font-size:13px;line-height:1.45}
+.doc-h{text-align:center;padding:18px 16px 14px;background:linear-gradient(180deg,#EAF2FD,#FFFDF8)}
+.doc-h img{width:96px;height:auto;display:block;margin:0 auto 6px}
+.doc-h h4{margin:4px 0 6px;font-family:"Fraunces",Georgia,serif;font-size:22px;letter-spacing:.3em;color:#4A2A1A}
+.doc-h b{display:block;font-size:14px}
+.doc-h small{display:block;color:#8F7462;font-size:12px}
+.doc-m{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 16px;border-top:2px dashed #EEDFCB}
+.doc-m div:nth-child(even){text-align:right}
+.doc-m small{display:block;color:#8F7462;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.doc-m b{font-size:14px}
+.doc table{width:calc(100% - 32px);margin:0 16px;border-collapse:collapse}
+.doc th{color:#8F7462;text-align:left;padding:8px 4px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-bottom:1.5px solid #4A2A1A;background:none}
+.doc td{padding:9px 4px;border-bottom:1px solid #F3E8DA;white-space:normal}
+.doc th.r,.doc td.r{text-align:right}
+.doc-s{margin:10px 16px 4px;display:grid;gap:4px}
+.doc-s div{display:flex;justify-content:space-between;gap:12px;color:#8F7462}
+.doc-s .big{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:700;color:#4A2A1A;border-top:1.5px solid #4A2A1A;padding-top:8px;margin-top:4px}
+.doc-st{display:flex;justify-content:center;margin:12px 0 4px}
+.doc-st span{font-size:11px;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:4px 12px;background:#E4F2E8;color:#3F8A5A;border:1px solid #BFDFC9}
+.doc-st span.due{background:#FFF3CF;color:#7A5200;border-color:#F2D58A}
+.doc-f{padding:10px 16px 16px;margin-top:8px;border-top:2px dashed #EEDFCB;color:#8F7462;font-size:12px;text-align:center}
+.doc-f b{display:block;color:#4A2A1A;font-size:13px;margin-bottom:2px}
+@media print{body>*:not(#mdl){display:none!important}#mdl{position:static;display:block;background:none;padding:0;overflow:visible}.mbox{box-shadow:none;max-height:none;overflow:visible;padding:0;max-width:420px;margin:0 auto;background:none}.noprint{display:none!important}.doc{border:0}.doc-h{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -996,6 +1027,7 @@ html[data-theme=gula] .forgot,html[data-theme=gula] .solo .login-card .linkbtn{c
 </div>
 
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-label="Invois" hidden><div class="mbox" id="mbox"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
 <script>
@@ -1460,8 +1492,38 @@ html[data-theme=gula] .forgot,html[data-theme=gula] .solo .login-card .linkbtn{c
       + `<div class="oitems">${items}</div>${o.note ? `<div class="osub">${esc(o.note)}</div>` : ''}`
       + `<div class="oact"><select class="in ostat" data-id="${esc(o.id)}" aria-label="Status order">${opts(STATUS, o.status)}</select>`
       + `<button class="paybtn${o.paid ? ' on' : ''}" data-id="${esc(o.id)}">${o.paid ? 'Dah bayar' : 'Belum bayar'}</button>`
-      + `${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="del" data-t="orders" data-id="${esc(o.id)}">Padam</button></div></div>`;
+      + `<button class="mini odoc" data-id="${esc(o.id)}">${o.paid ? 'Resit' : 'Invois'}</button>${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="del" data-t="orders" data-id="${esc(o.id)}">Padam</button></div></div>`;
   }
+  // --- invois & resit ---
+  const BIZ = { name: 'Bestie Bakes', tag: 'Kek & pastri', wa: '012-345 6789 (contoh)' };
+  let modalFocus = null;
+  function openModal(html) { modalFocus = document.activeElement; $('mbox').innerHTML = html; $('mdl').hidden = false; const b = $('mbox').querySelector('button'); if (b) b.focus(); }
+  function closeModal() { $('mdl').hidden = true; $('mbox').innerHTML = ''; if (modalFocus && modalFocus.focus) modalFocus.focus(); }
+  const docNo = o => 'INV-' + String(o.id).replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
+  function docHtml(o) {
+    const tot = Number(o.total) || 0, paid = !!o.paid, d = new Date();
+    const rows = (Array.isArray(o.items) ? o.items : []).map(i => { const q = Number(i.packs) || 0, p = Number(i.price) || 0; return `<tr><td>${esc(i.product)}</td><td class="r">${q}</td><td class="r">${rm(p)}</td><td class="r">${rm(r2(q * p))}</td></tr>`; }).join('');
+    return `<div class="doc"><div class="doc-h"><img src="logo-bestie.png" alt="Bestie Bakes"><h4>${paid ? 'RESIT' : 'INVOIS'}</h4><b>${esc(BIZ.name)} · ${esc(BIZ.tag)}</b><small>WhatsApp ${esc(BIZ.wa)}</small></div>`
+      + `<div class="doc-m"><div><small>No.</small><b>${esc(docNo(o))}</b></div><div><small>Tarikh</small><b>${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}</b></div>`
+      + `<div><small>Pelanggan</small><b>${esc(o.customer_name)}</b>${o.phone ? `<br>${esc(o.phone)}` : ''}</div><div><small>Tarikh siap</small><b>${fmtD(o.due_on)}</b></div></div>`
+      + `<table><thead><tr><th>Item</th><th class="r">Unit</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>`
+      + `<div class="doc-s"><div><span>Subjumlah</span><span>${rm(tot)}</span></div><div class="big"><span>JUMLAH</span><span>${rm(tot)}</span></div><div><span>Dibayar</span><span>${rm(paid ? tot : 0)}</span></div></div>`
+      + `<div class="doc-st"><span class="${paid ? '' : 'due'}">${paid ? '✓ DIBAYAR PENUH' : 'BELUM DIBAYAR'}</span></div>`
+      + `<div class="doc-f"><b>Terima kasih, bestie! 💙</b>${paid ? 'Simpan dalam peti sejuk dan habiskan dalam 3 hari.' : 'Sila buat bayaran sebelum tarikh siap.'}</div></div>`;
+  }
+  function docWa(o) {
+    const tot = Number(o.total) || 0;
+    const t = `Hai ${o.customer_name}! Ini ${o.paid ? 'resit' : 'invois'} ${docNo(o)} dari ${BIZ.name}.\nJumlah: ${rm(tot)}\n${o.paid ? 'Status: Dibayar penuh' : 'Status: Belum dibayar'}\nTarikh siap: ${fmtD(o.due_on)}\nTerima kasih! 💙`;
+    return (waLink(o.phone) || 'https://wa.me/') + '?text=' + encodeURIComponent(t);
+  }
+  document.addEventListener('click', e => {
+    const dc = e.target.closest('.odoc');
+    if (dc) { const o = O.find(x => x.id === dc.dataset.id); if (o) openModal(docHtml(o) + `<div class="oact noprint"><button class="btn sm" data-md="print">Cetak / Simpan PDF</button><a class="btn ghost sm" href="${esc(docWa(o))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost sm" data-md="close">Tutup</button></div>`); return; }
+    if (e.target.id === 'mdl') return closeModal();
+    const md = e.target.closest('[data-md]');
+    if (md) { if (md.dataset.md === 'close') closeModal(); else if (md.dataset.md === 'print') window.print(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mdl').hidden) closeModal(); });
   function renderOrders(m) {
     const list = O.filter(o => o.due_on.startsWith(m)).sort((a, b) => a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : 0);
     $('ordList').innerHTML = list.map(ordCard).join('');
