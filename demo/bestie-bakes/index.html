@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-8GEKWcINqwrZncEkQ//6CqlU+4JIC4961W55orLpd/s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-iEr9yyiyYVywLgaLFF2KpJGYY6MPUJ4jAbNJOT79A3g='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -662,6 +662,19 @@ td.low,.low b{color:var(--red)}
 @media (max-width:1100px){.pos,.rgrid{grid-template-columns:minmax(0,1fr)}.pcart{position:static}}
 @media (max-width:480px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rsum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rsum div:last-child{grid-column:1/-1}}
 html[data-theme=gula] .nav .em{filter:saturate(.9)}
+/* log masuk demo */
+.dlogin{min-height:100dvh;display:grid;place-items:center;padding:28px 16px;background:var(--cakes) 0 0/180px 160px,var(--bg)}
+.dl-card{width:100%;max-width:420px;background:var(--paper);border:1.5px solid var(--accent-2);border-radius:26px;padding:26px 30px 24px;box-shadow:0 30px 60px -30px rgba(74,42,26,.45)}
+.dl-logo{display:block;width:150px;height:auto;margin:0 auto 6px}
+.dl-sys{text-align:center;margin:0 0 18px;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.dl-card .f{margin:14px 0 6px}
+.dl-card .btn{margin-top:20px;padding:14px;font-size:16px}
+.dl-links{text-align:center;margin:16px 0 0;color:var(--mute);font-size:14px}
+.dl-a{border:0;background:none;color:var(--accent-h);font-weight:800;font-size:14px;padding:2px 4px}
+.dl-note{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--mute);background:var(--in-bg);border:1px dashed var(--line);border-radius:12px;padding:8px 10px}
+.pout{margin-left:auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--mute);font-size:16px;line-height:1;flex:none}
+.pout:hover{color:var(--accent-h);border-color:var(--accent-2)}
+@media (max-width:480px){.dl-card{padding:22px 20px 20px}}
 /* invois & resit */
 .odoc{background:var(--soft);color:var(--accent-h)}
 .mdl{position:fixed;inset:0;z-index:80;background:rgba(40,22,12,.5);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
@@ -718,6 +731,21 @@ html[data-theme=gula] .nav .em{filter:saturate(.9)}
   <symbol id="ic-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="sardin" viewBox="0 0 120 80"><rect x="12" y="22" width="96" height="36" rx="18" fill="#F2C27A" stroke="#8E5A1E" stroke-width="3"/><ellipse cx="94" cy="40" rx="9" ry="15" fill="#E0573F" stroke="#8E5A1E" stroke-width="3"/><circle cx="44" cy="37" r="3" fill="#8E5A1E"/><circle cx="66" cy="37" r="3" fill="#8E5A1E"/><path d="M50 45 q5 4 10 0" fill="none" stroke="#8E5A1E" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="36" cy="44" rx="5" ry="3" fill="#F28C8C" opacity=".7"/><ellipse cx="74" cy="44" rx="5" ry="3" fill="#F28C8C" opacity=".7"/></symbol>
 </svg>
+
+<!-- Log masuk demo (tiada data dihantar) -->
+<section class="dlogin" id="vDemoLogin" hidden>
+  <div class="dl-card">
+    <img class="dl-logo" src="logo-bestie.png" alt="Bestie Bakes" width="150" height="171">
+    <p class="dl-sys">Sistem admin kedai kek</p>
+    <label class="f" for="dlEmail">Emel</label>
+    <input class="in" id="dlEmail" type="email" inputmode="email" autocomplete="off" value="demo@bestiebakes.my">
+    <label class="f" for="dlPass">Kata laluan</label>
+    <input class="in" id="dlPass" type="password" autocomplete="off" value="demo1234">
+    <button type="button" class="btn full" id="dlGo">Log masuk</button>
+    <p class="dl-links"><button type="button" class="dl-a" data-dl>Daftar akaun</button> · <button type="button" class="dl-a" data-dl>Lupa kata laluan?</button></p>
+    <p class="dl-note">Demo: terus tekan Log masuk. Tiada maklumat dihantar ke mana-mana.</p>
+  </div>
+</section>
 
 <!-- Log masuk -->
 <section class="solo" id="vLogin" hidden>
@@ -817,7 +845,7 @@ html[data-theme=gula] .nav .em{filter:saturate(.9)}
     <button class="nav" data-tab="kos"><span class="em" aria-hidden="true">🧮</span>Kira Kos</button>
     <div class="grp">Lain-lain</div>
     <button class="nav" data-tab="tema"><span class="em" aria-hidden="true">⚙️</span>Tetapan</button>
-    <div class="side-prof"><span class="av" aria-hidden="true">B</span><span><b>Bestie Bakes</b><small>Owner · Pembuat kek</small></span></div>
+    <div class="side-prof"><span class="av" aria-hidden="true">B</span><span><b>Bestie Bakes</b><small>Owner · Pembuat kek</small></span><button type="button" class="pout" id="demoOut" aria-label="Log keluar" title="Log keluar" hidden>↩</button></div>
     <div class="side-foot"><span id="who"></span><div class="row"><button id="lockNow">🔒 Kunci</button><button id="logout">Log keluar</button></div></div>
   </nav>
 
@@ -2182,7 +2210,16 @@ html[data-theme=gula] .nav .em{filter:saturate(.9)}
     window.__pratontonLogin = () => show('vLogin');
     window.__pratontonPin = mode => { demoMode = true; pinUser = 'contoh'; openPin(mode || 'unlock'); };
     if (DEMO) {
-      window.__pratonton();
+      // skrin log masuk demo: tiada semakan, tiada data dihantar; ingat dalam tab ini sahaja
+      const dIn = () => { try { return sessionStorage.getItem('bb-demo-in') === '1'; } catch (e) { return false; } };
+      const dShow = () => { show(''); $('vDemoLogin').hidden = false; $('dlGo').focus(); };
+      const dEnter = () => { try { sessionStorage.setItem('bb-demo-in', '1'); } catch (e) {} $('vDemoLogin').hidden = true; window.__pratonton(); };
+      $('dlGo').addEventListener('click', dEnter);
+      ['dlEmail', 'dlPass'].forEach(k => $(k).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); dEnter(); } }));
+      document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => toast('Ini demo sahaja. Terus tekan Log masuk.')));
+      $('demoOut').hidden = false;
+      $('demoOut').addEventListener('click', () => { try { sessionStorage.removeItem('bb-demo-in'); } catch (e) {} dShow(); });
+      if (dIn()) window.__pratonton(); else dShow();
       $('demoBar').hidden = false;
       document.querySelector('.side-foot').hidden = true;
       $('month').disabled = true;
