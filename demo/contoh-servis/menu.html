@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Pandan &amp; Co. | Contoh Menu Digital</title>
+<meta name="description" content="Contoh menu digital dengan kod QR oleh Aleeyaa Studio. Nama kedai dan harga adalah rekaan.">
+<meta name="theme-color" content="#2F4A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #FBF7EF; --card: #FFFFFF; --ink: #2B2520; --muted: #7A6F64; --green: #2F4A3A; --green-l: #E4ECE3; --accent: #D98A3D; --line: #ECE4D6;
+    --head: "Fraunces", Georgia, serif; --sans: "DM Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .demo-bar { background: var(--ink); color: #FBF7EF; font-size: 12px; text-align: center; padding: 6px 10px; }
+  .demo-bar a { color: #F3C58F; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px; }
+
+  .top { background: var(--green); color: #fff; padding: 26px 0 70px; border-radius: 0 0 32px 32px; }
+  .shop { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; background: #F3E6C8; color: var(--green); display: grid; place-items: center; font: 700 26px var(--head); flex-shrink: 0; }
+  .shop h1 { font: 700 26px var(--head); line-height: 1.1; }
+  .shop p { font-size: 14px; opacity: .8; }
+  .status { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; background: rgba(255,255,255,.12); padding: 6px 12px; border-radius: 999px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7BE39A; }
+  .dot.closed { background: #F08A7E; }
+
+  .search { margin-top: -26px; position: relative; }
+  .search input { width: 100%; height: 52px; border-radius: 16px; border: 1px solid var(--line); background: #fff; padding: 0 16px 0 46px; font: 16px var(--sans); color: var(--ink); box-shadow: 0 10px 26px rgba(43,37,32,.08); }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .search svg { position: absolute; left: 16px; top: 16px; width: 20px; height: 20px; color: var(--muted); }
+
+  .tabs { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 14px 0 10px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 600 14px var(--sans); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .tab.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+  .cat { padding-top: 14px; scroll-margin-top: 64px; }
+  .cat h2 { font: 700 22px var(--head); margin: 8px 0 12px; display: flex; align-items: baseline; gap: 8px; }
+  .cat h2 small { font: 500 13px var(--sans); color: var(--muted); }
+  .items { display: grid; gap: 10px; }
+  .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+  .thumb { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-size: 30px; }
+  .item h3 { font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .item p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #FCEBD8; color: #A35A17; }
+  .tag.g { background: var(--green-l); color: var(--green); }
+  .price { font-weight: 700; font-size: 16px; white-space: nowrap; text-align: right; }
+  .price small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+  .empty { text-align: center; color: var(--muted); padding: 30px 0; }
+
+  .info { margin: 34px 0 20px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: grid; gap: 14px; }
+  .info h2 { font: 700 20px var(--head); }
+  .row { display: flex; gap: 12px; font-size: 14px; }
+  .row b { min-width: 92px; }
+  .row span { color: var(--muted); }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px var(--sans); text-decoration: none; border: 1px solid var(--green); color: var(--green); background: #fff; }
+  .btn.wa { background: #25D366; border-color: #25D366; color: #08321A; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0 40px; }
+  footer a { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="demo-bar">CONTOH / DEMO · nama kedai &amp; harga rekaan · oleh <a href="https://aleeyaa-studio.github.io/" target="_blank" rel="noopener">Aleeyaa Studio</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="shop">
+      <div class="logo" aria-hidden="true">P</div>
+      <div><h1>Pandan &amp; Co.</h1><p>Kopi · Kek · Makanan ringan</p></div>
+    </div>
+    <span class="status"><span class="dot" id="dot"></span><span id="statusText">Buka hari ini 8:00 pagi – 10:00 malam</span></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="q" placeholder="Cari menu… (cth: latte, kek)" aria-label="Cari menu">
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Kategori menu"></nav>
+  <div id="menu"></div>
+  <p class="empty" id="empty" hidden>Tak jumpa menu tu. Cuba perkataan lain.</p>
+
+  <section class="info" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">Info Kedai</h2>
+    <div class="row"><b>Waktu</b><span>Setiap hari, 8:00 pagi – 10:00 malam</span></div>
+    <div class="row"><b>Lokasi</b><span>Seksyen 13, Shah Alam (alamat contoh)</span></div>
+    <div class="row"><b>Bayaran</b><span>Tunai, kad &amp; e-wallet</span></div>
+    <div class="btns">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Seksyen%2013%20Shah%20Alam" target="_blank" rel="noopener">Arah ke kedai</a>
+      <a class="btn wa js-wa" data-msg="Hai Pandan & Co., saya nak order untuk ambil sendiri:">Order WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer>Menu digital oleh <a href="https://aleeyaa-studio.github.io/" target="_blank" rel="noopener">Aleeyaa Studio</a> · Contoh sahaja</footer>
+
+<script>
+  /* ===== TETAPAN MENU (tukar di sini sahaja) ===== */
+  // DEMO: guna nombor Aleeyaa Studio. Untuk pelanggan, tukar ke nombor kedai.
+  const WHATSAPP_NUMBER = "60139307238";
+  const JAM_BUKA = 8, JAM_TUTUP = 22; // 8 pagi – 10 malam
+  // tag: "Popular" / "Baru" / "Pedas" dll. Semua harga di bawah ialah REKAAN untuk demo.
+  const MENU = [
+    { cat: "Kopi", items: [
+      { name: "Kopi Pandan Latte", desc: "Espresso, susu segar & sirap pandan buatan sendiri", price: 11.9, icon: "☕", bg: "#E4ECE3", tags: ["Popular"] },
+      { name: "Americano", desc: "Panas atau ais", price: 8.5, icon: "☕", bg: "#F1E4D3" },
+      { name: "Spanish Latte", desc: "Manis lembut dengan susu pekat", price: 12.5, icon: "🥛", bg: "#F6EBDD" },
+      { name: "Kopi Gula Apong", desc: "Gula apong asli, rasa karamel", price: 12.9, icon: "🍯", bg: "#F7E2C4", tags: ["Baru"] }
+    ]},
+    { cat: "Minuman Sejuk", items: [
+      { name: "Matcha Latte", desc: "Matcha gred masakan dengan susu", price: 12.9, icon: "🍵", bg: "#E4ECE3" },
+      { name: "Teh Tarik Ais", desc: "Klasik, kurang manis boleh request", price: 6.5, icon: "🧋", bg: "#F1E4D3", tags: ["Popular"] },
+      { name: "Lemonade Asam Boi", desc: "Masam manis yang menyegarkan", price: 8.9, icon: "🍋", bg: "#FBF0C9" }
+    ]},
+    { cat: "Kek", items: [
+      { name: "Kek Pandan Gula Melaka", desc: "Sepotong · lembut & wangi", price: 9.9, icon: "🍰", bg: "#E4ECE3", tags: ["Popular"] },
+      { name: "Burnt Cheesecake", desc: "Sepotong · creamy", price: 12.9, icon: "🧀", bg: "#FBF0C9" },
+      { name: "Kek Coklat Moist", desc: "Sepotong · coklat pekat", price: 10.9, icon: "🍫", bg: "#F1E4D3" }
+    ]},
+    { cat: "Makanan Ringan", items: [
+      { name: "Croissant Mentega", desc: "Dibakar setiap pagi", price: 7.9, icon: "🥐", bg: "#F7E2C4" },
+      { name: "Roti Bakar Kaya", desc: "Kaya pandan & butter", price: 6.9, icon: "🍞", bg: "#E4ECE3" },
+      { name: "Mee Goreng Mamak", desc: "Telur mata, sedikit pedas", price: 11.9, icon: "🍜", bg: "#FCE3D6", tags: ["Pedas"] }
+    ]}
+  ];
+
+  /* ===== Kod di bawah tidak perlu diubah ===== */
+  const rm = (n) => "RM" + n.toFixed(2);
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const menuEl = document.getElementById("menu"), tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = MENU.map((c, i) => `<a class="tab${i ? "" : " active"}" href="#${slug(c.cat)}">${c.cat}</a>`).join("");
+  menuEl.innerHTML = MENU.map(c => `
+    <section class="cat" id="${slug(c.cat)}" data-cat>
+      <h2>${c.cat} <small>${c.items.length} pilihan</small></h2>
+      <div class="items">${c.items.map(it => `
+        <article class="item" data-text="${(it.name + " " + it.desc + " " + c.cat).toLowerCase()}">
+          <div class="thumb" style="background:${it.bg}" aria-hidden="true">${it.icon}</div>
+          <div><h3>${it.name}</h3><p>${it.desc}</p>${it.tags ? `<div class="tags">${it.tags.map(t => `<span class="tag${t === "Baru" ? " g" : ""}">${t}</span>`).join("")}</div>` : ""}</div>
+          <div class="price">${rm(it.price)}</div>
+        </article>`).join("")}</div>
+    </section>`).join("");
+
+  // Carian
+  document.getElementById("q").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    let any = false;
+    document.querySelectorAll("[data-cat]").forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll(".item").forEach(it => { const ok = !q || it.dataset.text.includes(q); it.hidden = !ok; if (ok) n++; });
+      sec.hidden = n === 0; if (n) any = true;
+    });
+    document.getElementById("empty").hidden = any;
+  });
+
+  // Tab aktif ikut scroll
+  const tabs = [...tabsEl.querySelectorAll(".tab")];
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) tabs.forEach(t => t.classList.toggle("active", t.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("[data-cat]").forEach(s => io.observe(s));
+
+  // Status buka/tutup (waktu Malaysia)
+  const h = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kuala_Lumpur" }).format(new Date());
+  if (h < JAM_BUKA || h >= JAM_TUTUP) {
+    document.getElementById("dot").classList.add("closed");
+    document.getElementById("statusText").textContent = "Tutup sekarang · buka 8:00 pagi";
+  }
+
+  document.querySelectorAll(".js-wa").forEach(a => { a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; });
+</script>
+</body>
+</html>
