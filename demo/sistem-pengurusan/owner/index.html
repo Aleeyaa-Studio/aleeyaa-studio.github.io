@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-MeCIQotvWn3oiCyBJXPZEbzmsBlfyekRmwx8hh7dUm8='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-l344gePZYc/dm/1cRhQDVJamlcSDGICR4FDiJuZq4zA='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -579,6 +579,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 .ck .doc td,.ck .doc th,#ckPrint .doc td{white-space:normal}
 .ck-pay{padding:10px 0;border-top:1px solid var(--line)}.ck-pay:first-of-type{border-top:0}
 .ck-pay .ck-bar{flex-wrap:wrap;align-items:center}
+.ck-warn{background:#fff4e5;border:1px solid #f0c27b;color:#7a4a00;border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:14px}
+.ck-tpl{padding:10px 0;border-top:1px solid var(--line)}.ck-tpl:first-of-type{border-top:0}
+.ck code{font-size:12px;word-break:break-word}
 </style>
 </head>
 <body>
@@ -2299,7 +2302,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   const optList = (arr, cur) => arr.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
 
   const S = { view: 'list', projects: [], customers: [], inquiries: [], q: '', f: '', cur: null, logs: [], setup: false, busy: false,
-    docs: [], docId: null, qf: null, set: null, tpl: {}, pays: [], invst: [], proofUrl: {} };
+    docs: [], docId: null, qf: null, set: null, tpl: {}, tplRows: [], pays: [], invst: [], proofUrl: {} };
   const cust = id => S.customers.find(c => c.id === id) || {};
   const msg = (t, bad) => { const m = panel.querySelector('[data-msg]'); if (m) { m.textContent = t || ''; m.className = 'msg' + (bad ? ' bad' : t ? ' ok' : ''); } };
   const dbErr = (error, what) => {
@@ -2337,7 +2340,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       const c = cust(p.customer_id);
       return `<button type="button" class="ck-card" data-ck="open" data-id="${esc(p.id)}"><div class="ck-top"><span class="muted num">${esc(p.project_no || '')}</span>${badge(p.status)}</div><div class="ck-name">${esc(p.name)}</div><div class="muted">${esc(c.name || '—')}${c.business_name ? ' · ' + esc(c.business_name) : ''}</div><div class="muted ck-meta">${esc(p.package || 'Pakej belum dipilih')} · ${esc(DBOPT[p.db_option] || 'Pilihan database belum dipilih')}${p.est_done_on ? ' · siap ' + esc(fd(p.est_done_on)) : ''}</div></button>`;
     }).join('');
-    return `${inq}<div class="card"><div class="ck-bar"><input class="in" id="ckQ" type="search" placeholder="Cari projek, client atau nombor" aria-label="Cari projek" value="${esc(S.q)}"><select class="in" id="ckF" aria-label="Tapis status"><option value="">Semua status</option>${optList(STATUSES, S.f)}</select><button class="btn" data-ck="new">+ Projek baharu</button></div>
+    return `${inq}<div class="card"><div class="ck-bar"><input class="in" id="ckQ" type="search" placeholder="Cari projek, client atau nombor" aria-label="Cari projek" value="${esc(S.q)}"><select class="in" id="ckF" aria-label="Tapis status"><option value="">Semua status</option>${optList(STATUSES, S.f)}</select><button class="btn" data-ck="new">+ Projek baharu</button><button class="btn ghost" data-ck="settings">Tetapan</button></div>
       ${rows.length ? `<div class="ck-grid">${cards}</div>` : `<p class="muted" style="margin:14px 0 0">${S.projects.length ? 'Tiada projek sepadan.' : 'Belum ada projek. Tekan + Projek baharu atau jadikan borang yang masuk sebagai projek.'}</p>`}</div>`;
   }
 
@@ -2504,9 +2507,85 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       ${docView(d)}${info}<div class="ck-bar" style="margin-top:12px">${acts.join('')}</div></div>${d.type === 'invoice' && st !== 'draft' ? payBox(d) : ''}${decide}${wa}${voidBox}`;
   }
 
+  /* ---------- Tetapan, mesej WhatsApp, eksport (1e) ---------- */
+  const TXT = [['biz_name', 'Nama perniagaan', 80, true], ['biz_wa', 'No. WhatsApp perniagaan', 30], ['biz_email', 'Emel perniagaan', 120], ['biz_url', 'Laman web', 200]];
+  const RMF = [['base_price_sen', 'Harga asas (RM)'], ['addon_price_sen', 'Harga add-on (RM)'], ['annual_fee_sen', 'Yuran tahunan (RM)']];
+  const NUMF = [['deposit_pct', 'Deposit (%)', 0, 100], ['quote_valid_days', 'Sebut harga sah (hari)', 1, 365], ['warranty_days', 'Waranti (hari)', 0, 3650], ['free_revisions', 'Semakan percuma (kali)', 0, 99]];
+  const TPLHELP = '{{client_name}} {{business_name}} {{project_name}} {{doc_no}} {{total}} {{deposit}} {{balance}} {{preview_url}} {{biz_name}}';
+  const strV = k => { const v = S.set && S.set[k]; return typeof v === 'string' ? v : ''; };
+  function viewSettings() {
+    const bankEmpty = !strV('bank_info').trim();
+    return `<div class="card"><button type="button" class="linkbtn" data-ck="back">← Balik ke senarai</button><h3 tabindex="-1" id="ckH">Tetapan</h3>
+      ${bankEmpty ? '<p class="ck-warn" role="alert">Maklumat akaun bank masih kosong. Isi dahulu sebelum mengeluarkan sebut harga kepada client, kerana dokumen yang dikeluarkan dikunci.</p>' : ''}
+      <p class="muted" style="margin:0 0 6px;font-size:13px">Perubahan hanya terpakai pada dokumen baharu. Dokumen yang sudah dikeluarkan tidak berubah.</p>
+      <form id="ckSet" novalidate>
+        <div class="row2">${TXT.slice(0, 2).map(([k, l, m]) => inp('s_' + k, l, strV(k), `maxlength="${m}"`)).join('')}</div>
+        <div class="row2">${TXT.slice(2).map(([k, l, m]) => inp('s_' + k, l, strV(k), `maxlength="${m}"`)).join('')}</div>
+        <label class="f" for="s_bank_info">Maklumat akaun bank (dipaparkan pada invois)</label><textarea class="in" id="s_bank_info" rows="4" maxlength="500" placeholder="Nama bank, nama akaun, nombor akaun">${E(strV('bank_info'))}</textarea>
+        <div class="row2">${RMF.slice(0, 2).map(([k, l]) => inp('s_' + k, l, fromSen(setNum(k, 0)), 'inputmode="decimal"')).join('')}</div>
+        <div class="row2">${inp('s_annual_fee_sen', RMF[2][1], fromSen(setNum('annual_fee_sen', 12000)), 'inputmode="decimal"')}${inp('s_deposit_pct', NUMF[0][1], String(setNum('deposit_pct', 50)), 'inputmode="numeric"')}</div>
+        <div class="row2">${NUMF.slice(1, 3).map(([k, l]) => inp('s_' + k, l, String(setNum(k, 0)), 'inputmode="numeric"')).join('')}</div>
+        <div class="row2">${inp('s_free_revisions', NUMF[3][1], String(setNum('free_revisions', 3)), 'inputmode="numeric"')}<div></div></div>
+        <label class="f" for="s_terms_text">Terma dan syarat (dipaparkan pada sebut harga)</label><textarea class="in" id="s_terms_text" rows="6" maxlength="4000">${E(strV('terms_text'))}</textarea>
+        <button class="btn full" style="margin-top:14px">Simpan tetapan</button><p class="msg" data-msg role="status"></p></form></div>
+      <div class="card"><h3>Mesej WhatsApp</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Tiada mesej dihantar sendiri. Mesej dibuka dalam WhatsApp untuk awak semak dahulu. Pemegang tempat: <code>${E(TPLHELP)}</code></p>
+        ${S.tplRows.length ? S.tplRows.map(t => `<form class="ck-tpl" data-key="${E(t.key)}" novalidate><label class="f" for="t_${E(t.key)}">${E(t.title)}</label><textarea class="in" id="t_${E(t.key)}" rows="4" maxlength="2000">${E(t.body)}</textarea><div class="ck-bar" style="margin-top:6px"><button class="btn sm">Simpan mesej</button><span class="msg" data-tmsg role="status"></span></div></form>`).join('') : '<p class="muted" style="margin:0">Tiada templat dijumpai.</p>'}</div>
+      <div class="card"><h3>Eksport data</h3><p class="muted" style="margin:0 0 10px;font-size:13px">Muat turun salinan JSON untuk simpanan sendiri: projek, client, dokumen, bayaran, tetapan dan mesej. Gambar bukti bayaran tidak termasuk.</p><button class="btn ghost" data-ck="export">Muat turun JSON</button><p class="msg" data-xmsg role="status"></p></div>`;
+  }
+  async function enterSettings() {
+    panel.innerHTML = '<p class="muted">Memuatkan…</p>';
+    const [s, t] = await Promise.all([run(() => sb.from('ck_settings').select('key,value')), run(() => sb.from('ck_templates').select('key,title,body').order('key'))]);
+    if ((s && s.error && s.error.expired) || (t && t.error && t.error.expired)) return;
+    if (s && s.error) toast(dbErr(s.error, 'muat tetapan'));
+    const set = {}; ((s && s.data) || []).forEach(x => { set[x.key] = x.value; });
+    const tpl = {}; S.tplRows = (t && t.data) || []; S.tplRows.forEach(x => { tpl[x.key] = x.body; });
+    S.set = set; S.tpl = tpl; S.view = 'set'; draw(); window.scrollTo(0, 0);
+  }
+  const intIn = (id, lo, hi) => { const t = panel.querySelector('#' + id).value.trim(); if (!/^\d+$/.test(t)) return NaN; const n = Number(t); return n >= lo && n <= hi ? n : NaN; };
+  async function saveSettings() {
+    if (S.busy) return; const rows = [];
+    for (const [k, l, m, req] of TXT) { const v = panel.querySelector('#s_' + k).value.trim(); if (req && !v) return msg(l + ' wajib diisi.', true); rows.push({ key: k, value: v }); }
+    for (const [k, l] of RMF) { const n = toSen(panel.querySelector('#s_' + k).value); if (!Number.isFinite(n) || n > 99999999) return msg(l + ': masukkan jumlah yang sah, cth. 150 atau 150.00.', true); rows.push({ key: k, value: n }); }
+    for (const [k, l, lo, hi] of NUMF) { const n = intIn('s_' + k, lo, hi); if (!Number.isFinite(n)) return msg(`${l}: nombor bulat ${lo} hingga ${hi}.`, true); rows.push({ key: k, value: n }); }
+    rows.push({ key: 'bank_info', value: panel.querySelector('#s_bank_info').value.trim() });
+    rows.push({ key: 'terms_text', value: panel.querySelector('#s_terms_text').value.trim() });
+    S.busy = true; const btn = panel.querySelector('#ckSet .btn'); btn.disabled = true; msg('Menyimpan…');
+    try {
+      const r = await run(() => sb.from('ck_settings').upsert(rows.map(x => ({ key: x.key, value: x.value, updated_at: new Date().toISOString() })), { onConflict: 'key' }));
+      if (r.error) { if (!r.error.expired) msg(dbErr(r.error, 'simpan tetapan'), true); return; }
+      rows.forEach(x => { S.set[x.key] = x.value; });
+      toast('Tetapan disimpan'); const w = panel.querySelector('.ck-warn'); if (w && rows.find(x => x.key === 'bank_info').value) w.remove(); msg('Disimpan.');
+    } finally { S.busy = false; btn.disabled = false; }
+  }
+  async function saveTemplate(form) {
+    if (S.busy) return; const key = form.dataset.key, body = form.querySelector('textarea').value.trim(), m = form.querySelector('[data-tmsg]');
+    const say = (t, bad) => { m.textContent = t; m.className = 'msg' + (bad ? ' bad' : ' ok'); };
+    if (!body) return say('Mesej tidak boleh kosong.', true);
+    S.busy = true; const btn = form.querySelector('.btn'); btn.disabled = true;
+    try {
+      const r = await run(() => sb.from('ck_templates').update({ body, updated_at: new Date().toISOString() }).eq('key', key));
+      if (r.error) { if (!r.error.expired) say(dbErr(r.error, 'simpan mesej'), true); return; }
+      S.tpl[key] = body; const row = S.tplRows.find(x => x.key === key); if (row) row.body = body; say('Disimpan.');
+    } finally { S.busy = false; btn.disabled = false; }
+  }
+  async function exportJson(btn) {
+    if (S.busy) return; S.busy = true; btn.disabled = true;
+    const xm = panel.querySelector('[data-xmsg]'); const say = (t, bad) => { xm.textContent = t; xm.className = 'msg' + (bad ? ' bad' : ' ok'); }; say('Menyediakan…');
+    try {
+      const T = ['ck_projects', 'ck_documents', 'ck_payments', 'ck_status_log', 'ck_activity', 'ck_settings', 'ck_templates', 'customers', 'inquiries'];
+      const rs = await Promise.all(T.map(t => run(() => sb.from(t).select('*'))));
+      if (rs.some(r => r && r.error && r.error.expired)) return;
+      const bad = T.filter((t, i) => !rs[i] || rs[i].error); if (bad.length) return say('Tak berjaya mengeksport: ' + bad.join(', ') + '. Tiada fail dimuat turun.', true);
+      const out = { exported_at: new Date().toISOString(), note: 'Eksport Client Kit. Gambar bukti bayaran tidak termasuk.' }; T.forEach((t, i) => { out[t] = rs[i].data || []; });
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'client-kit-' + todayMY() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      say('Fail dimuat turun (' + rs.reduce((n, r) => n + (r.data || []).length, 0) + ' rekod).');
+    } finally { S.busy = false; btn.disabled = false; }
+  }
+
   function draw() {
     document.documentElement.classList.remove('ck-printing');
-    const v = S.view === 'new' ? viewNew() : S.view === 'quote' && S.cur && S.qf ? viewQuote() : S.view === 'doc' && S.cur ? viewDoc() : S.view === 'detail' && S.cur ? viewDetail() : viewList();
+    const v = S.view === 'set' ? viewSettings() : S.view === 'new' ? viewNew() : S.view === 'quote' && S.cur && S.qf ? viewQuote() : S.view === 'doc' && S.cur ? viewDoc() : S.view === 'detail' && S.cur ? viewDetail() : viewList();
     panel.innerHTML = `<div class="ck">${v}</div>`;
     const h = panel.querySelector('#ckH'); if (h) h.focus({ preventScroll: true });
     if (S.view === 'quote') showSum();
@@ -2676,6 +2755,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     if (k === 'new') { S.view = 'new'; draw(); window.scrollTo(0, 0); }
     else if (k === 'back') { S.view = 'list'; S.cur = null; draw(); window.scrollTo(0, 0); }
     else if (k === 'open') openProject(b.dataset.id);
+    else if (k === 'settings') enterSettings();
+    else if (k === 'export') exportJson(b);
     else if (k === 'status') changeStatus();
     else if (k === 'inq') fromInquiry(b.dataset.id, b);
     else if (k === 'newquote') { S.qf = newQuoteForm(null); S.view = 'quote'; draw(); window.scrollTo(0, 0); }
@@ -2688,7 +2769,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     }
     else if (S.view === 'doc') docAction(k, b);
   });
-  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); else if (e.target.id === 'ckQuote') saveQuote(); else if (e.target.id === 'ckPay') savePayment(); });
+  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); else if (e.target.id === 'ckQuote') saveQuote(); else if (e.target.id === 'ckPay') savePayment(); else if (e.target.id === 'ckSet') saveSettings(); else if (e.target.classList.contains('ck-tpl')) saveTemplate(e.target); });
   panel.addEventListener('input', e => {
     if (S.view === 'quote' && e.target.closest('#ckQuote')) { readQ(); showSum(); return; }
     if (e.target.id === 'waMsg') { const a = panel.querySelector('#waGo'), d = S.docs.find(x => x.id === S.docId); if (a && d) a.href = waLink(d.snapshot.client.phone) + '?text=' + encodeURIComponent(e.target.value); return; }
