@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-l344gePZYc/dm/1cRhQDVJamlcSDGICR4FDiJuZq4zA='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-LHw6uGKT82I2oErvELtkOCojUZMAY2j7R2txihkWiN8='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -853,6 +853,10 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         <p class="muted" style="margin:0 0 12px;font-size:14px">Borang yang client isi di website. Tekan <b>Masuk jadual</b> untuk pindah ke Order.</p>
         <div class="olist" id="bgList"></div>
         <p class="empty" id="bgEmpty">Belum ada borang baru.</p>
+      </div>
+      <div class="card" id="ckSwitch" hidden><h3>Tab Projek</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:14px">Client dan projek, sebut harga, invois, bayaran dan resit. Hidupkan untuk tunjuk tab Projek di menu. Tetapan ini untuk peranti ini sahaja.</p>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="ckSwitchCb" style="width:22px;height:22px"> Tunjuk tab Projek</label>
       </div>
     </section>
 
@@ -2245,6 +2249,12 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   } catch (e) {}
   let on = false;
   try { on = localStorage.getItem('ck-on') === '1'; } catch (e) {}
+  const sw = document.getElementById('ckSwitch');
+  if (sw) {
+    sw.hidden = false;
+    const cb = sw.querySelector('input'); cb.checked = on;
+    cb.addEventListener('change', () => { try { if (cb.checked) localStorage.setItem('ck-on', '1'); else localStorage.removeItem('ck-on'); } catch (e) {} location.reload(); });
+  }
   if (!on) return;
   document.querySelectorAll('.ck-nav').forEach(el => { el.hidden = false; });
 
