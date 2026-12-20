@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-BTs5w9wYBOZO/G+ivWGSBhO9MpVeb4vMkgv2KzrAnyk='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-qYByZQfIkIS7lbX8uERASFaJnXv4SLMyEA03WL++cqk='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -558,6 +558,25 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 .ck .linkbtn{display:inline-flex;align-self:flex-start;background:none;border:0;box-shadow:none;padding:4px 0;margin:0 0 6px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;cursor:pointer}
 .ck .linkbtn:hover{color:var(--accent);text-decoration:underline}
 .ck a.btn{text-decoration:none}
+.ck-docs{display:grid;gap:8px;margin:0 0 4px}
+.ck-doc{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;text-align:left;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.ck-doc:hover{border-color:var(--accent)}
+.ck-doc .num{font-weight:800}
+.ck-badge[data-d=accepted]{background:#dff3e8;color:#1c6b47}.ck-badge[data-d=rejected],.ck-badge[data-d=void]{background:#f4e1e1;color:#8a2c2c}
+.ck-badge[data-d=superseded]{background:#ece8ea;color:#6d5960}.ck-badge[data-d=draft]{background:#fff0d6;color:#8a5a00}
+.ck-item{display:grid;grid-template-columns:1fr 64px 108px 40px;gap:8px;margin-bottom:8px;align-items:center}
+.ck-item .in{margin:0;min-width:0}
+@media (max-width:560px){.ck-item{grid-template-columns:70px 1fr 40px}.ck-item .q-l{grid-column:1/-1}}
+.ck-sum{margin-top:12px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;display:grid;gap:4px}
+.ck-sum>div{display:flex;justify-content:space-between;gap:12px}
+.ck-draft{background:#fff0d6;color:#8a5a00;text-align:center;font-weight:800;letter-spacing:.08em;font-size:12px;padding:6px}
+.ck .doc{margin:4px 0}
+#ckPrint{display:none}
+@page{size:A4;margin:14mm}
+@media print{html.ck-printing body>#ckPrint{display:block!important}html.ck-printing #mdl{display:none!important}#ckPrint .doc{border:0;border-radius:0}#ckPrint .ck-draft{display:block}}
+.ck .doc td:first-child{overflow-wrap:anywhere}
+@media (max-width:560px){.ck .doc table{table-layout:fixed}.ck .doc th,.ck .doc td{padding:8px 4px;font-size:12px}.ck .doc th:first-child,.ck .doc td:first-child{padding-left:10px}.ck .doc th:last-child,.ck .doc td:last-child{padding-right:10px}.ck .doc th:nth-child(2){width:11%}.ck .doc th:nth-child(3){width:25%}.ck .doc th:nth-child(4){width:27%}}
+.ck .doc td,.ck .doc th,#ckPrint .doc td{white-space:normal}
 </style>
 </head>
 <body>
@@ -2236,8 +2255,30 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     ck_tiada_sebut_harga_diterima: 'Status ini perlukan sebut harga yang sudah diterima client.',
     ck_deposit_belum_disahkan: 'Deposit belum disahkan. Status ini perlukan deposit yang sudah disahkan.',
     ck_baki_belum_disahkan: 'Baki belum disahkan sepenuhnya.',
-    ck_tarikh_serahan_kosong: 'Isi dan simpan Tarikh serahan sebenar dahulu.'
+    ck_tarikh_serahan_kosong: 'Isi dan simpan Tarikh serahan sebenar dahulu.',
+    ck_item_tidak_sah: 'Semak item: nama 1 hingga 120 aksara, kuantiti 1 hingga 99, harga sah.',
+    ck_nilai_negatif: 'Diskaun dan caj tambahan tidak boleh negatif.',
+    ck_jumlah_negatif: 'Diskaun melebihi jumlah. Jumlah tidak boleh negatif.',
+    ck_dokumen_asal_tiada: 'Sebut harga asal tidak dijumpai.',
+    ck_bukan_draf: 'Dokumen ini bukan draf lagi.',
+    ck_nama_pengesah_diperlukan: 'Isi nama orang yang mengesahkan.',
+    ck_tidak_boleh_putuskan: 'Hanya sebut harga yang sudah dikeluarkan boleh diputuskan.',
+    ck_jumlah_sifar: 'Jumlah invois ialah RM 0. Semak sebut harga.',
+    ck_sebab_diperlukan: 'Isi sebab pembatalan.',
+    ck_tidak_boleh_batal: 'Dokumen ini tidak boleh dibatalkan.',
+    ck_ada_bayaran: 'Invois ini sudah ada bayaran. Tidak boleh dibatalkan.',
+    ck_dokumen_terkunci: 'Dokumen sudah dikeluarkan dan terkunci.',
+    ck_invoice_once: 'Invois jenis ini sudah wujud untuk projek ini. Batalkan yang lama dahulu jika perlu.'
   };
+  const DT = { quotation: 'Sebut harga', invoice: 'Invois', receipt: 'Resit' };
+  const KIND = { deposit: 'Deposit', balance: 'Baki', full: 'Penuh' };
+  const DST = { draft: 'Draf', issued: 'Dikeluarkan', accepted: 'Diterima', rejected: 'Ditolak', superseded: 'Diganti', void: 'Dibatalkan' };
+  const VIA = { signed_paper: 'Kertas bertandatangan', signed_doc: 'Dokumen ditandatangani', whatsapp: 'Pengesahan WhatsApp', digital: 'Digital' };
+  const rmS = s => 'RM ' + (Number(s || 0) / 100).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const toSen = v => { const t = String(v == null ? '' : v).trim().replace(/^RM\s*/i, '').replace(/,/g, ''); if (t === '') return 0; if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN; const [a, b = ''] = t.split('.'); return Number(a) * 100 + Number((b + '00').slice(0, 2)); };
+  const fromSen = s => (s % 100 === 0 ? String(s / 100) : (s / 100).toFixed(2));
+  const E = x => esc(x == null ? '' : x);
+  const fill = (t, v) => String(t || '').replace(/\{\{(\w+)\}\}/g, (m, k) => (k in v ? v[k] : m));
   const BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
   const fd = s => { if (!s) return '—'; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${+d} ${BULAN[+m - 1]} ${y}`; };
   const ft = s => { const d = new Date(s); return isNaN(d) ? '' : `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -2245,7 +2286,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   const opt = (map, cur, blank) => (blank ? `<option value="">${esc(blank)}</option>` : '') + Object.entries(map).map(([k, v]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
   const optList = (arr, cur) => arr.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
 
-  const S = { view: 'list', projects: [], customers: [], inquiries: [], q: '', f: '', cur: null, logs: [], setup: false, busy: false };
+  const S = { view: 'list', projects: [], customers: [], inquiries: [], q: '', f: '', cur: null, logs: [], setup: false, busy: false,
+    docs: [], docId: null, qf: null, set: null, tpl: {} };
   const cust = id => S.customers.find(c => c.id === id) || {};
   const msg = (t, bad) => { const m = panel.querySelector('[data-msg]'); if (m) { m.textContent = t || ''; m.className = 'msg' + (bad ? ' bad' : t ? ' ok' : ''); } };
   const dbErr = (error, what) => {
@@ -2324,18 +2366,175 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
         <div class="row2">${inp('dRepo', 'Repository URL', p.repo_url, 'type="url" maxlength="300" placeholder="https://"')}<div><label class="f" for="dAcc">Status akses Aleeyaa</label><select class="in" id="dAcc">${opt(ACC, p.access_status)}</select></div></div>
         <label class="f" for="dTech">Catatan teknikal</label><textarea class="in" id="dTech" rows="3" maxlength="2000">${esc(p.tech_note || '')}</textarea>
         <button class="btn full" style="margin-top:14px">Simpan butiran</button><p class="msg" data-msg role="status"></p></form>
-      <div class="card"><h3>Sebut harga, invois dan bayaran</h3><p class="muted" style="margin:0">Akan ditambah dalam langkah seterusnya (1c dan 1d).</p></div>`;
+      ${docsCard()}`;
+  }
+
+  /* ---------- Sebut harga dan invois (1c) ---------- */
+  const setNum = (k, d) => { const v = S.set && S.set[k]; return typeof v === 'number' ? v : d; };
+  const acceptedQuote = () => S.docs.find(d => d.type === 'quotation' && d.status === 'accepted');
+  function docsCard() {
+    const acc = acceptedQuote();
+    const list = S.docs.length
+      ? `<div class="ck-docs">${S.docs.map(d => `<button type="button" class="ck-doc" data-ck="opendoc" data-id="${E(d.id)}"><span><b>${E(DT[d.type])}${d.kind ? ' ' + E(KIND[d.kind] || '') : ''}</b> ${E(d.doc_no || 'Draf')}${d.version > 1 ? ' v' + d.version : ''}</span><span class="ck-badge" data-d="${E(d.status)}">${E(DST[d.status] || d.status)}</span><span class="num">${E(rmS(d.type === 'receipt' ? d.total_sen : d.total_sen))}</span></button>`).join('')}</div>`
+      : '<p class="muted" style="margin:0 0 4px">Belum ada dokumen.</p>';
+    const inv = acc ? `<div class="ck-bar" style="margin-top:12px"><select class="in" id="mkKind" aria-label="Jenis invois">${opt(KIND, 'deposit')}</select><button class="btn ghost" data-ck="mkinv">Cipta invois</button></div>` : '<p class="muted" style="margin:10px 0 0;font-size:13px">Invois boleh dicipta selepas sebut harga ditandakan Diterima.</p>';
+    return `<div class="card"><h3>Sebut harga dan invois</h3>${list}<button class="btn" style="margin-top:12px" data-ck="newquote">+ Sebut harga baharu</button>${inv}
+      <p class="muted" style="margin:14px 0 0;font-size:13px">Bayaran dan resit akan ditambah dalam langkah seterusnya (1d).</p></div>`;
+  }
+
+  function docView(d) {
+    const sn = d.snapshot || {}, b = sn.biz || {}, c = sn.client || {}, p = sn.project || {}, inv = d.type === 'invoice';
+    const rows = (sn.items || []).map(i => `<tr><td>${E(i.label)}</td><td class="r">${E(i.qty)}</td><td class="r">${E(rmS(i.unit_sen))}</td><td class="r">${E(rmS(i.qty * i.unit_sen))}</td></tr>`).join('');
+    const line = (l, v, cls) => `<div${cls ? ` class="${cls}"` : ''}><span>${l}</span><b>${E(v)}</b></div>`;
+    let sum = '';
+    if (inv) {
+      sum = line('Jumlah sebut harga', rmS(sn.total_sen)) + line(`Invois ${E(KIND[sn.kind] || '')}`, rmS(sn.amount_sen), 'big');
+    } else {
+      sum = line('Jumlah kecil', rmS(sn.subtotal_sen)) + (sn.discount_sen > 0 ? line('Diskaun', '- ' + rmS(sn.discount_sen)) : '') + (sn.surcharge_sen > 0 ? line('Caj tambahan', rmS(sn.surcharge_sen)) : '')
+        + line('Jumlah', rmS(sn.total_sen), 'big') + line(`Deposit ${E(sn.deposit_pct)}%`, rmS(sn.deposit_sen)) + line('Baki', rmS(sn.balance_sen));
+    }
+    const managed = !inv && sn.annual_fee_sen ? `<p>Database diuruskan Aleeyaa Studio: yuran tahunan ${E(rmS(sn.annual_fee_sen))}${sn.first_year_included ? ' (tahun pertama termasuk dalam harga di atas)' : ''}.</p>` : '';
+    return `<div class="doc">${d.status === 'draft' ? '<div class="ck-draft">DRAF · belum dikeluarkan</div>' : ''}${d.status === 'void' ? '<div class="ck-draft">DIBATALKAN</div>' : ''}
+      <div class="doc-h"><div class="bz"><img src="logo.png" alt=""><div><b>${E(b.name)}</b><small>WhatsApp ${E(b.wa)}${b.email ? ' · ' + E(b.email) : ''}</small></div></div>
+      <div class="doc-t"><h4>${inv ? 'INVOIS' : 'SEBUT HARGA'}</h4><small>${E(d.doc_no || 'Draf')}${d.version > 1 ? ' · versi ' + d.version : ''}</small>${d.issued_at ? `<small>Tarikh: ${E(fd(d.issued_at))}</small>` : ''}${!inv && d.valid_until ? `<small>Sah hingga: ${E(fd(d.valid_until))}</small>` : ''}${inv && sn.quotation_no ? `<small>Rujukan: ${E(sn.quotation_no)}</small>` : ''}</div></div>
+      <div class="doc-b"><div><small>Untuk</small><b>${E(c.name)}</b>${c.business ? `<div>${E(c.business)}</div>` : ''}${c.phone ? `<div>${E(c.phone)}</div>` : ''}</div><div><small>Projek</small><b>${E(p.name)}</b><div>${E(p.no)}${p.package ? ' · ' + E(p.package) : ''}</div></div></div>
+      <table><thead><tr><th>Item</th><th class="r">Bil.</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="doc-s">${sum}</div>
+      <div class="doc-f">${managed}${sn.note ? `<p>${E(sn.note)}</p>` : ''}${b.bank_info ? `<p><b>Maklumat bayaran:</b><br>${E(b.bank_info).replace(/\n/g, '<br>')}</p>` : ''}${sn.terms_text ? `<p>${E(sn.terms_text).replace(/\n/g, '<br>')}</p>` : ''}</div></div>`;
+  }
+
+  function waText(d) {
+    const sn = d.snapshot || {}, c = sn.client || {}, p = sn.project || {};
+    const v = { client_name: c.name || '', business_name: c.business || '', project_name: p.name || '', doc_no: d.doc_no || '', preview_url: (S.cur && S.cur.preview_url) || '', biz_name: (sn.biz || {}).name || '' };
+    if (d.type === 'quotation') { v.total = rmS(sn.total_sen); v.deposit = rmS(sn.deposit_sen); v.balance = rmS(sn.balance_sen); return fill(S.tpl.hantar_sebut_harga || 'Hai {{client_name}}! Ini sebut harga {{doc_no}} untuk {{project_name}}. Jumlah: {{total}}', v); }
+    const a = rmS(sn.amount_sen); v.total = v.deposit = v.balance = a;
+    const t = sn.kind === 'balance' ? S.tpl.peringatan_baki : sn.kind === 'deposit' ? S.tpl.peringatan_deposit : '';
+    return (t ? fill(t, v) : `Hai ${v.client_name}! Ini invois untuk ${v.project_name}. Jumlah: ${a}.`) + `\nNo. invois: ${v.doc_no}`;
+  }
+
+  const rowHtml = (it, i) => `<div class="ck-item" data-i="${i}"><input class="in q-l" placeholder="Nama item" maxlength="120" aria-label="Nama item" value="${E(it.label)}"><input class="in q-n" type="number" inputmode="numeric" min="1" max="99" aria-label="Kuantiti" value="${E(it.qty)}"><input class="in q-u" inputmode="decimal" placeholder="Harga RM" aria-label="Harga seunit dalam RM" value="${E(it.price)}"><button type="button" class="btn ghost sm" data-ck="rmitem" data-i="${i}" aria-label="Buang item">✕</button></div>`;
+  function viewQuote() {
+    const f = S.qf, p = S.cur;
+    return `<form class="card ck-form" id="ckQuote" novalidate><button type="button" class="linkbtn" data-ck="todetail">← Balik ke projek</button>
+      <h3 tabindex="-1" id="ckH">${f.replaces ? 'Sebut harga versi baharu' : 'Sebut harga baharu'}</h3><p class="muted" style="margin:0 0 6px">${E(p.project_no)} · ${E(p.name)}</p>
+      <div id="qItems">${f.items.map(rowHtml).join('')}</div>
+      <div class="ck-bar" style="margin:8px 0 4px"><button type="button" class="btn ghost sm" data-ck="addaddon">+ Add-on (${E(rmS(setNum('addon_price_sen', 2000)))})</button><button type="button" class="btn ghost sm" data-ck="additem">+ Item lain</button></div>
+      <div class="row2"><div><label class="f" for="qDisc">Diskaun (RM)</label><input class="in" id="qDisc" inputmode="decimal" value="${E(f.discount)}"></div><div><label class="f" for="qSur">Caj tambahan (RM)</label><input class="in" id="qSur" inputmode="decimal" value="${E(f.surcharge)}"></div></div>
+      <label class="f" for="qNote">Catatan pada sebut harga (pilihan)</label><textarea class="in" id="qNote" rows="2" maxlength="500">${E(f.note)}</textarea>
+      <div class="ck-sum" id="qSum" aria-live="polite"></div>
+      <button class="btn full" style="margin-top:14px">Simpan sebagai draf</button><p class="msg" data-msg role="status"></p></form>`;
+  }
+  function readQ() {
+    const f = S.qf; if (!f || !panel.querySelector('#ckQuote')) return;
+    f.items = [...panel.querySelectorAll('.ck-item')].map(r => ({ label: r.querySelector('.q-l').value, qty: r.querySelector('.q-n').value, price: r.querySelector('.q-u').value }));
+    f.discount = panel.querySelector('#qDisc').value; f.surcharge = panel.querySelector('#qSur').value; f.note = panel.querySelector('#qNote').value;
+  }
+  function calcQ() {
+    const f = S.qf; let sub = 0, bad = false;
+    for (const it of f.items) { const u = toSen(it.price), n = Number(it.qty); if (it.price.trim() === '' || Number.isNaN(u) || !Number.isInteger(n) || n < 1 || n > 99 || !it.label.trim()) bad = true; else sub += n * u; }
+    const d = toSen(f.discount), s = toSen(f.surcharge); if (Number.isNaN(d) || Number.isNaN(s)) bad = true;
+    const total = sub - (d || 0) + (s || 0); if (total < 0) bad = true;
+    const pct = setNum('deposit_pct', 50), dep = Math.floor((total * pct + 50) / 100);
+    return { sub, d: d || 0, s: s || 0, total, dep, bal: total - dep, pct, bad };
+  }
+  function showSum() {
+    const el = panel.querySelector('#qSum'); if (!el) return; const c = calcQ();
+    el.innerHTML = c.bad ? '<span class="muted">Lengkapkan item dan harga untuk lihat jumlah.</span>' : `<div><span>Jumlah kecil</span><b>${E(rmS(c.sub))}</b></div><div><span>Jumlah</span><b>${E(rmS(c.total))}</b></div><div><span>Deposit ${c.pct}%</span><b>${E(rmS(c.dep))}</b></div><div><span>Baki</span><b>${E(rmS(c.bal))}</b></div><div class="muted" style="font-size:12px">Anggaran sahaja. Jumlah muktamad dikira oleh pangkalan data.</div>`;
+  }
+  function newQuoteForm(replaceDoc) {
+    const p = S.cur;
+    if (replaceDoc) {
+      const sn = replaceDoc.snapshot || {};
+      return { replaces: replaceDoc.id, items: (sn.items || []).map(i => ({ label: i.label, qty: String(i.qty), price: fromSen(i.unit_sen) })), discount: sn.discount_sen ? fromSen(sn.discount_sen) : '', surcharge: sn.surcharge_sen ? fromSen(sn.surcharge_sen) : '', note: sn.note || '' };
+    }
+    return { replaces: null, items: [{ label: 'Pakej ' + (p.package || 'Basic'), qty: '1', price: fromSen(setNum('base_price_sen', 15000)) }], discount: '', surcharge: '', note: '' };
+  }
+
+  function viewDoc() {
+    const d = S.docs.find(x => x.id === S.docId); if (!d) return viewDetail();
+    const sn = d.snapshot || {}, q = d.type === 'quotation', st = d.status;
+    const live = st === 'issued' || st === 'accepted' || st === 'rejected';
+    const acts = [];
+    if (st === 'draft') acts.push('<button class="btn" data-ck="issue">Keluarkan dokumen</button>', '<button class="btn ghost" data-ck="deldraft">Padam draf</button>');
+    if (live || st === 'superseded') acts.push('<button class="btn ghost" data-ck="print">Cetak / simpan PDF</button>');
+    if (q && live) acts.push('<button class="btn ghost" data-ck="newver">Versi baharu</button>');
+    const decide = q && st === 'issued' ? `<div class="card ck-form"><h3>Keputusan client</h3><p class="muted" style="margin:0 0 6px;font-size:13px">Rekod hanya selepas client benar-benar bersetuju, dengan bukti.</p>
+      <div class="row2"><div><label class="f" for="dcBy">Nama yang mengesahkan</label><input class="in" id="dcBy" maxlength="80"></div><div><label class="f" for="dcVia">Cara pengesahan</label><select class="in" id="dcVia">${opt(VIA, 'whatsapp')}</select></div></div>
+      <label class="f" for="dcNote">Catatan bukti (pilihan)</label><input class="in" id="dcNote" maxlength="500">
+      <div class="ck-bar" style="margin-top:12px"><button class="btn" data-ck="decide" data-d="accepted">Tandakan Diterima</button><button class="btn ghost" data-ck="decide" data-d="rejected">Tandakan Ditolak</button></div><p class="msg" data-msg role="status"></p></div>` : '';
+    const wa = (st === 'issued' || st === 'accepted') && waLink(sn.client && sn.client.phone) ? `<div class="card"><h3>Hantar melalui WhatsApp</h3><p class="muted" style="margin:0 0 6px;font-size:13px">Mesej tidak dihantar automatik. Semak dahulu, kemudian tekan butang. Lampirkan PDF secara manual.</p>
+      <textarea class="in" id="waMsg" rows="6" maxlength="2000" aria-label="Mesej WhatsApp">${E(waText(d))}</textarea><a class="btn ghost" id="waGo" style="margin-top:10px" target="_blank" rel="noopener" href="${E(waLink(sn.client.phone) + '?text=' + encodeURIComponent(waText(d)))}">Buka WhatsApp</a></div>` : '';
+    const voidBox = live && d.type !== 'receipt' ? `<div class="card ck-form"><h3>Batalkan dokumen</h3><label class="f" for="vdWhy">Sebab</label><input class="in" id="vdWhy" maxlength="300"><button class="btn ghost" style="margin-top:10px" data-ck="void">Batalkan dokumen ini</button></div>` : '';
+    const info = st === 'accepted' || st === 'rejected' ? `<p class="muted" style="margin:10px 0 0">${st === 'accepted' ? 'Diterima' : 'Ditolak'} oleh ${E(d.decision_by)} (${E(VIA[d.decision_via] || '')}) · ${E(ft(d.decided_at))}${d.decision_note ? ' · ' + E(d.decision_note) : ''}</p>` : st === 'void' ? `<p class="muted" style="margin:10px 0 0">Dibatalkan: ${E(d.void_reason)}</p>` : '';
+    return `<div class="card"><button type="button" class="linkbtn" data-ck="todetail">← Balik ke projek</button>
+      <div class="ck-top" style="margin:6px 0 10px"><h3 tabindex="-1" id="ckH" style="margin:0">${E(DT[d.type])} ${E(d.doc_no || '(draf)')}</h3><span class="ck-badge" data-d="${E(st)}">${E(DST[st] || st)}</span></div>
+      ${docView(d)}${info}<div class="ck-bar" style="margin-top:12px">${acts.join('')}</div></div>${decide}${wa}${voidBox}`;
   }
 
   function draw() {
-    panel.innerHTML = `<div class="ck">${S.view === 'new' ? viewNew() : S.view === 'detail' && S.cur ? viewDetail() : viewList()}</div>`;
+    document.documentElement.classList.remove('ck-printing');
+    const v = S.view === 'new' ? viewNew() : S.view === 'quote' && S.cur && S.qf ? viewQuote() : S.view === 'doc' && S.cur ? viewDoc() : S.view === 'detail' && S.cur ? viewDetail() : viewList();
+    panel.innerHTML = `<div class="ck">${v}</div>`;
     const h = panel.querySelector('#ckH'); if (h) h.focus({ preventScroll: true });
+    if (S.view === 'quote') showSum();
   }
   async function enter() { S.view = 'list'; S.cur = null; S.q = ''; S.f = ''; panel.innerHTML = '<p class="muted">Memuatkan…</p>'; if (await load()) draw(); }
   async function openProject(id) {
     S.cur = S.projects.find(p => p.id === id) || null; if (!S.cur) return;
     const r = await run(() => sb.from('ck_status_log').select('from_status,to_status,at').eq('project_id', id).order('at', { ascending: false }).order('id', { ascending: false }));
-    S.logs = (r && r.data) || []; S.view = 'detail'; draw(); window.scrollTo(0, 0);
+    S.logs = (r && r.data) || [];
+    if (!S.set) await loadMeta();
+    await loadDocs(id); S.view = 'detail'; draw(); window.scrollTo(0, 0);
+  }
+  async function loadMeta() {
+    const [s, t] = await Promise.all([run(() => sb.from('ck_settings').select('key,value')), run(() => sb.from('ck_templates').select('key,body'))]);
+    const set = {}; ((s && s.data) || []).forEach(x => { set[x.key] = x.value; });
+    const tpl = {}; ((t && t.data) || []).forEach(x => { tpl[x.key] = x.body; });
+    S.set = set; S.tpl = tpl;
+  }
+  async function loadDocs(pid) {
+    const r = await run(() => sb.from('ck_documents').select('*').eq('project_id', pid).order('created_at', { ascending: false }));
+    if (r && r.error && !r.error.expired) toast(dbErr(r.error, 'muat dokumen'));
+    S.docs = ((r && r.data) || []).slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || b.version - a.version);
+  }
+  // Panggil fungsi pangkalan data; kembalikan hasil atau null (mesej ralat sudah dipaparkan)
+  async function call(name, args, what) {
+    if (S.busy) return null; S.busy = true;
+    try {
+      const r = await run(() => sb.rpc(name, args));
+      if (r.error) { if (!r.error.expired) toast(dbErr(r.error, what)); return null; }
+      return { data: r.data };
+    } finally { S.busy = false; }
+  }
+  async function afterDoc(id) { await loadDocs(S.cur.id); S.docId = id || S.docId; S.view = 'doc'; draw(); window.scrollTo(0, 0); }
+  async function saveQuote() {
+    readQ(); const f = S.qf, c = calcQ();
+    if (c.bad) { msg('Semak item, kuantiti, harga, diskaun dan caj. Jumlah tidak boleh negatif.', true); return; }
+    const items = f.items.map(i => ({ label: i.label.trim(), qty: Number(i.qty), unit_sen: toSen(i.price) }));
+    const r = await call('ck_create_quotation', { p_project: S.cur.id, p_items: items, p_discount_sen: c.d, p_surcharge_sen: c.s, p_note: f.note.trim() || null, p_replaces: f.replaces || null }, 'simpan sebut harga');
+    if (r) { toast('Draf sebut harga disimpan'); await afterDoc(r.data); }
+  }
+  function printDoc(d) {
+    let r = document.getElementById('ckPrint'); if (!r) { r = document.createElement('div'); r.id = 'ckPrint'; document.body.appendChild(r); }
+    r.innerHTML = docView(d); document.documentElement.classList.add('ck-printing');
+    const done = () => { document.documentElement.classList.remove('ck-printing'); r.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done); window.print();
+  }
+  async function docAction(k, b) {
+    const d = S.docs.find(x => x.id === S.docId), gv = id => { const e = panel.querySelector('#' + id); return e ? e.value.trim() : ''; };
+    if (k === 'issue') { const r = await call('ck_issue_document', { p_id: d.id }, 'keluarkan dokumen'); if (r) { toast('Dikeluarkan: ' + r.data); await afterDoc(d.id); } }
+    else if (k === 'deldraft') {
+      if (!window.confirm('Padam draf ini? Ia tidak boleh dikembalikan.')) return;
+      if (S.busy) return; S.busy = true;
+      try { const r = await run(() => sb.from('ck_documents').delete().eq('id', d.id)); if (r.error) { if (!r.error.expired) toast(dbErr(r.error, 'padam draf')); return; } toast('Draf dipadam'); await loadDocs(S.cur.id); S.view = 'detail'; draw(); } finally { S.busy = false; }
+    }
+    else if (k === 'decide') {
+      const r = await call('ck_record_decision', { p_id: d.id, p_decision: b.dataset.d, p_by: gv('dcBy'), p_via: gv('dcVia'), p_note: gv('dcNote') || null }, 'rekod keputusan');
+      if (r) { toast(b.dataset.d === 'accepted' ? 'Sebut harga ditandakan Diterima' : 'Sebut harga ditandakan Ditolak'); await afterDoc(d.id); }
+    }
+    else if (k === 'void') { const r = await call('ck_void_document', { p_id: d.id, p_reason: gv('vdWhy') }, 'batalkan dokumen'); if (r) { toast('Dokumen dibatalkan'); await afterDoc(d.id); } }
+    else if (k === 'print') printDoc(d);
+    else if (k === 'newver') { S.qf = newQuoteForm(d); S.view = 'quote'; draw(); window.scrollTo(0, 0); }
   }
   const val = id => panel.querySelector('#' + id).value.trim();
   const nul = v => (v === '' ? null : v);
@@ -2408,9 +2607,20 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     else if (k === 'open') openProject(b.dataset.id);
     else if (k === 'status') changeStatus();
     else if (k === 'inq') fromInquiry(b.dataset.id, b);
+    else if (k === 'newquote') { S.qf = newQuoteForm(null); S.view = 'quote'; draw(); window.scrollTo(0, 0); }
+    else if (k === 'todetail') { S.view = 'detail'; draw(); window.scrollTo(0, 0); }
+    else if (k === 'opendoc') { S.docId = b.dataset.id; S.view = 'doc'; draw(); window.scrollTo(0, 0); }
+    else if (k === 'additem' || k === 'addaddon') { readQ(); S.qf.items.push(k === 'addaddon' ? { label: 'Add-on', qty: '1', price: fromSen(setNum('addon_price_sen', 2000)) } : { label: '', qty: '1', price: '' }); draw(); }
+    else if (k === 'rmitem') { readQ(); if (S.qf.items.length > 1) S.qf.items.splice(Number(b.dataset.i), 1); draw(); }
+    else if (k === 'mkinv') {
+      call('ck_create_invoice', { p_project: S.cur.id, p_kind: panel.querySelector('#mkKind').value }, 'cipta invois').then(r => { if (r) { toast('Draf invois dicipta'); afterDoc(r.data); } });
+    }
+    else if (S.view === 'doc') docAction(k, b);
   });
-  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); });
+  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); else if (e.target.id === 'ckQuote') saveQuote(); });
   panel.addEventListener('input', e => {
+    if (S.view === 'quote' && e.target.closest('#ckQuote')) { readQ(); showSum(); return; }
+    if (e.target.id === 'waMsg') { const a = panel.querySelector('#waGo'), d = S.docs.find(x => x.id === S.docId); if (a && d) a.href = waLink(d.snapshot.client.phone) + '?text=' + encodeURIComponent(e.target.value); return; }
     if (e.target.id === 'ckQ') { S.q = e.target.value; const pos = e.target.selectionStart; draw(); const q = panel.querySelector('#ckQ'); q.focus(); q.setSelectionRange(pos, pos); }
   });
   panel.addEventListener('change', e => {
