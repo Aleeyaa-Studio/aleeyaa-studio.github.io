@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-MZCMMqmJ/62noI5LwWSH1rNzAZyNcLlozep5AhhQxR0='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-BTs5w9wYBOZO/G+ivWGSBhO9MpVeb4vMkgv2KzrAnyk='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -533,6 +533,31 @@ html[data-theme=gula] .solo .pin-card,html[data-theme=gula] .solo .login-card,ht
 html[data-theme=gula] .pin-card .key{background:#FFF1EC;border-color:#F6D9D2;color:var(--ink)}
 html[data-theme=gula] .pin-card .key:hover{background:var(--soft)}
 html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
+/* Client Kit: tab Projek. Guna pemboleh ubah tema sedia ada. */
+.ck{display:flex;flex-direction:column;gap:16px}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ck-bar .in{flex:1 1 200px;width:auto}
+.ck-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:900px){.ck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ck-card{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--ink);box-shadow:none;transition:border-color .15s,transform .15s}
+.ck-card:hover{border-color:var(--accent-2);transform:translateY(-1px)}
+.ck-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ck-name{font-family:var(--disp);font-weight:700;font-size:17px;margin:2px 0}
+.ck-meta{font-size:13px;margin-top:4px}
+.ck-badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.ck-badge[data-s="Completed"]{background:var(--ink);color:var(--paper)}
+.ck-badge[data-s="Cancelled"],.ck-badge[data-s="On Hold"]{background:transparent;color:var(--mute)}
+.ck-inqrow{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.ck-inqrow:first-of-type{border-top:0}
+.ck-clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.ck-log{margin:0;padding-left:18px}.ck-log li{margin:4px 0}
+.ck .btn.sm{padding:9px 16px;font-size:14px}
+.ck .row2{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media (min-width:700px){.ck .row2{grid-template-columns:1fr 1fr}}
+.ck textarea.in{resize:vertical}
+.ck .linkbtn{display:inline-flex;align-self:flex-start;background:none;border:0;box-shadow:none;padding:4px 0;margin:0 0 6px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none;cursor:pointer}
+.ck .linkbtn:hover{color:var(--accent);text-decoration:underline}
+.ck a.btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -655,6 +680,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     <button class="nav" data-tab="laporan"><svg class="i"><use href="#ic-chart"/></svg>Laporan</button>
     <div class="grp">Tetapan</div>
     <button class="nav" data-tab="tema"><svg class="i"><use href="#ic-palette"/></svg>Tema</button>
+    <div class="grp ck-nav" hidden>Studio</div>
+    <button class="nav ck-nav" data-tab="projek" hidden><svg class="i"><use href="#ic-users"/></svg>Projek</button>
     <div class="side-foot"><span id="who"></span><div class="row"><button id="lockNow">🔒 Kunci</button><button id="logout">Log keluar</button></div></div>
   </nav>
 
@@ -950,6 +977,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       </div>
     </section>
 
+    <section data-panel="projek" id="ckPanel" hidden><p class="muted">Client Kit belum dihidupkan.</p></section>
+
     <!-- Tema -->
     <section data-panel="tema" hidden>
       <div class="card">
@@ -1039,7 +1068,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     menu: ['Produk', 'Senarai produk digital dan harga.'],
     stok: ['Stok', 'Baki unit dalam stok.'],
     pelanggan: ['Pelanggan', 'Senarai pelanggan dan jumlah belian.'],
-    borang: ['Borang', 'Borang yang client isi di website.']
+    borang: ['Borang', 'Borang yang client isi di website.'],
+    projek: ['Projek', 'Client dan projek Aleeyaa Studio.']
   };
   const NEW_TABS = ['order', 'kalendar', 'kos', 'menu', 'stok', 'pelanggan'];
   let curTab = 'dashboard', needSetup = false;
@@ -1057,7 +1087,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     });
     $('pTitle').textContent = TABS[tab][0]; $('pSub').textContent = TABS[tab][1];
     curTab = tab;
-    $('monthBox').hidden = ['tema', 'menu', 'kos', 'pelanggan', 'borang'].includes(tab);
+    if (typeof window.__ckShow === 'function') window.__ckShow(tab);
+    $('monthBox').hidden = ['tema', 'menu', 'kos', 'pelanggan', 'borang', 'projek'].includes(tab);
     $('setupNote').hidden = !(needSetup && NEW_TABS.includes(tab));
     $('pTitle').parentElement.parentElement.classList.toggle('dash', tab === 'dashboard');
     setMenu(false);
@@ -1151,6 +1182,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     return res;
   }
   const errText = (err, what) => `Tak berjaya ${what}${err && err.code ? ' (kod ' + err.code + ')' : ''}. Cuba lagi.`;
+  window.__app = Object.freeze({ sb, esc, toast, go, $, run, errText, DEMO }); // untuk modul Client Kit (tab Projek)
 
   async function route(session) {
     if (!session) {
@@ -2172,6 +2204,220 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     if (ev === 'SIGNED_IN' && /access_token|error/.test(location.hash)) history.replaceState(null, '', location.pathname);
     if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') setTimeout(() => route(session), 0);
   });
+})();
+</script>
+<script>
+/* Client Kit (Langkah 1b): tab Projek. Modul berasingan; skrip app asal hanya mendedahkan window.__app.
+   Hidup hanya jika CK_ENABLED = true DAN owner buka ?ck=1 sekali (disimpan di peranti ini; ?ck=0 untuk matikan).
+   Set CK_ENABLED = false pada salinan app untuk client. Tiada rahsia di sini; data dalam Supabase (RLS owner sahaja). */
+(() => {
+  'use strict';
+  const CK_ENABLED = true;
+  const A = window.__app;
+  if (!CK_ENABLED || !A || A.DEMO) return;
+  try {
+    if (/[?&]ck=1(&|$)/.test(location.search)) localStorage.setItem('ck-on', '1');
+    if (/[?&]ck=0(&|$)/.test(location.search)) localStorage.removeItem('ck-on');
+  } catch (e) {}
+  let on = false;
+  try { on = localStorage.getItem('ck-on') === '1'; } catch (e) {}
+  if (!on) return;
+  document.querySelectorAll('.ck-nav').forEach(el => { el.hidden = false; });
+
+  const { sb, esc, toast, run, errText } = A;
+  const panel = document.getElementById('ckPanel');
+  const STATUSES = ['New Enquiry', 'In Discussion', 'Awaiting Details', 'Quotation Sent', 'Awaiting Deposit', 'Confirmed',
+    'In Development', 'Client Review', 'Revision', 'Final Testing', 'Awaiting Final Payment', 'Ready for Handover',
+    'Completed', 'On Hold', 'Cancelled'];
+  const DBOPT = { client_owned: 'Client-owned', aleeyaa_managed: 'Aleeyaa-managed' };
+  const PROV = { supabase: 'Supabase', cloudflare_d1: 'Cloudflare D1', other: 'Lain-lain' };
+  const ACC = { none: 'Tiada akses', aleeyaa_has_access: 'Aleeyaa ada akses', access_revoked: 'Akses ditarik balik' };
+  const ERR = {
+    ck_tiada_sebut_harga_diterima: 'Status ini perlukan sebut harga yang sudah diterima client.',
+    ck_deposit_belum_disahkan: 'Deposit belum disahkan. Status ini perlukan deposit yang sudah disahkan.',
+    ck_baki_belum_disahkan: 'Baki belum disahkan sepenuhnya.',
+    ck_tarikh_serahan_kosong: 'Isi dan simpan Tarikh serahan sebenar dahulu.'
+  };
+  const BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  const fd = s => { if (!s) return '—'; const [y, m, d] = String(s).slice(0, 10).split('-'); return `${+d} ${BULAN[+m - 1]} ${y}`; };
+  const ft = s => { const d = new Date(s); return isNaN(d) ? '' : `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  const waLink = ph => { let d = String(ph || '').replace(/\D/g, ''); if (d.length < 8) return ''; if (d[0] === '0') d = '6' + d; return 'https://wa.me/' + d; };
+  const opt = (map, cur, blank) => (blank ? `<option value="">${esc(blank)}</option>` : '') + Object.entries(map).map(([k, v]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  const optList = (arr, cur) => arr.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+
+  const S = { view: 'list', projects: [], customers: [], inquiries: [], q: '', f: '', cur: null, logs: [], setup: false, busy: false };
+  const cust = id => S.customers.find(c => c.id === id) || {};
+  const msg = (t, bad) => { const m = panel.querySelector('[data-msg]'); if (m) { m.textContent = t || ''; m.className = 'msg' + (bad ? ' bad' : t ? ' ok' : ''); } };
+  const dbErr = (error, what) => {
+    const t = String((error && (error.message || error.details)) || '');
+    for (const k of Object.keys(ERR)) if (t.includes(k)) return ERR[k];
+    return errText(error, what);
+  };
+  const missingTable = e => !!e && (e.code === '42P01' || e.code === 'PGRST205' || /ck_projects/.test(e.message || '') && /not find|does not exist/i.test(e.message || ''));
+
+  async function load() {
+    const [p, c, i] = await Promise.all([
+      run(() => sb.from('ck_projects').select('*').order('created_at', { ascending: false })),
+      run(() => sb.from('customers').select('id,name,phone,business_name,email').order('name')),
+      run(() => sb.from('inquiries').select('id,created_at,name,phone,biz,want,details').order('created_at', { ascending: false }))
+    ]);
+    if (p.error && p.error.expired) return false;
+    S.setup = missingTable(p.error);
+    if (p.error && !S.setup) { toast(dbErr(p.error, 'muat projek')); }
+    S.projects = p.data || []; S.customers = (c && c.data) || []; S.inquiries = (i && i.data) || [];
+    return true;
+  }
+
+  function badge(s) { return `<span class="ck-badge" data-s="${esc(s)}">${esc(s)}</span>`; }
+
+  function viewList() {
+    if (S.setup) {
+      return `<div class="card"><h3>Client Kit belum disediakan</h3><p class="muted" style="margin:0">Jadual Client Kit belum ada dalam Supabase. Jalankan fail SQL Client Kit Langkah 1 pada projek yang betul (selepas backup), kemudian buka semula tab ini.</p></div>`;
+    }
+    const q = S.q.trim().toLowerCase();
+    const rows = S.projects.filter(p => (!S.f || p.status === S.f) && (!q || [p.name, p.project_no, cust(p.customer_id).name, cust(p.customer_id).business_name].some(x => String(x || '').toLowerCase().includes(q))));
+    const inq = S.inquiries.length
+      ? `<div class="card ck-inq"><h3>Borang baharu (${S.inquiries.length})</h3>${S.inquiries.map(r => `<div class="ck-inqrow"><div><b>${esc(r.name)}</b>${r.biz ? ' · ' + esc(r.biz) : ''}<div class="muted">${esc(r.phone)}${r.want ? ' · ' + esc(r.want) : ''} · ${esc(ft(r.created_at))}</div>${r.details ? `<div class="muted ck-clip">${esc(r.details)}</div>` : ''}</div><button class="btn sm" data-ck="inq" data-id="${esc(r.id)}">Jadikan projek</button></div>`).join('')}</div>`
+      : '';
+    const cards = rows.map(p => {
+      const c = cust(p.customer_id);
+      return `<button type="button" class="ck-card" data-ck="open" data-id="${esc(p.id)}"><div class="ck-top"><span class="muted num">${esc(p.project_no || '')}</span>${badge(p.status)}</div><div class="ck-name">${esc(p.name)}</div><div class="muted">${esc(c.name || '—')}${c.business_name ? ' · ' + esc(c.business_name) : ''}</div><div class="muted ck-meta">${esc(p.package || 'Pakej belum dipilih')} · ${esc(DBOPT[p.db_option] || 'Pilihan database belum dipilih')}${p.est_done_on ? ' · siap ' + esc(fd(p.est_done_on)) : ''}</div></button>`;
+    }).join('');
+    return `${inq}<div class="card"><div class="ck-bar"><input class="in" id="ckQ" type="search" placeholder="Cari projek, client atau nombor" aria-label="Cari projek" value="${esc(S.q)}"><select class="in" id="ckF" aria-label="Tapis status"><option value="">Semua status</option>${optList(STATUSES, S.f)}</select><button class="btn" data-ck="new">+ Projek baharu</button></div>
+      ${rows.length ? `<div class="ck-grid">${cards}</div>` : `<p class="muted" style="margin:14px 0 0">${S.projects.length ? 'Tiada projek sepadan.' : 'Belum ada projek. Tekan + Projek baharu atau jadikan borang yang masuk sebagai projek.'}</p>`}</div>`;
+  }
+
+  function viewNew() {
+    return `<form class="card ck-form" id="ckNew" novalidate><button type="button" class="linkbtn" data-ck="back">← Balik ke senarai</button><h3 tabindex="-1" id="ckH">Projek baharu</h3>
+      <label class="f" for="nC">Client</label><select class="in" id="nC"><option value="">+ Client baharu</option>${S.customers.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.business_name ? ' (' + esc(c.business_name) + ')' : ''}</option>`).join('')}</select>
+      <div id="nCnew"><div class="row2"><div><label class="f" for="nName">Nama client</label><input class="in" id="nName" maxlength="60"></div><div><label class="f" for="nPhone">No. WhatsApp</label><input class="in" id="nPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01x-xxx xxxx"></div></div>
+      <div class="row2"><div><label class="f" for="nBiz">Nama perniagaan</label><input class="in" id="nBiz" maxlength="80"></div><div><label class="f" for="nEmail">Emel (pilihan)</label><input class="in" id="nEmail" type="email" maxlength="120"></div></div></div>
+      <div class="row2"><div><label class="f" for="nProj">Nama projek</label><input class="in" id="nProj" maxlength="80" required></div><div><label class="f" for="nPkg">Pakej</label><input class="in" id="nPkg" maxlength="40" list="ckPkg" placeholder="cth. Basic"><datalist id="ckPkg"><option value="Basic"><option value="Full"></datalist></div></div>
+      <div class="row2"><div><label class="f" for="nType">Jenis perniagaan</label><input class="in" id="nType" maxlength="60"></div><div><label class="f" for="nDb">Pilihan database</label><select class="in" id="nDb">${opt(DBOPT, '', 'Belum dipilih')}</select></div></div>
+      <label class="f" for="nReq">Catatan keperluan client</label><textarea class="in" id="nReq" rows="3" maxlength="4000"></textarea>
+      <button class="btn full" style="margin-top:14px">Simpan projek</button><p class="msg" data-msg role="status"></p></form>`;
+  }
+
+  const inp = (id, label, v, extra = '') => `<div><label class="f" for="${id}">${label}</label><input class="in" id="${id}" value="${esc(v || '')}" ${extra}></div>`;
+  function viewDetail() {
+    const p = S.cur, c = cust(p.customer_id), w = waLink(c.phone);
+    return `<div class="card"><button type="button" class="linkbtn" data-ck="back">← Balik ke senarai</button>
+      <div class="ck-top" style="margin-top:6px"><span class="muted num">${esc(p.project_no || '')}</span>${badge(p.status)}</div>
+      <h3 tabindex="-1" id="ckH" style="margin:4px 0 2px">${esc(p.name)}</h3>
+      <div class="muted">${esc(c.name || '—')}${c.business_name ? ' · ' + esc(c.business_name) : ''}${c.phone ? ' · ' + esc(c.phone) : ''}${c.email ? ' · ' + esc(c.email) : ''}</div>
+      ${w ? `<a class="btn ghost sm" style="margin-top:10px" href="${esc(w)}" target="_blank" rel="noopener">Buka WhatsApp</a>` : ''}</div>
+      <div class="card"><h3>Status</h3><div class="ck-bar"><select class="in" id="dSt" aria-label="Status projek">${optList(STATUSES, p.status)}</select><button class="btn" data-ck="status">Tukar status</button></div>
+        <p class="muted" style="margin:10px 0 0;font-size:13px">Status dari Confirmed hingga Completed hanya dibenarkan apabila sebut harga diterima dan bayaran disahkan (fasa seterusnya).</p>
+        <h3 style="margin-top:18px">Sejarah status</h3>${S.logs.length ? `<ol class="ck-log">${S.logs.map(l => `<li><b>${esc(l.to_status)}</b>${l.from_status ? ` <span class="muted">dari ${esc(l.from_status)}</span>` : ''}<span class="muted"> · ${esc(ft(l.at))}</span></li>`).join('')}</ol>` : '<p class="muted" style="margin:0">Tiada rekod.</p>'}</div>
+      <form class="card ck-form" id="ckEdit" novalidate><h3>Butiran projek</h3>
+        <div class="row2">${inp('dName', 'Nama projek', p.name, 'maxlength="80" required')}${inp('dPkg', 'Pakej', p.package, 'maxlength="40"')}</div>
+        <div class="row2">${inp('dType', 'Jenis perniagaan', p.biz_type, 'maxlength="60"')}${inp('dTheme', 'Tema dan warna pilihan', p.theme, 'maxlength="200"')}</div>
+        <label class="f" for="dReq">Catatan keperluan client</label><textarea class="in" id="dReq" rows="3" maxlength="4000">${esc(p.requirements || '')}</textarea>
+        <h3 style="margin-top:20px">Tarikh dan pautan</h3>
+        <div class="row2">${inp('dOrd', 'Tarikh tempahan', p.ordered_on, 'type="date"')}${inp('dStart', 'Tarikh mula', p.start_on, 'type="date"')}</div>
+        <div class="row2">${inp('dEst', 'Anggaran siap', p.est_done_on, 'type="date"')}${inp('dDone', 'Tarikh serahan sebenar', p.handed_over_on, 'type="date"')}</div>
+        <div class="row2">${inp('dPrev', 'URL preview', p.preview_url, 'type="url" maxlength="300" placeholder="https://"')}${inp('dProd', 'URL production', p.prod_url, 'type="url" maxlength="300" placeholder="https://"')}</div>
+        <h3 style="margin-top:20px">Teknikal</h3><p class="muted" style="margin:-8px 0 8px;font-size:13px">Rujukan sahaja. Jangan tulis kata laluan, kunci atau token di sini.</p>
+        <div class="row2"><div><label class="f" for="dDb">Pilihan pemilikan database</label><select class="in" id="dDb">${opt(DBOPT, p.db_option, 'Belum dipilih')}</select></div><div><label class="f" for="dProv">Penyedia database</label><select class="in" id="dProv">${opt(PROV, p.db_provider, 'Belum dipilih')}</select></div></div>
+        <div class="row2">${inp('dRef', 'ID / rujukan projek database', p.db_ref, 'maxlength="120"')}${inp('dDbo', 'Pemilik akaun database', p.db_owner, 'maxlength="120"')}</div>
+        <div class="row2">${inp('dCf', 'Pemilik akaun Cloudflare', p.cloudflare_owner, 'maxlength="120"')}${inp('dDom', 'Nama domain', p.domain, 'maxlength="120"')}</div>
+        <div class="row2">${inp('dRepo', 'Repository URL', p.repo_url, 'type="url" maxlength="300" placeholder="https://"')}<div><label class="f" for="dAcc">Status akses Aleeyaa</label><select class="in" id="dAcc">${opt(ACC, p.access_status)}</select></div></div>
+        <label class="f" for="dTech">Catatan teknikal</label><textarea class="in" id="dTech" rows="3" maxlength="2000">${esc(p.tech_note || '')}</textarea>
+        <button class="btn full" style="margin-top:14px">Simpan butiran</button><p class="msg" data-msg role="status"></p></form>
+      <div class="card"><h3>Sebut harga, invois dan bayaran</h3><p class="muted" style="margin:0">Akan ditambah dalam langkah seterusnya (1c dan 1d).</p></div>`;
+  }
+
+  function draw() {
+    panel.innerHTML = `<div class="ck">${S.view === 'new' ? viewNew() : S.view === 'detail' && S.cur ? viewDetail() : viewList()}</div>`;
+    const h = panel.querySelector('#ckH'); if (h) h.focus({ preventScroll: true });
+  }
+  async function enter() { S.view = 'list'; S.cur = null; S.q = ''; S.f = ''; panel.innerHTML = '<p class="muted">Memuatkan…</p>'; if (await load()) draw(); }
+  async function openProject(id) {
+    S.cur = S.projects.find(p => p.id === id) || null; if (!S.cur) return;
+    const r = await run(() => sb.from('ck_status_log').select('from_status,to_status,at').eq('project_id', id).order('at', { ascending: false }).order('id', { ascending: false }));
+    S.logs = (r && r.data) || []; S.view = 'detail'; draw(); window.scrollTo(0, 0);
+  }
+  const val = id => panel.querySelector('#' + id).value.trim();
+  const nul = v => (v === '' ? null : v);
+  const httpsOk = v => !v || /^https:\/\/\S+$/.test(v);
+
+  async function createProject(form) {
+    if (S.busy) return; const cid = val('nC'), name = val('nProj');
+    if (!name) { msg('Isi nama projek.', true); return; }
+    let customerId = cid;
+    if (!cid) {
+      if (!val('nName')) { msg('Isi nama client.', true); return; }
+      if (val('nEmail') && !/^\S+@\S+\.\S+$/.test(val('nEmail'))) { msg('Emel tak sah.', true); return; }
+    }
+    S.busy = true; msg('Menyimpan…');
+    try {
+      if (!cid) {
+        const r = await run(() => sb.from('customers').insert({ name: val('nName'), phone: nul(val('nPhone')), business_name: nul(val('nBiz')), email: nul(val('nEmail')) }).select('id').single());
+        if (r.error) { if (!r.error.expired) msg(dbErr(r.error, 'simpan client'), true); return; }
+        customerId = r.data.id;
+      }
+      const row = { customer_id: customerId, name, package: nul(val('nPkg')), biz_type: nul(val('nType')), db_option: nul(val('nDb')), requirements: nul(val('nReq')) };
+      if (row.db_option === 'client_owned' || row.db_option === 'aleeyaa_managed') row.db_provider = 'supabase';
+      const r2 = await run(() => sb.from('ck_projects').insert(row).select('*').single());
+      if (r2.error) { if (!r2.error.expired) msg((cid ? '' : 'Client sudah disimpan, tetapi ') + dbErr(r2.error, 'simpan projek'), true); return; }
+      toast('Projek disimpan'); await load(); S.cur = S.projects.find(p => p.id === r2.data.id) || r2.data; S.logs = []; await openProject(S.cur.id);
+    } finally { S.busy = false; }
+  }
+
+  async function saveDetail() {
+    if (S.busy) return; const g = val;
+    const row = { name: g('dName'), package: nul(g('dPkg')), biz_type: nul(g('dType')), theme: nul(g('dTheme')), requirements: nul(g('dReq')),
+      ordered_on: nul(g('dOrd')) || S.cur.ordered_on, start_on: nul(g('dStart')), est_done_on: nul(g('dEst')), handed_over_on: nul(g('dDone')),
+      preview_url: nul(g('dPrev')), prod_url: nul(g('dProd')), db_option: nul(g('dDb')), db_provider: nul(g('dProv')), db_ref: nul(g('dRef')),
+      db_owner: nul(g('dDbo')), cloudflare_owner: nul(g('dCf')), domain: nul(g('dDom')), repo_url: nul(g('dRepo')), access_status: g('dAcc'), tech_note: nul(g('dTech')) };
+    if (!row.name) { msg('Isi nama projek.', true); return; }
+    if (!httpsOk(row.preview_url) || !httpsOk(row.prod_url) || !httpsOk(row.repo_url)) { msg('URL mesti bermula dengan https://', true); return; }
+    S.busy = true; msg('Menyimpan…');
+    try {
+      const r = await run(() => sb.from('ck_projects').update(row).eq('id', S.cur.id).select('*').single());
+      if (r.error) { if (!r.error.expired) msg(dbErr(r.error, 'simpan'), true); return; }
+      S.cur = r.data; S.projects = S.projects.map(p => (p.id === r.data.id ? r.data : p)); msg('Disimpan.'); toast('Butiran disimpan');
+    } finally { S.busy = false; }
+  }
+
+  async function changeStatus() {
+    if (S.busy) return; const st = panel.querySelector('#dSt').value;
+    if (st === S.cur.status) { toast('Status sama.'); return; }
+    S.busy = true;
+    try {
+      const r = await run(() => sb.from('ck_projects').update({ status: st }).eq('id', S.cur.id).select('*').single());
+      if (r.error) { if (!r.error.expired) toast(dbErr(r.error, 'tukar status')); panel.querySelector('#dSt').value = S.cur.status; return; }
+      S.projects = S.projects.map(p => (p.id === r.data.id ? r.data : p)); toast('Status ditukar'); await openProject(r.data.id);
+    } finally { S.busy = false; }
+  }
+
+  async function fromInquiry(id, btn) {
+    if (S.busy) return; S.busy = true; btn.disabled = true;
+    try {
+      const r = await run(() => sb.rpc('ck_inquiry_to_project', { p_id: id }));
+      if (r.error) { if (!r.error.expired) toast(dbErr(r.error, 'jadikan projek')); btn.disabled = false; return; }
+      toast('Borang dijadikan projek'); await load(); await openProject(r.data);
+    } finally { S.busy = false; }
+  }
+
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-ck]'); if (!b) return;
+    const k = b.dataset.ck;
+    if (k === 'new') { S.view = 'new'; draw(); window.scrollTo(0, 0); }
+    else if (k === 'back') { S.view = 'list'; S.cur = null; draw(); window.scrollTo(0, 0); }
+    else if (k === 'open') openProject(b.dataset.id);
+    else if (k === 'status') changeStatus();
+    else if (k === 'inq') fromInquiry(b.dataset.id, b);
+  });
+  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); });
+  panel.addEventListener('input', e => {
+    if (e.target.id === 'ckQ') { S.q = e.target.value; const pos = e.target.selectionStart; draw(); const q = panel.querySelector('#ckQ'); q.focus(); q.setSelectionRange(pos, pos); }
+  });
+  panel.addEventListener('change', e => {
+    if (e.target.id === 'ckF') { S.f = e.target.value; draw(); panel.querySelector('#ckF').focus(); }
+    if (e.target.id === 'nC') panel.querySelector('#nCnew').hidden = !!e.target.value;
+  });
+  window.__ckShow = tab => { if (tab === 'projek') enter(); };
 })();
 </script>
 </body>
