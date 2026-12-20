@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Pelindung: hadkan sumber skrip/sambungan. Jika skrip dalam fail ini diubah, hash sha256 di bawah MESTI dikira semula. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-qYByZQfIkIS7lbX8uERASFaJnXv4SLMyEA03WL++cqk='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js 'sha256-Ur/d7NWepenLIjz1qFF46DKR90ZuGLjIHPuZ9RFx6jQ=' 'sha256-pPUPeZR8YrSaWrr5Od8dzY4nMM+w/6YNKdDT6J16QSo=' 'sha256-MeCIQotvWn3oiCyBJXPZEbzmsBlfyekRmwx8hh7dUm8='; worker-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lxcwvczerbgasufuwqzw.supabase.co wss://lxcwvczerbgasufuwqzw.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>html.framed{display:none!important}</style>
 <script>if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }
 try { var t = localStorage.getItem('dfi-tema'); if (t && /^(gula|pastel|ceri|pandan|laut|malam)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
@@ -577,6 +577,8 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
 .ck .doc td:first-child{overflow-wrap:anywhere}
 @media (max-width:560px){.ck .doc table{table-layout:fixed}.ck .doc th,.ck .doc td{padding:8px 4px;font-size:12px}.ck .doc th:first-child,.ck .doc td:first-child{padding-left:10px}.ck .doc th:last-child,.ck .doc td:last-child{padding-right:10px}.ck .doc th:nth-child(2){width:11%}.ck .doc th:nth-child(3){width:25%}.ck .doc th:nth-child(4){width:27%}}
 .ck .doc td,.ck .doc th,#ckPrint .doc td{white-space:normal}
+.ck-pay{padding:10px 0;border-top:1px solid var(--line)}.ck-pay:first-of-type{border-top:0}
+.ck-pay .ck-bar{flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -2268,8 +2270,18 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     ck_tidak_boleh_batal: 'Dokumen ini tidak boleh dibatalkan.',
     ck_ada_bayaran: 'Invois ini sudah ada bayaran. Tidak boleh dibatalkan.',
     ck_dokumen_terkunci: 'Dokumen sudah dikeluarkan dan terkunci.',
-    ck_invoice_once: 'Invois jenis ini sudah wujud untuk projek ini. Batalkan yang lama dahulu jika perlu.'
+    ck_invoice_once: 'Invois jenis ini sudah wujud untuk projek ini. Batalkan yang lama dahulu jika perlu.',
+    ck_invois_tidak_aktif: 'Bayaran hanya boleh direkod pada invois yang berstatus Dikeluarkan.',
+    ck_melebihi_baki_invois: 'Jumlah melebihi baki invois (termasuk bayaran yang menunggu pengesahan).',
+    ck_melebihi_jumlah_invois: 'Jumlah bayaran disahkan akan melebihi jumlah invois.',
+    ck_bayaran_bukan_pending: 'Bayaran ini sudah diputuskan sebelum ini.',
+    ck_pay_ref_once: 'Rujukan transaksi ini sudah direkod pada invois ini.'
   };
+  const METHOD = { bank_transfer: 'Pindahan bank', qr: 'Kod QR', cash: 'Tunai', other: 'Lain-lain' };
+  const PST = { pending: 'Menunggu pengesahan', confirmed: 'Disahkan', rejected: 'Ditolak' };
+  const PDATA = { pending: 'draft', confirmed: 'accepted', rejected: 'rejected' };
+  const todayMY = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' });
+  const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
   const DT = { quotation: 'Sebut harga', invoice: 'Invois', receipt: 'Resit' };
   const KIND = { deposit: 'Deposit', balance: 'Baki', full: 'Penuh' };
   const DST = { draft: 'Draf', issued: 'Dikeluarkan', accepted: 'Diterima', rejected: 'Ditolak', superseded: 'Diganti', void: 'Dibatalkan' };
@@ -2287,7 +2299,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   const optList = (arr, cur) => arr.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
 
   const S = { view: 'list', projects: [], customers: [], inquiries: [], q: '', f: '', cur: null, logs: [], setup: false, busy: false,
-    docs: [], docId: null, qf: null, set: null, tpl: {} };
+    docs: [], docId: null, qf: null, set: null, tpl: {}, pays: [], invst: [], proofUrl: {} };
   const cust = id => S.customers.find(c => c.id === id) || {};
   const msg = (t, bad) => { const m = panel.querySelector('[data-msg]'); if (m) { m.textContent = t || ''; m.className = 'msg' + (bad ? ' bad' : t ? ' ok' : ''); } };
   const dbErr = (error, what) => {
@@ -2349,7 +2361,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       <div class="muted">${esc(c.name || '—')}${c.business_name ? ' · ' + esc(c.business_name) : ''}${c.phone ? ' · ' + esc(c.phone) : ''}${c.email ? ' · ' + esc(c.email) : ''}</div>
       ${w ? `<a class="btn ghost sm" style="margin-top:10px" href="${esc(w)}" target="_blank" rel="noopener">Buka WhatsApp</a>` : ''}</div>
       <div class="card"><h3>Status</h3><div class="ck-bar"><select class="in" id="dSt" aria-label="Status projek">${optList(STATUSES, p.status)}</select><button class="btn" data-ck="status">Tukar status</button></div>
-        <p class="muted" style="margin:10px 0 0;font-size:13px">Status dari Confirmed hingga Completed hanya dibenarkan apabila sebut harga diterima dan bayaran disahkan (fasa seterusnya).</p>
+        <p class="muted" style="margin:10px 0 0;font-size:13px">Status dari Confirmed hingga Completed hanya dibenarkan apabila sebut harga diterima dan bayaran disahkan.</p>
         <h3 style="margin-top:18px">Sejarah status</h3>${S.logs.length ? `<ol class="ck-log">${S.logs.map(l => `<li><b>${esc(l.to_status)}</b>${l.from_status ? ` <span class="muted">dari ${esc(l.from_status)}</span>` : ''}<span class="muted"> · ${esc(ft(l.at))}</span></li>`).join('')}</ol>` : '<p class="muted" style="margin:0">Tiada rekod.</p>'}</div>
       <form class="card ck-form" id="ckEdit" novalidate><h3>Butiran projek</h3>
         <div class="row2">${inp('dName', 'Nama projek', p.name, 'maxlength="80" required')}${inp('dPkg', 'Pakej', p.package, 'maxlength="40"')}</div>
@@ -2378,29 +2390,49 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
       ? `<div class="ck-docs">${S.docs.map(d => `<button type="button" class="ck-doc" data-ck="opendoc" data-id="${E(d.id)}"><span><b>${E(DT[d.type])}${d.kind ? ' ' + E(KIND[d.kind] || '') : ''}</b> ${E(d.doc_no || 'Draf')}${d.version > 1 ? ' v' + d.version : ''}</span><span class="ck-badge" data-d="${E(d.status)}">${E(DST[d.status] || d.status)}</span><span class="num">${E(rmS(d.type === 'receipt' ? d.total_sen : d.total_sen))}</span></button>`).join('')}</div>`
       : '<p class="muted" style="margin:0 0 4px">Belum ada dokumen.</p>';
     const inv = acc ? `<div class="ck-bar" style="margin-top:12px"><select class="in" id="mkKind" aria-label="Jenis invois">${opt(KIND, 'deposit')}</select><button class="btn ghost" data-ck="mkinv">Cipta invois</button></div>` : '<p class="muted" style="margin:10px 0 0;font-size:13px">Invois boleh dicipta selepas sebut harga ditandakan Diterima.</p>';
-    return `<div class="card"><h3>Sebut harga dan invois</h3>${list}<button class="btn" style="margin-top:12px" data-ck="newquote">+ Sebut harga baharu</button>${inv}
-      <p class="muted" style="margin:14px 0 0;font-size:13px">Bayaran dan resit akan ditambah dalam langkah seterusnya (1d).</p></div>`;
+    const paid = S.pays.filter(x => x.status === 'confirmed').reduce((s, x) => s + Number(x.amount_sen), 0), pend = S.pays.filter(x => x.status === 'pending').length;
+    const sumLine = S.pays.length ? `<p class="muted" style="margin:12px 0 0;font-size:13px">Bayaran disahkan: <b>${E(rmS(paid))}</b>${pend ? ` · ${pend} menunggu pengesahan` : ''}. Rekod bayaran dibuat dalam skrin invois.</p>` : '<p class="muted" style="margin:12px 0 0;font-size:13px">Bayaran direkod dalam skrin invois (selepas invois dikeluarkan).</p>';
+    return `<div class="card"><h3>Sebut harga, invois dan resit</h3>${list}<button class="btn" style="margin-top:12px" data-ck="newquote">+ Sebut harga baharu</button>${inv}${sumLine}</div>`;
+  }
+
+  // Bayaran pada satu invois: senarai, rekod baharu, sahkan / tolak, bukti
+  function payBox(d) {
+    const mine = S.pays.filter(x => x.invoice_id === d.id), st = S.invst.find(x => x.invoice_id === d.id) || {};
+    const paid = Number(st.paid_sen || 0), pend = Number(st.pending_sen || 0), open = Number(d.total_sen) - paid - pend;
+    const rows = mine.map(x => `<div class="ck-pay"><div class="ck-top"><b>${E(rmS(x.amount_sen))}</b><span class="ck-badge" data-d="${E(PDATA[x.status])}">${E(PST[x.status])}</span></div>
+      <div class="muted" style="font-size:13px">${E(fd(x.paid_on))} · ${E(METHOD[x.method] || x.method)}${x.reference_no ? ' · rujukan ' + E(x.reference_no) : ''}${x.note ? ' · ' + E(x.note) : ''}${x.reject_reason ? ' · ditolak: ' + E(x.reject_reason) : ''}</div>
+      <div class="ck-bar" style="margin-top:8px">${x.proof_path ? (S.proofUrl[x.id] ? `<a class="btn ghost sm" href="${E(S.proofUrl[x.id])}" target="_blank" rel="noopener">Buka bukti</a>` : `<button class="btn ghost sm" data-ck="proof" data-id="${E(x.id)}">Lihat bukti</button>`) : '<span class="muted" style="font-size:13px">Tiada bukti dimuat naik</span>'}
+      ${x.status === 'pending' ? `<button class="btn sm" data-ck="payok" data-id="${E(x.id)}">Sahkan diterima</button><input class="in" id="pw-${E(x.id)}" maxlength="300" placeholder="Sebab jika ditolak" aria-label="Sebab tolak" style="max-width:200px"><button class="btn ghost sm" data-ck="payno" data-id="${E(x.id)}">Tolak</button>` : ''}</div></div>`).join('');
+    const form = d.status === 'issued' && open > 0 ? `<form class="ck-form" id="ckPay" novalidate style="margin-top:14px"><h3 style="margin-top:0">Rekod bayaran</h3>
+      <div class="row2"><div><label class="f" for="pyAmt">Jumlah (RM)</label><input class="in" id="pyAmt" inputmode="decimal" value="${E(fromSen(open))}"></div><div><label class="f" for="pyOn">Tarikh bayar</label><input class="in" id="pyOn" type="date" value="${E(todayMY())}"></div></div>
+      <div class="row2"><div><label class="f" for="pyMeth">Kaedah</label><select class="in" id="pyMeth">${opt(METHOD, 'bank_transfer')}</select></div><div><label class="f" for="pyRef">Rujukan transaksi (pilihan)</label><input class="in" id="pyRef" maxlength="80"></div></div>
+      <label class="f" for="pyFile">Bukti bayaran (JPG, PNG atau PDF, maksimum 5 MB)</label><input class="in" id="pyFile" type="file" accept="image/jpeg,image/png,application/pdf">
+      <label class="f" for="pyNote">Catatan (pilihan)</label><input class="in" id="pyNote" maxlength="300">
+      <button class="btn" style="margin-top:12px">Simpan bayaran</button><p class="msg" data-msg role="status"></p><p class="muted" style="margin:6px 0 0;font-size:13px">Bayaran belum dikira sehingga awak sahkan wang sudah masuk akaun.</p></form>` : '';
+    return `<div class="card"><h3>Bayaran</h3><p style="margin:0 0 10px">Jumlah invois <b>${E(rmS(d.total_sen))}</b> · disahkan <b>${E(rmS(paid))}</b> · menunggu <b>${E(rmS(pend))}</b> · baki <b>${E(rmS(Number(d.total_sen) - paid))}</b></p>${rows || '<p class="muted" style="margin:0">Belum ada bayaran direkod.</p>'}${form}</div>`;
   }
 
   function docView(d) {
-    const sn = d.snapshot || {}, b = sn.biz || {}, c = sn.client || {}, p = sn.project || {}, inv = d.type === 'invoice';
+    const sn = d.snapshot || {}, b = sn.biz || {}, c = sn.client || {}, p = sn.project || {}, inv = d.type === 'invoice', rc = d.type === 'receipt';
     const rows = (sn.items || []).map(i => `<tr><td>${E(i.label)}</td><td class="r">${E(i.qty)}</td><td class="r">${E(rmS(i.unit_sen))}</td><td class="r">${E(rmS(i.qty * i.unit_sen))}</td></tr>`).join('');
     const line = (l, v, cls) => `<div${cls ? ` class="${cls}"` : ''}><span>${l}</span><b>${E(v)}</b></div>`;
     let sum = '';
-    if (inv) {
+    if (rc) {
+      sum = line('Jumlah invois', rmS(sn.invoice_total_sen)) + line('Bayaran diterima', rmS(sn.amount_sen), 'big') + line('Dibayar setakat ini', rmS(sn.paid_so_far_sen)) + line('Baki invois', rmS(sn.balance_sen));
+    } else if (inv) {
       sum = line('Jumlah sebut harga', rmS(sn.total_sen)) + line(`Invois ${E(KIND[sn.kind] || '')}`, rmS(sn.amount_sen), 'big');
     } else {
       sum = line('Jumlah kecil', rmS(sn.subtotal_sen)) + (sn.discount_sen > 0 ? line('Diskaun', '- ' + rmS(sn.discount_sen)) : '') + (sn.surcharge_sen > 0 ? line('Caj tambahan', rmS(sn.surcharge_sen)) : '')
         + line('Jumlah', rmS(sn.total_sen), 'big') + line(`Deposit ${E(sn.deposit_pct)}%`, rmS(sn.deposit_sen)) + line('Baki', rmS(sn.balance_sen));
     }
-    const managed = !inv && sn.annual_fee_sen ? `<p>Database diuruskan Aleeyaa Studio: yuran tahunan ${E(rmS(sn.annual_fee_sen))}${sn.first_year_included ? ' (tahun pertama termasuk dalam harga di atas)' : ''}.</p>` : '';
+    const managed = !inv && !rc && sn.annual_fee_sen ? `<p>Database diuruskan Aleeyaa Studio: yuran tahunan ${E(rmS(sn.annual_fee_sen))}${sn.first_year_included ? ' (tahun pertama termasuk dalam harga di atas)' : ''}.</p>` : '';
     return `<div class="doc">${d.status === 'draft' ? '<div class="ck-draft">DRAF · belum dikeluarkan</div>' : ''}${d.status === 'void' ? '<div class="ck-draft">DIBATALKAN</div>' : ''}
       <div class="doc-h"><div class="bz"><img src="logo.png" alt=""><div><b>${E(b.name)}</b><small>WhatsApp ${E(b.wa)}${b.email ? ' · ' + E(b.email) : ''}</small></div></div>
-      <div class="doc-t"><h4>${inv ? 'INVOIS' : 'SEBUT HARGA'}</h4><small>${E(d.doc_no || 'Draf')}${d.version > 1 ? ' · versi ' + d.version : ''}</small>${d.issued_at ? `<small>Tarikh: ${E(fd(d.issued_at))}</small>` : ''}${!inv && d.valid_until ? `<small>Sah hingga: ${E(fd(d.valid_until))}</small>` : ''}${inv && sn.quotation_no ? `<small>Rujukan: ${E(sn.quotation_no)}</small>` : ''}</div></div>
+      <div class="doc-t"><h4>${rc ? 'RESIT' : inv ? 'INVOIS' : 'SEBUT HARGA'}</h4><small>${E(d.doc_no || 'Draf')}${d.version > 1 ? ' · versi ' + d.version : ''}</small>${d.issued_at ? `<small>Tarikh: ${E(fd(d.issued_at))}</small>` : ''}${!inv && !rc && d.valid_until ? `<small>Sah hingga: ${E(fd(d.valid_until))}</small>` : ''}${inv && sn.quotation_no ? `<small>Rujukan: ${E(sn.quotation_no)}</small>` : ''}${rc && sn.invoice_no ? `<small>Invois: ${E(sn.invoice_no)}</small>` : ''}</div></div>
       <div class="doc-b"><div><small>Untuk</small><b>${E(c.name)}</b>${c.business ? `<div>${E(c.business)}</div>` : ''}${c.phone ? `<div>${E(c.phone)}</div>` : ''}</div><div><small>Projek</small><b>${E(p.name)}</b><div>${E(p.no)}${p.package ? ' · ' + E(p.package) : ''}</div></div></div>
-      <table><thead><tr><th>Item</th><th class="r">Bil.</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>
+      ${rc ? `<div class="doc-b"><div><small>Tarikh bayaran</small><b>${E(fd(sn.paid_on))}</b></div><div><small>Kaedah</small><b>${E(METHOD[sn.method] || sn.method)}</b>${sn.reference_no ? `<div>Rujukan: ${E(sn.reference_no)}</div>` : ''}</div></div>` : `<table><thead><tr><th>Item</th><th class="r">Bil.</th><th class="r">Harga</th><th class="r">Jumlah</th></tr></thead><tbody>${rows}</tbody></table>`}
       <div class="doc-s">${sum}</div>
-      <div class="doc-f">${managed}${sn.note ? `<p>${E(sn.note)}</p>` : ''}${b.bank_info ? `<p><b>Maklumat bayaran:</b><br>${E(b.bank_info).replace(/\n/g, '<br>')}</p>` : ''}${sn.terms_text ? `<p>${E(sn.terms_text).replace(/\n/g, '<br>')}</p>` : ''}</div></div>`;
+      <div class="doc-f">${managed}${sn.note ? `<p>${E(sn.note)}</p>` : ''}${b.bank_info && !rc ? `<p><b>Maklumat bayaran:</b><br>${E(b.bank_info).replace(/\n/g, '<br>')}</p>` : ''}${sn.terms_text && !rc ? `<p>${E(sn.terms_text).replace(/\n/g, '<br>')}</p>` : ''}</div></div>`;
   }
 
   function waText(d) {
@@ -2408,6 +2440,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const v = { client_name: c.name || '', business_name: c.business || '', project_name: p.name || '', doc_no: d.doc_no || '', preview_url: (S.cur && S.cur.preview_url) || '', biz_name: (sn.biz || {}).name || '' };
     if (d.type === 'quotation') { v.total = rmS(sn.total_sen); v.deposit = rmS(sn.deposit_sen); v.balance = rmS(sn.balance_sen); return fill(S.tpl.hantar_sebut_harga || 'Hai {{client_name}}! Ini sebut harga {{doc_no}} untuk {{project_name}}. Jumlah: {{total}}', v); }
     const a = rmS(sn.amount_sen); v.total = v.deposit = v.balance = a;
+    if (d.type === 'receipt') { const t = sn.kind === 'deposit' ? S.tpl.deposit_diterima : ''; return (t ? fill(t, v) : `Hai ${v.client_name}! Bayaran ${a} untuk ${v.project_name} sudah kami terima. Terima kasih.`) + `\nNo. resit: ${v.doc_no}`; }
     const t = sn.kind === 'balance' ? S.tpl.peringatan_baki : sn.kind === 'deposit' ? S.tpl.peringatan_deposit : '';
     return (t ? fill(t, v) : `Hai ${v.client_name}! Ini invois untuk ${v.project_name}. Jumlah: ${a}.`) + `\nNo. invois: ${v.doc_no}`;
   }
@@ -2468,7 +2501,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const info = st === 'accepted' || st === 'rejected' ? `<p class="muted" style="margin:10px 0 0">${st === 'accepted' ? 'Diterima' : 'Ditolak'} oleh ${E(d.decision_by)} (${E(VIA[d.decision_via] || '')}) · ${E(ft(d.decided_at))}${d.decision_note ? ' · ' + E(d.decision_note) : ''}</p>` : st === 'void' ? `<p class="muted" style="margin:10px 0 0">Dibatalkan: ${E(d.void_reason)}</p>` : '';
     return `<div class="card"><button type="button" class="linkbtn" data-ck="todetail">← Balik ke projek</button>
       <div class="ck-top" style="margin:6px 0 10px"><h3 tabindex="-1" id="ckH" style="margin:0">${E(DT[d.type])} ${E(d.doc_no || '(draf)')}</h3><span class="ck-badge" data-d="${E(st)}">${E(DST[st] || st)}</span></div>
-      ${docView(d)}${info}<div class="ck-bar" style="margin-top:12px">${acts.join('')}</div></div>${decide}${wa}${voidBox}`;
+      ${docView(d)}${info}<div class="ck-bar" style="margin-top:12px">${acts.join('')}</div></div>${d.type === 'invoice' && st !== 'draft' ? payBox(d) : ''}${decide}${wa}${voidBox}`;
   }
 
   function draw() {
@@ -2495,6 +2528,9 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
   async function loadDocs(pid) {
     const r = await run(() => sb.from('ck_documents').select('*').eq('project_id', pid).order('created_at', { ascending: false }));
     if (r && r.error && !r.error.expired) toast(dbErr(r.error, 'muat dokumen'));
+    const [py, iv] = await Promise.all([run(() => sb.from('ck_payments').select('*').eq('project_id', pid).order('created_at', { ascending: false })), run(() => sb.from('ck_invoice_status').select('*').eq('project_id', pid))]);
+    if (py && py.error && !py.error.expired) toast(dbErr(py.error, 'muat bayaran'));
+    S.pays = (py && py.data) || []; S.invst = (iv && iv.data) || [];
     S.docs = ((r && r.data) || []).slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || b.version - a.version);
   }
   // Panggil fungsi pangkalan data; kembalikan hasil atau null (mesej ralat sudah dipaparkan)
@@ -2513,6 +2549,31 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     const items = f.items.map(i => ({ label: i.label.trim(), qty: Number(i.qty), unit_sen: toSen(i.price) }));
     const r = await call('ck_create_quotation', { p_project: S.cur.id, p_items: items, p_discount_sen: c.d, p_surcharge_sen: c.s, p_note: f.note.trim() || null, p_replaces: f.replaces || null }, 'simpan sebut harga');
     if (r) { toast('Draf sebut harga disimpan'); await afterDoc(r.data); }
+  }
+  async function savePayment() {
+    const d = S.docs.find(x => x.id === S.docId), gv = id => panel.querySelector('#' + id).value.trim();
+    const amt = toSen(gv('pyAmt')); if (Number.isNaN(amt) || amt <= 0) { msg('Isi jumlah yang sah dalam RM.', true); return; }
+    if (!gv('pyOn')) { msg('Isi tarikh bayar.', true); return; }
+    const file = panel.querySelector('#pyFile').files[0];
+    if (file && (!EXT[file.type] || file.size > 5 * 1024 * 1024)) { msg('Bukti mesti JPG, PNG atau PDF dan tidak melebihi 5 MB.', true); return; }
+    if (S.busy) return; S.busy = true; msg('Menyimpan…'); let path = null, ok = false;
+    try {
+      if (file) {
+        path = S.cur.id + '/' + crypto.randomUUID() + '.' + EXT[file.type];
+        const up = await run(() => sb.storage.from('ck-private').upload(path, file, { contentType: file.type, upsert: false }));
+        if (up.error) { path = null; if (!up.error.expired) msg(dbErr(up.error, 'muat naik bukti'), true); return; }
+      }
+      const r = await run(() => sb.rpc('ck_record_payment', { p_invoice: d.id, p_amount_sen: amt, p_paid_on: gv('pyOn'), p_method: gv('pyMeth'), p_ref: gv('pyRef') || null, p_proof: path, p_note: gv('pyNote') || null }));
+      if (r.error) { if (path) sb.storage.from('ck-private').remove([path]); if (!r.error.expired) msg(dbErr(r.error, 'simpan bayaran'), true); return; }
+      toast('Bayaran direkod, menunggu pengesahan'); ok = true;
+    } finally { S.busy = false; }
+    if (ok) await afterDoc(d.id);
+  }
+  async function showProof(id) {
+    const x = S.pays.find(p => p.id === id); if (!x || !x.proof_path) return;
+    const r = await run(() => sb.storage.from('ck-private').createSignedUrl(x.proof_path, 120));
+    if (r.error) { if (!r.error.expired) toast(dbErr(r.error, 'buka bukti')); return; }
+    S.proofUrl[id] = r.data.signedUrl; draw();
   }
   function printDoc(d) {
     let r = document.getElementById('ckPrint'); if (!r) { r = document.createElement('div'); r.id = 'ckPrint'; document.body.appendChild(r); }
@@ -2534,6 +2595,16 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     }
     else if (k === 'void') { const r = await call('ck_void_document', { p_id: d.id, p_reason: gv('vdWhy') }, 'batalkan dokumen'); if (r) { toast('Dokumen dibatalkan'); await afterDoc(d.id); } }
     else if (k === 'print') printDoc(d);
+    else if (k === 'proof') showProof(b.dataset.id);
+    else if (k === 'payok') {
+      const x = S.pays.find(p => p.id === b.dataset.id); if (!x) return;
+      if (!window.confirm('Sahkan ' + rmS(x.amount_sen) + ' sudah masuk akaun? Resit akan dikeluarkan dan tidak boleh dipadam.')) return;
+      const r = await call('ck_confirm_payment', { p_id: x.id }, 'sahkan bayaran'); if (r) { toast('Bayaran disahkan. Resit dikeluarkan.'); await afterDoc(r.data); }
+    }
+    else if (k === 'payno') {
+      const why = gv('pw-' + b.dataset.id); if (!why) { toast('Isi sebab tolak dahulu.'); return; }
+      const r = await call('ck_reject_payment', { p_id: b.dataset.id, p_reason: why }, 'tolak bayaran'); if (r) { toast('Bayaran ditolak'); await afterDoc(d.id); }
+    }
     else if (k === 'newver') { S.qf = newQuoteForm(d); S.view = 'quote'; draw(); window.scrollTo(0, 0); }
   }
   const val = id => panel.querySelector('#' + id).value.trim();
@@ -2609,7 +2680,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     else if (k === 'inq') fromInquiry(b.dataset.id, b);
     else if (k === 'newquote') { S.qf = newQuoteForm(null); S.view = 'quote'; draw(); window.scrollTo(0, 0); }
     else if (k === 'todetail') { S.view = 'detail'; draw(); window.scrollTo(0, 0); }
-    else if (k === 'opendoc') { S.docId = b.dataset.id; S.view = 'doc'; draw(); window.scrollTo(0, 0); }
+    else if (k === 'opendoc') { S.proofUrl = {}; S.docId = b.dataset.id; S.view = 'doc'; draw(); window.scrollTo(0, 0); }
     else if (k === 'additem' || k === 'addaddon') { readQ(); S.qf.items.push(k === 'addaddon' ? { label: 'Add-on', qty: '1', price: fromSen(setNum('addon_price_sen', 2000)) } : { label: '', qty: '1', price: '' }); draw(); }
     else if (k === 'rmitem') { readQ(); if (S.qf.items.length > 1) S.qf.items.splice(Number(b.dataset.i), 1); draw(); }
     else if (k === 'mkinv') {
@@ -2617,7 +2688,7 @@ html[data-theme=gula] .solo .login-card .btn:hover{background:var(--accent-h)}
     }
     else if (S.view === 'doc') docAction(k, b);
   });
-  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); else if (e.target.id === 'ckQuote') saveQuote(); });
+  panel.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'ckNew') createProject(e.target); else if (e.target.id === 'ckEdit') saveDetail(); else if (e.target.id === 'ckQuote') saveQuote(); else if (e.target.id === 'ckPay') savePayment(); });
   panel.addEventListener('input', e => {
     if (S.view === 'quote' && e.target.closest('#ckQuote')) { readQ(); showSum(); return; }
     if (e.target.id === 'waMsg') { const a = panel.querySelector('#waGo'), d = S.docs.find(x => x.id === S.docId); if (a && d) a.href = waLink(d.snapshot.client.phone) + '?text=' + encodeURIComponent(e.target.value); return; }
